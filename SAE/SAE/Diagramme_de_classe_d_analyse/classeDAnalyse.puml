@@ -1,0 +1,53 @@
+@startuml
+abstract Utilisateur {
+    id : String
+    mdp : String
+}
+
+class Moderateur
+class Vendeur {
+    CA : Double
+}
+class Client
+
+Utilisateur <|-- Client
+Utilisateur <|-- Moderateur
+Utilisateur <|-- Vendeur
+
+class Catalogue
+class Boutique
+class Panier {
+    id : Int
+    date : Date
+    montant : Double
+}
+class Article {
+    id : Int
+    nom : String
+    prix : Double
+    stock : Int
+    description : String
+}
+class Avis {
+    desc : String
+    note : Int /5
+}
+class Commande {
+    id : Int
+    date : Date
+    status : String
+    montant : Double
+}
+
+Moderateur "1" --> "*" Utilisateur : modère
+Moderateur "1" --> "1" Catalogue : controle
+Catalogue "1" *-- "*" Boutique : contient
+Boutique "1" *-- "*" Article : contient
+Vendeur "1" --> "1" Boutique : gère
+Client "1" --> "*" Avis : donne
+Article "1" --> "*" Avis : "est concerné par"
+Panier "1" o-- "1..*" Article : contient
+Client "1" --> "1" Panier : possède
+Commande "1" *-- "1" Panier : contient
+Client "1" --> "1" Commande : passe
+@enduml
