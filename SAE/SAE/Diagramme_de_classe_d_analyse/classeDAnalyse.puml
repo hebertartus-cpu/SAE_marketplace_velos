@@ -1,12 +1,12 @@
 @startuml
 abstract Utilisateur {
-    id : String
-    mdp : String
+    -id : String
+    -mdp : String
 }
 
 class Moderateur
 class Vendeur {
-    CA : Double
+    -CA : Int
 }
 class Client
 
@@ -17,27 +17,28 @@ Utilisateur <|-- Vendeur
 class Catalogue
 class Boutique
 class Panier {
-    id : Int
-    date : Date
-    montant : Double
+    -id : Int
+    -date : Date
+    -montant : Int
 }
 class Article {
-    id : Int
-    nom : String
-    prix : Double
-    stock : Int
-    description : String
+    -id : Int
+    -nom : String
+    -prix : Int
+    -stock : Int
+    -description : String
 }
 class Avis {
-    desc : String
-    note : Int /5
+    -desc : String
+    -note : Int /5
 }
 class Commande {
-    id : Int
-    date : Date
-    status : String
-    montant : Double
+    -id : Int
+    -date : Date
+    -status : String
+    -montant : Int
 }
+
 
 Moderateur "1" --> "*" Utilisateur : modère
 Moderateur "1" --> "1" Catalogue : controle
@@ -50,4 +51,5 @@ Panier "1" o-- "1..*" Article : contient
 Client "1" --> "1" Panier : possède
 Commande "1" *-- "1" Panier : contient
 Client "1" --> "1" Commande : passe
+
 @enduml
