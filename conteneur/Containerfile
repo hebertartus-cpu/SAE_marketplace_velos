@@ -9,10 +9,11 @@ RUN apt-get update && \
     echo "ServerName localhost" >> /etc/apache2/apache2.conf
 
 COPY data/ /var/www/html
-COPY site_conf/site.conf /etc/apache2/site-enabled/site.conf
+COPY site_conf/site.conf /etc/apache2/sites-available/site.conf
 
 RUN chown -R www-data:www-data /var/www/html && \
-    chmod -R 755 /var/www/html
+    chmod -R 755 /var/www/html && \
+    a2ensite site.conf
 
 CMD ["apache2ctl", "-D", "FOREGROUND"]
 
