@@ -1,6 +1,7 @@
 @startuml site
 abstract Utilisateur {
-    -id : String
+    -id : Int
+    -mail : String
     -mdp : String
 }
 
@@ -18,7 +19,6 @@ class Catalogue
 class Boutique
 class Panier {
     -id : Int
-    -date : Date
     -montant : Int
 }
 class Article {
@@ -48,17 +48,17 @@ class Categorie {
 
 Moderateur "1" --> "*" Utilisateur : modère
 Moderateur "1" --> "1" Catalogue : controle
-Catalogue "1" *-- "*" Boutique : contient
-Boutique "1" *-- "*" Article : contient
+Catalogue "1" *-- "1..*" Boutique : contient
+Boutique "1" *-- "0..*" Article : contient
 Vendeur "1" --> "1" Boutique : gère
-Client "1" --> "*" Avis : donne
-Article "1" --> "*" Avis : est concerné par
-Panier "1" o-- "1..*" Article : contient
+Client "1" --> "0..*" Avis : donne
+Article "1" --> "0..*" Avis : est concerné par
+Panier "0..1" o-- "0..*" Article : contient
 Client "1" --> "1" Panier : possède
-Commande "1" *-- "1" Panier : contient
-Client "1" --> "1" Commande : passe
+Commande "0..1" *-- "1" Panier : contient
+Client "1" --> "0..*" Commande : passe
 Article "1" --> "1..*" Categorie : apartient à
 Boutique "0..*" --> "0..*" Categorie : référence
-Catalogue "1" --> "1..*" Categorie : référence
+Catalogue "1" --> "0..*" Categorie : référence
 
 @enduml
