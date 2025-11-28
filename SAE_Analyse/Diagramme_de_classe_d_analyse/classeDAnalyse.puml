@@ -3,7 +3,6 @@ abstract Utilisateur {
     -id : Int
     -nom : String
     -prenom : String
-    -adresse: String
     -mail : String
     -mdp : String
 }
@@ -48,6 +47,14 @@ class Categorie {
     -description : String
 }
 
+class Adresse {
+    -id : Int
+    -numero : Int
+    -rue : String
+    -codePostal : Int
+    -ville : String
+}
+
 
 Moderateur "1" --> "*" Utilisateur : modère
 Moderateur "1" --> "1" Catalogue : controle
@@ -63,5 +70,7 @@ Client "1" --> "0..*" Commande : passe
 Article "0..*" --> "1..*" Categorie : apartient à
 Boutique "0..*" --> "0..*" Categorie : référence
 Catalogue "1" --> "0..*" Categorie : référence
+Client "1..*" --> "1" Adresse : est localisé à
+Vendeur "1" --> "1" Adresse : est localisé à
 
 @enduml
