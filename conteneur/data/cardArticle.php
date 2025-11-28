@@ -26,27 +26,25 @@
     </div>
 
 
-    <!--
+    
     <?php
-    $articles = array(new Article(),new Article(),new Article(),new Article())
-    foreach ($articles as $article) {
-    ?>
-    <div class="card">
-        <ul>
-            <li><h1><?php $article->nom ?></h1></li>
-            <li><img src="assets/<?php $article->id ?>.png" alt="<?php $article->nom ?>"></li>
-            <li><p><?php $article->description ?></p></li>
-            <ul class="acheter">
-                <li><h1><?php $article->prix ?>€</h1></li>
-                <li>
-                    <button>Acheter</button>
-                </li>
-            </ul>
-        </ul>
-    </div>
-    <?php } ?>
-    -->
-
+        $articles = array(new Article(),new Article(),new Article(),new Article());
+        foreach ($articles as $article) {
+        ?>
+            <div class="card">
+                <ul>
+                    <li><h1><?php $article->nom ?></h1></li>
+                    <li><img src="assets/<?php $article->id ?>.png" alt="<?php $article->nom ?>"></li>
+                    <li><p><?php $article->description ?></p></li>
+                    <ul class="acheter">
+                        <li><h1><?php $article->prix ?>€</h1></li>
+                        <li>
+                            <button>Acheter</button>
+                        </li>
+                    </ul>
+                </ul>
+            </div>
+        <?php } ?>
 </body>
 </html>
 
