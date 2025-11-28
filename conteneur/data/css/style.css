@@ -39,8 +39,9 @@ body {
 .logo{
     max-height: 100px;
     max-width: 350px;
-    padding-left: 50px;
+    margin-left: 50px;
     margin-top: 10px;
+    border-radius: 15px;
 }
 
 .categories{
@@ -57,10 +58,10 @@ body {
 
 
 .box1_header ul{
-    list-style: none;
     display: none;
     padding: 0;
     margin: 0;
+
     
 }
 
@@ -73,6 +74,7 @@ body {
     border:1px solid #F2F2F2;
     font-size: 16px;
 
+
 }
 .display-categories:hover button {
     border-bottom-left-radius:0px;
@@ -80,6 +82,10 @@ body {
 }
 .display-categories:hover ul{
     display: block;
+}
+.last-li{
+    border-bottom-left-radius:15px;
+    border-bottom-right-radius:15px;
 }
 
 .searchbar{
