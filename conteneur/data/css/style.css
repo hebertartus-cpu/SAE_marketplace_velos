@@ -38,7 +38,7 @@ body {
 
 .logo{
     max-height: 100px;
-    width: 150px;
+    max-width: 350px;
     padding-left: 50px;
     margin-top: 10px;
 }
@@ -55,9 +55,12 @@ body {
     border: 2px solid #11A1EE;
 }
 
+
 .box1_header ul{
     list-style: none;
-    padding: 0 0 0 10px;
+    display: none;
+    padding: 0;
+    margin: 0;
     
 }
 
@@ -65,11 +68,18 @@ body {
     background-color:#1A1A1A ;
     color: #F2F2F2;
     height: 40px;
-    width: 100px;
+    width:  150px;
     padding: 10px 0 0 10px;
     border:1px solid #F2F2F2;
     font-size: 16px;
 
+}
+.display-categories:hover button {
+    border-bottom-left-radius:0px;
+    border-bottom-right-radius:0px;
+}
+.display-categories:hover ul{
+    display: block;
 }
 
 .searchbar{
