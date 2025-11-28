@@ -52,7 +52,7 @@ class Categorie {
 Moderateur "1" --> "*" Utilisateur : modère
 Moderateur "1" --> "1" Catalogue : controle
 Catalogue "1" *-- "1..*" Boutique : contient
-Boutique "1" *-- "0..*" Article : contient
+Boutique "1..*" *-- "0..*" Article : contient
 Vendeur "1" --> "1" Boutique : gère
 Client "1" --> "0..*" Avis : donne
 Article "1" --> "0..*" Avis : est concerné par
@@ -60,7 +60,7 @@ Panier "0..1" o-- "0..*" Article : contient
 Client "1" --> "1" Panier : possède
 Commande "0..1" *-- "1" Panier : contient
 Client "1" --> "0..*" Commande : passe
-Article "1" --> "1..*" Categorie : apartient à
+Article "0..*" --> "1..*" Categorie : apartient à
 Boutique "0..*" --> "0..*" Categorie : référence
 Catalogue "1" --> "0..*" Categorie : référence
 
