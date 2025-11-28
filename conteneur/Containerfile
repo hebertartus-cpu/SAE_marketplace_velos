@@ -1,0 +1,18 @@
+FROM debian:latest
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends apache2 && \
+    apt-get install -y vim && \
+    apt install -y libapache2-mod-php && \
+    a2dissite 000-default && \
+    rm /var/www/html/index.html && \
+    echo "ServerName localhost" >> /etc/apache2/apache2.conf
+
+COPY data/ /var/www/html
+COPY site_conf/site.conf /etc/apache2/site-enabled/site.conf
+
+RUN chown -R www-data:www-data /var/www/html && \
+    chmod -R 755 /var/www/html
+
+CMD ["apache2ctl", "-D", "FOREGROUND"]
+
