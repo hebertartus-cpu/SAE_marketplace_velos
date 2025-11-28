@@ -1,0 +1,68 @@
+.card {
+    background-color: var(--dark-high-bg);
+    width: 21rem;
+    height: 27rem;
+    border-radius: 25px;
+    border: 2px solid var(--dark-border);
+    display: flex;
+    justify-content: center;
+    margin: 1rem;
+}
+
+.card h1 {
+    color: var(--dark-high-text);
+    text-align: center;
+    margin: 1.25rem 0;
+    font-size: 32px;
+}
+
+.card p {
+    color: var(--dark-low-text);
+    width: 18.5rem;
+    font-size: 14px;
+    margin: 1.25rem 0;
+}
+
+.card button {
+    background-color: var(--dark-mid-bg);
+    color: var(--dark-high-text);
+    border-radius: 10px;
+    border: 2px solid var(--primary);
+    padding: 0.5rem 1.5rem;
+    font-size: 20px;
+}
+
+.card button:hover {
+    background-color: var(--dark-low-primary);
+}
+
+.card img {
+    max-width: 18rem;
+    max-height: 10rem;
+    display: block;
+    margin: 1.25rem auto;
+}
+
+.card ul {
+    padding: 0;
+    list-style: none;
+    justify-content: center;
+    margin: 0;
+}
+
+.acheter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    margin: 1.25rem 0;
+}
+
+.acheter li {
+    display: inline-block;
+}
+
+.acheter h1 {
+    margin: 0;
+    font-size: 20px;
+}
