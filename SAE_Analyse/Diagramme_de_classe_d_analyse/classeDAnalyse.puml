@@ -73,5 +73,6 @@ Boutique "0..*" --> "0..*" Categorie : référence
 Catalogue "1" --> "0..*" Categorie : référence
 Client "1..*" --> "1" Adresse : est localisé à
 Vendeur "1" --> "1" Adresse : est localisé à
+Commande "0..*" --> "1" Adresse : est livré à
 
 @enduml
