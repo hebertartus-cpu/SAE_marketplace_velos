@@ -1,8 +1,124 @@
-body {
-    background-color: var(--dark-low-bg);
-    margin: 0;
+* {
+    box-sizing: border-box;
 }
 
 ul {
     list-style: none;
+}
+
+body {
+    background-color: black;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    position: sticky;   
+    top: 0;
+    background-color: #0D0D0D
+    
+    ;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border:2px solid #666666;
+    padding-bottom: 10px;
+    width: 100%;
+}
+/*#0D0D0D*/
+
+
+.box1_header{
+    display: flex;
+    justify-content: space-between;
+    height: 80px;
+
+}
+
+
+
+.logo{
+    max-height: 100px;
+    width: 150px;
+    padding-left: 50px;
+    margin-top: 10px;
+}
+
+.categories{
+    height: 50px;
+    width: 150px;
+    border-radius: 10px;
+    padding: 0 15px;
+    font-size: 16px;
+    background-color: #1A1A1A;
+    color: #F2F2F2;
+    margin: 15px 0 0 0;
+    border: 2px solid #11A1EE;
+}
+
+.box1_header ul{
+    list-style: none;
+    padding: 0 0 0 10px;
+    
+}
+
+.box1_header ul>li{
+    background-color:#1A1A1A ;
+    color: #F2F2F2;
+    height: 40px;
+    width: 100px;
+    padding: 10px 0 0 10px;
+    border:1px solid #F2F2F2;
+    font-size: 16px;
+
+}
+
+.searchbar{
+    height: 40px;
+    border-radius: 50px;
+    width: 600px;
+    padding-left: 30px;
+    margin: 20px 250px 0 0;
+    background-color: #1A1A1A;
+    color: #B3B3B3;
+    border: 2px solid #666666;
+}
+.searchbar:focus {
+    outline: none;
+}
+
+.bouttons{
+    padding-right: 50px;
+    margin-top: 10px;
+}
+
+.btn-type-1{
+    height: 50px;
+    width: 120px;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 5px;
+    font-size: 16px;
+    background-color: #1A1A1A;
+    color: #F2F2F2;
+    border:2px solid #666666;
+
+}
+
+
+.btn-type-2{
+    height: 50px;
+    width: 120px;
+    border-radius: 10px;
+    padding: 0 15px;
+    font-size: 16px;
+    background-color: black;
+    color: #F2F2F2;
+    margin: 0 15px 0 15px;
+    border: 2px solid #11A1EE;
+
+}
+
+.btn-type-2:hover{
+    opacity: 1.2;
+    background-color: #11a1ee71;
 }
