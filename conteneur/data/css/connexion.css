@@ -1,0 +1,103 @@
+* {
+    box-sizing: border-box;
+}
+
+ul {
+    list-style: none;
+}
+
+body {
+    background-color: black;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    margin-top: 80px;
+}
+
+.connexion-card{
+    background-color: #0D0D0D;
+    color: #F2F2F2;
+    max-width: 800px;
+    height: 800px;
+    border:1px solid #666666;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column; 
+    align-items: center
+}
+
+
+.logo{
+    max-height: 80px;
+    max-width: 300px;
+    margin-top: 50px;
+    border-radius: 15px;
+}
+
+.title{
+    font-weight: bold;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;   
+    margin-top: 50px;
+    margin-bottom: 40px;
+    font-size: 35px ;
+}
+
+
+
+.str-type1{
+    margin: 50px 270px 15px 0;
+    font-weight: bold;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 20px;
+}
+.str-type2{
+    margin: 50px 245px 15px 0;
+    font-weight: bold;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 20px;
+}
+
+.info-btn{
+    height: 40px;
+    border-radius: 50px;
+    width: 400px;
+    padding-left: 30px;
+    margin: 0 60px 0 60px;
+    background-color: #1A1A1A;
+    color: #B3B3B3;
+    border: 2px solid #666666;
+}
+
+.piti-txt1{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 15px;
+    margin-top: 80px;
+}
+.piti-txt2{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.click-here{
+    color: rgb(51, 162, 253);
+}
+
+.seconnecter{
+    background-color: black;
+    color: #F2F2F2;
+    border: 1px solid #11A1EE;
+    margin-top: 20px;
+    width: 230px;
+    height: 65px;
+    font-size: 25px;
+    border-radius: 10px;
+}
+
+.seconnecter:hover{
+    cursor: pointer;
+    opacity: 0.6;
+
+}
