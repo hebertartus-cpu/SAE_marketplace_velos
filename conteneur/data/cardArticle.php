@@ -9,42 +9,26 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-
-    <div class="card">
-        <ul>
-            <li><h1>Lorem Ipsum</h1></li>
-            <li><img src="assets/test.png" alt=""></li>
-            <li><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam.</p></li>
-            <ul class="acheter">
-                <li><h1>8000€</h1></li>
-                <li>
-                    <button>Acheter</button>
-                </li>
-            </ul>
-        </ul>
-    </div>
-
-
-    
-    <?php
-        $articles = array(new Article(),new Article(),new Article(),new Article());
-        foreach ($articles as $article) {
-        ?>
-            <div class="card">
-                <ul>
-                    <li><h1><?php $article->nom ?></h1></li>
-                    <li><img src="assets/<?php $article->id ?>.png" alt="<?php $article->nom ?>"></li>
-                    <li><p><?php $article->description ?></p></li>
-                    <ul class="acheter">
-                        <li><h1><?php $article->prix ?>€</h1></li>
-                        <li>
-                            <button>Acheter</button>
-                        </li>
-                    </ul>
+<div style="display: flex;">
+<?php
+    $articles = array(new Article(1, 65210, 6, "premier"),new Article(2, 8412, 8, "deuxieme"),new Article(3, 98794, 645, "troisieme"),new Article(4, 98465132, 5, "quatrieme"));
+    foreach ($articles as $article) {
+    ?>
+        <div class="card">
+            <ul>
+                <li><h1><?php echo $article->name ?></h1></li>
+                <li><div><img src="assets/<?php echo $article->id ?>.png" alt="<?php echo $article->name ?>"></div></li>
+                <li><p><?php echo $article->description ?></p></li>
+                <ul class="acheter">
+                    <li><h1><?php echo $article->prix/100 ?>€</h1></li>
+                    <li>
+                        <button>Acheter</button>
+                    </li>
                 </ul>
-            </div>
-        <?php } ?>
+            </ul>
+        </div>
+    <?php } ?>
+    </div>
 </body>
 </html>
 
