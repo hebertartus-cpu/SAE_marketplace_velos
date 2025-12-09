@@ -8,8 +8,13 @@
     <title>VéloScope</title>
 </head>
 <body>
+    <?php require_once "navbar.html";?>
 <header>
-
+<a href="connexion.html">page connexion</a><br>
+<a href="inscription.html">page inscription</a><br>
+<a href="detailArticle.php">detailArticle</a><br>
+<a href="cardArticle.php">cardArticle</a><br>
+<a href="navbar.html">navbar</a><br>
 </header>
 </body>
 </html>

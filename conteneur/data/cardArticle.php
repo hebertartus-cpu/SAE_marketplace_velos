@@ -9,9 +9,24 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div style="display: flex;">
+<div style="display: flex;flex-wrap: wrap;">
 <?php
-    $articles = array(new Article(1, 65210, 6, "premier"),new Article(2, 8412, 8, "deuxieme"),new Article(3, 98794, 645, "troisieme"),new Article(4, 98465132, 5, "quatrieme"));
+require_once "model/article.php" ;
+    $articles = array(
+        new Article(1, 65210, 6, "premier"),
+        new Article(2, 8412, 8, "deuxieme"),
+        new Article(3, 98794, 645, "troisieme"),
+        new Article(4, 98465132, 5, "quatrieme"),
+        new Article(1, 65210, 6, "cinq"),
+        new Article(2, 8412, 8, "deuxiemsixe"),
+        new Article(3, 98794, 645, "sept"),
+        new Article(4, 98465132, 5, "huit"),
+        new Article(1, 65210, 6, "neuf"),
+        new Article(2, 8412, 8, "10"),
+        new Article(3, 98794, 645, "eleven"),
+        new Article(4, 98465132, 5, "karante2")
+    );
+    
     foreach ($articles as $article) {
     ?>
         <div class="card">
