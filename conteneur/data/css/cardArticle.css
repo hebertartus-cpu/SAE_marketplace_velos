@@ -1,11 +1,20 @@
+.diplay-card {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 1rem;
+}
+
 .card {
-    background-color: var(--dark-high-bg);
+    background-color: var(--dark-mid-bg);
     width: 21rem;
     height: 27rem;
     border-radius: 25px;
-    border: 2px solid var(--dark-border);
+    border: 2px solid #666666;
+    color: #F2F2F2;
     display: flex;
     justify-content: center;
+    text-align: justify;
     margin: 1rem;
 }
 
@@ -26,10 +35,11 @@
 .card button {
     background-color: var(--dark-mid-bg);
     color: var(--dark-high-text);
-    border-radius: 10px;
-    border: 2px solid var(--primary);
-    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    border: 2px solid #666666;
+    padding: 10px;
     font-size: 20px;
+
 }
 
 .card button:hover {
@@ -71,4 +81,22 @@
 .acheter h1 {
     margin: 0;
     font-size: 20px;
+}
+
+
+.card-box {
+    display: flex;
+    background-color: #1A1A1A;
+    border: 1px solid #666666;
+    color: white;
+    justify-content: center;
+    width: 350px;
+    height: 450px;
+    margin-top: 2rem;
+}
+
+h1.prix{
+    width: 180px;
+    padding-left: 50px;
+
 }
