@@ -33,6 +33,9 @@ $routes->setAutoRoute(true);
 // route since we don't have to scan directories.
 $routes->get('/', 'Home::index');
 
+// si un chemin public/Product/2 est tapé, appelle la fonction index du controlleur Product et lui asse en argument 2
+$routes->get('Product/(:num)','Product::index/$1');
+
 /*
  * --------------------------------------------------------------------
  * Additional Routing
