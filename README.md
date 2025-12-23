@@ -1,3 +1,7 @@
+# En cas de `Whoops! We seem to have hit a snag ... ` de la part de codeigniter
+
+se référer au fichier [Woops.md](./images_php_mysql_phpmyadmin/data/codeigniter/Woops.md) dans le dossier codeigniter
+
 # eq_4_05_BLANCHET-Alex_FENART-Baptiste_GLOANNEC-Paul_HEBERT-Artus
 
 
