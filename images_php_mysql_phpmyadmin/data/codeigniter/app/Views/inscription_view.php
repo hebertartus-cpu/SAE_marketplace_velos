@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="<?php echo base_url('public/assets/css/connexion.css'); ?>">
+    <title>Document</title>
+</head>
+<body>
+    <form action="<?php echo base_url('public/Inscription/inscription'); ?>" method="post">
+        <div class="connexion-card2">
+            <a href="<?php echo base_url('public')?>">
+                <img class="logo" src="<?php echo base_url('public/assets/img/logo.jpg');?>">
+            </a>
+            <p class="title2">Inscription</p>
+                <div class="title-name">
+                    <p class="str-type3">Nom</p>
+                    <p class="str-type3">Prénom</p>
+                </div>
+                <div class="infos-name">
+                    <input type="text" class="info-btn2" placeholder="Nom" name="nom">
+                    <input type="text" class="info-btn2" placeholder="Prénom" name="prenom">
+                </div>
+            <div class="mail-text">
+                <p class="str-type1">Adresse mail</p>
+                <input type="text" class="info-btn" placeholder="Adresse mail" name="mail">
+            </div>
+            <div class="mdp-inscr">
+                <p class="str-type1">Mot de passe</p>
+                <input type="password" class="info-btn" placeholder="Mot de passe" name="mdp">
+                <div class="confirm">
+                    <p class="str-type1">Confirmer mot de passe</p>
+                    <input type="password" class="info-btn" placeholder="Confirmer mot de passe" name="confirmMdp">
+                </div>
+            </div>
+            <p class="piti-txt3">Déjà un compte ? : <a href="connexion.html" class="click-here">Cliquez ici</a></p>
+            <input type="submit" value="Inscription" class="seconnecter">
+        </div>
+    </form>
+</body>
+</html>
