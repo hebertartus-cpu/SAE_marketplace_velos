@@ -39,7 +39,10 @@
     border: 2px solid var(--dark-border);
     padding: 10px;
     font-size: 20px;
+}
 
+.card button a {
+    text-decoration: none;
 }
 
 .card button:hover {

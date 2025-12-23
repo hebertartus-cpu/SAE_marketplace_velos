@@ -12,7 +12,9 @@
 <body>
     <nav class="navbar">
             <div class="box1_header">
-                <a href="navbar.html"><img class="logo" src="<?php echo base_url('public/assets/img/logo.jpg');?>"></a>
+                <a href="<?php echo base_url('public')?>">
+                    <img class="logo" src="<?php echo base_url('public/assets/img/logo.jpg');?>">
+                </a>
                 <div class="display-categories">
                     <button class="categories">Catégories v</button>
                     <ul>
@@ -70,7 +72,7 @@
                         <li>
                         <ul class="acheter">
                             <li><h1 class="prix"><?=$element->prix?>€</h1></li>
-                            <li><button>🛒</button></li>
+                            <li><button><a href="<?php echo base_url("public/Product/" . $element->id)?>">🛒</a></button></li>
                         </ul>
                         </li>
                     </ul>
