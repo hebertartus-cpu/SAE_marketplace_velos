@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="<?php echo base_url('public/assets/css/product.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/style.css'); ?>">
+    <link rel="stylesheet" href="<?php echo base_url('public/assets/css/couleurs.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/cardArticle.css'); ?>">
 </head>
 <body>
@@ -34,16 +36,18 @@
     </nav>
 
     <div id="div_produit">
-        <div id="presentation">
-            <h2><?= $product->name?></h2>
-            <img src="<?php echo base_url("public/assets/img/test.png")?>"><!-- la faut mettre le carousel -->
-        </div>
-        <div id="infos">
-            <h3><?=$product->prix?></h3>
-            <p>Vendu et expédié par : <span>Lorem</span></p>
-            <p>Liraison gratuite le <span>quintidi 10 Nivose</span></p>
-            <p>En Stock</p>
-            <button>Acheter</button>
+        <div id="subdiv-1">
+            <div id="presentation">
+                <h1><?=$product->nom?></h1>
+                <img src="<?php echo base_url("public/assets/img/test.png")?>"><!-- la faut mettre le carousel -->
+            </div>
+            <div id="infos">
+                <h2><?=$product->prix?></h2>
+                <p>Vendu et expédié par : <span id="vendeur">Lorem</span></p>
+                <p>Liraison gratuite le <span id="date-liv">quintidi 10 Nivose</span></p>
+                <p id="stock-text">En Stock</p>
+                <button>Acheter</button>
+            </div>
         </div>
         <div id="description">
             <p><?=$product->desc?></p>

@@ -10,8 +10,8 @@
     width: 21rem;
     height: 27rem;
     border-radius: 25px;
-    border: 2px solid #666666;
-    color: #F2F2F2;
+    border: 2px solid var(--dark-border);
+    color: var(--dark-high-text);
     display: flex;
     justify-content: center;
     text-align: justify;
@@ -36,7 +36,7 @@
     background-color: var(--dark-mid-bg);
     color: var(--dark-high-text);
     border-radius: 50px;
-    border: 2px solid #666666;
+    border: 2px solid var(--dark-border);
     padding: 10px;
     font-size: 20px;
 
@@ -66,7 +66,7 @@
     margin: 0;
 }
 
-.acheter {
+.card .acheter {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -74,11 +74,11 @@
     margin: 1.25rem 0;
 }
 
-.acheter li {
+.card .acheter li {
     display: inline-block;
 }
 
-.acheter h1 {
+.card .acheter h1 {
     margin: 0;
     font-size: 20px;
 }
@@ -86,8 +86,8 @@
 
 .card-box {
     display: flex;
-    background-color: #1A1A1A;
-    border: 1px solid #666666;
+    background-color: var(--dark-high-bg);
+    border: 1px solid var(--dark-border);
     color: white;
     justify-content: center;
     width: 350px;
@@ -95,7 +95,7 @@
     margin-top: 2rem;
 }
 
-h1.prix{
+.card h1.prix{
     width: 180px;
     padding-left: 50px;
 
