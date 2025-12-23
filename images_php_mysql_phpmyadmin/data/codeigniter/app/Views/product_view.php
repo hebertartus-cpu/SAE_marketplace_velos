@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/style.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/couleurs.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/cardArticle.css'); ?>">
-</head>
+   </head>
 <body>
     <nav class="navbar">
             <div class="box1_header">
@@ -41,15 +41,21 @@
                 <h1><?=$product->nom?></h1>
                 <img src="<?php echo base_url("public/assets/img/test.png")?>"><!-- la faut mettre le carousel -->
             </div>
-            <div id="infos">
-                <h2><?=$product->prix?></h2>
+            <form id="infos">
+                <h2><?=$product->prix?>€</h2>
                 <p>Vendu et expédié par : <span id="vendeur">Lorem</span></p>
                 <p>Liraison gratuite le <span id="date-liv">quintidi 10 Nivose</span></p>
                 <p id="stock-text">En Stock</p>
-                <button>Acheter</button>
-            </div>
+                <select id="quantity-select">
+                    <?php for ($i = 1; $i <= $product->stock; $i++): ?>
+                        <option value="<?=$i?>"><?=$i?></option>
+                    <?php endfor; ?>
+                </select>
+                <input type="submit" value="Acheter" id="btn-acheter">
+            </form>
         </div>
         <div id="description">
+            <h2>Description</h2>
             <p><?=$product->desc?></p>
         </div>
     </div>

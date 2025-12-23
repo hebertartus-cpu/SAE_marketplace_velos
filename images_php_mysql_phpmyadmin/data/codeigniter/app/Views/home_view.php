@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/style.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/couleurs.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/cardArticle.css');?>">
-</head>
+    </head>
 <body>
     <nav class="navbar">
             <div class="box1_header">
@@ -43,7 +43,7 @@
                     <li>
                     <ul class="acheter">
                         <li><h1 class="prix"><?=$product->prix?>€</h1></li>
-                        <li><button>🛒</button></li>
+                        <li><button >🛒</button></li>
                     </ul>
                     </li>
                 </ul>

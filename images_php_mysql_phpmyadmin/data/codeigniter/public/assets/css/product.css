@@ -43,6 +43,30 @@
     color: var(--dark-low-text);
 }
 
+#btn-acheter {
+    background-color: var(--dark-high-bg);
+    border-color: var(--primary);
+    height: 4vh;
+    border-style: solid;
+    color: var(--dark-high-text);
+    border-radius: 1.5vw;
+}
+
+#quantity-select {
+    background-color: var(--dark-high-bg);
+    border-color: var(--primary);
+    height: 3vh;
+    border-style: solid;
+    color: var(--dark-high-text);
+    border-radius: 1.5vw;
+    padding-left: 1vw;
+    padding-right: 1vw;
+}
+
+#btn-acheter:hover {
+    background-color: var(--dark-low-primary);
+}
+
 #vendeur {
     color: var(--primary);
 }
