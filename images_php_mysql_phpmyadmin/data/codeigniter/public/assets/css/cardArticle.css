@@ -1,35 +1,45 @@
 .diplay-card {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 .card {
     background-color: var(--dark-mid-bg);
-    width: 21rem;
-    height: 27rem;
+    width: 100%;
+    max-width: 21rem;
+    height: auto;
+    min-height: 27rem;
     border-radius: 25px;
     border: 2px solid var(--dark-border);
     color: var(--dark-high-text);
     display: flex;
-    justify-content: center;
-    text-align: justify;
-    margin: 1rem;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem;
+    margin: 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .card h1 {
     color: var(--dark-high-text);
     text-align: center;
-    margin: 1.25rem 0;
-    font-size: 32px;
+    margin: 0.5rem 0;
+    font-size: 1.5rem;
 }
 
 .card p {
     color: var(--dark-low-text);
-    width: 18.5rem;
-    font-size: 14px;
-    margin: 1.25rem 0;
+    width: 100%;
+    font-size: 0.9rem;
+    margin: 1rem 0;
 }
 
 .card button {
@@ -37,8 +47,9 @@
     color: var(--dark-high-text);
     border-radius: 50px;
     border: 2px solid var(--dark-border);
-    padding: 10px;
-    font-size: 20px;
+    padding: 0.5rem 1rem;
+    font-size: 1.2rem;
+    cursor: pointer;
 }
 
 .card button a {
@@ -52,54 +63,54 @@
 .card img {
     object-fit: contain;
     width: 100%;
-    height: 100%;
+    max-width: 18rem;
+    height: 10rem;
     display: block;
-    margin: 1.25rem auto;
+    margin: 1rem auto;
 }
 
 .card div {
-    width: 18rem;
+    width: 100%;
     height: 10rem;
+    display: flex;
+    justify-content: center;
 }
 
 .card ul {
     padding: 0;
     list-style: none;
-    justify-content: center;
-    margin: 0;
+    width: 100%;
 }
 
-.card .acheter {
+.acheter {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 3rem;
-    margin: 1.25rem 0;
+    gap: 1rem;
+    margin: 1rem 0;
 }
 
-.card .acheter li {
+.acheter li {
     display: inline-block;
 }
 
-.card .acheter h1 {
+.acheter h1 {
     margin: 0;
-    font-size: 20px;
+    font-size: 1.2rem;
 }
 
-
-.card-box {
-    display: flex;
-    background-color: var(--dark-high-bg);
-    border: 1px solid var(--dark-border);
-    color: white;
-    justify-content: center;
-    width: 350px;
-    height: 450px;
-    margin-top: 2rem;
+h1.prix {
+    width: auto;
+    padding: 0;
 }
 
-.card h1.prix{
-    width: 180px;
-    padding-left: 50px;
-
+/* Pour les très petits écrans (1 carte centrée) */
+@media (max-width: 600px) {
+    .diplay-card {
+        grid-template-columns: 1fr;
+    }
+    .card {
+        max-width: 100%;
+        margin: 0 auto;
+    }
 }

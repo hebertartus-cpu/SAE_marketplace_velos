@@ -31,8 +31,8 @@
                 <input class="searchbar" type="search" placeholder="Rechercher" >
 
                 <div class="bouttons">
-                <button class="btn-type-1-inscription"><a href="inscription.html">Inscription</a></button>
-                <button class="btn-type-1" ><a href="connexion.html">Connexion</a></button>
+                <button class="btn-type-1-inscription"><a href="<?php echo base_url('public/Inscription')?>">Inscription</a></button>
+                <button class="btn-type-1" ><a href="<?php echo base_url('public/Connexion')?>">Connexion</a></button>
                 </div>
             </div>
     </nav>

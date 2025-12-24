@@ -7,7 +7,7 @@
     <title>Document</title>
 </head>
 <body>
-    <form action="<?php echo base_url('public/Inscription/inscription'); ?>" method="post">
+    <form action="<?php echo site_url('Inscription/inscription'); ?>" method="post">
         <div class="connexion-card2">
             <a href="<?php echo base_url('public')?>">
                 <img class="logo" src="<?php echo base_url('public/assets/img/logo.jpg');?>">
@@ -33,7 +33,7 @@
                     <input type="password" class="info-btn" placeholder="Confirmer mot de passe" name="confirmMdp">
                 </div>
             </div>
-            <p class="piti-txt3">Déjà un compte ? : <a href="connexion.html" class="click-here">Cliquez ici</a></p>
+            <p class="piti-txt3">Déjà un compte ? : <a href="<?php echo base_url('public/Connexion'); ?>" class="click-here">Cliquez ici</a></p>
             <input type="submit" value="Inscription" class="seconnecter">
         </div>
     </form>

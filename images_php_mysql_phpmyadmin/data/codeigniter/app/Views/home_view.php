@@ -11,7 +11,7 @@
 <body>
     <nav class="navbar">
             <div class="box1_header">
-                <a href="<?php echo base_url('public')?>">
+                <a href="<?php echo base_url('public'); ?>">
                     <img class="logo" src="<?php echo base_url('public/assets/img/logo.jpg');?>">
                 </a>
                 <div class="display-categories">
@@ -30,8 +30,8 @@
                 <input class="searchbar" type="search" placeholder="Rechercher" >
 
                 <div class="bouttons">
-                <button class="btn-type-1-inscription"><a href="inscription.html">Inscription</a></button>
-                <button class="btn-type-1" ><a href="connexion.html">Connexion</a></button>
+                <button class="btn-type-1-inscription"><a href="<?php echo base_url('public/Inscription'); ?>">Inscription</a></button>
+                <button class="btn-type-1"><a href="<?php echo base_url('public/Connexion'); ?>">Connexion</a></button>
                 </div>
             </div>
     </nav>
@@ -45,7 +45,7 @@
                     <li>
                     <ul class="acheter">
                         <li><h1 class="prix"><?=$product->prix?>€</h1></li>
-                        <li><button><a href="<?php echo base_url("public/Product/" . $product->id)?>">🛒</a></button></li>
+                        <li><button><a href="<?php echo base_url('public/Product/' . $product->id)?>">🛒</a></button></li>
                     </ul>
                     </li>
                 </ul>
