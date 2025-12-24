@@ -135,6 +135,10 @@ body {
     gap: 10px;
 }
 
+.bouttons h3 {
+    color: var(--dark-high-text);
+}
+
 .btn-type-1-inscription, .btn-type-1 {
     height: 50px;
     width: 120px;

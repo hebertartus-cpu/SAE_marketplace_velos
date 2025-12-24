@@ -176,5 +176,16 @@ body {
     margin-top: 60px;
 }
 
+#error {
+    background-color: #5f0707;
+    color: #F2F2F2;
+    border: 1px solid #ee1111;
+    margin-top: 20px;
+    width: 230px;
+    height: 65px;
+    border-radius: 10px;
+    text-align: center;
+}
+
 
 

@@ -6,13 +6,13 @@ use App\Models\DbUserModel;
 
 class Inscription extends BaseController
 {
-    public function index() {
-        return view('inscription_view');
+    public function index($erreur = null) {
+        $data['erreur'] = $erreur;
+        return view('inscription_view', $data);
     }
 
     public function inscription() {
         // Récupérer l'instance de la classe Request
-        $request = \Config\Services::request();
 
         $nom = $this->request->getPost('nom');
         $prenom = $this->request->getPost('prenom');
@@ -23,7 +23,15 @@ class Inscription extends BaseController
         $dbUserModel = new DbUserModel();
 
         // vérifie que le mot de passe est bien le même et que l'email n'existe pas déjà
-        if ($mdp == $confirmMdp && empty($dbUserModel->where('mail', $mail)->findAll())) {
+        if ($mdp != $confirmMdp) {
+
+            return $this->index('mdp');
+
+        } else if (!empty($dbUserModel->where('mail', $mail)->findAll())) {
+
+            return $this->index('mail');
+
+        } else {
 
             $nvUser = new \App\Entities\UserEntity();
 
@@ -42,8 +50,6 @@ class Inscription extends BaseController
 
             return redirect()->to(base_url('public'));
         }
-
-        return null;
     }
 
 }

@@ -7,7 +7,7 @@
     <title>Document</title>
 </head>
 <body>
-    <form action="<?php echo site_url('Inscription/inscription'); ?>" method="post">
+    <form action="<?php echo base_url('public/Inscription/inscription'); ?>" method="post">
         <div class="connexion-card2">
             <a href="<?php echo base_url('public')?>">
                 <img class="logo" src="<?php echo base_url('public/assets/img/logo.jpg');?>">
@@ -33,6 +33,16 @@
                     <input type="password" class="info-btn" placeholder="Confirmer mot de passe" name="confirmMdp">
                 </div>
             </div>
+
+            <?php if($erreur != null) : ?>
+                <div id="error">
+                    <?php if($erreur == 'mail') : ?>
+                        <p>Ce mail est déjà enregistré</p>
+                    <?php elseif ($erreur == 'mdp') : ?>
+                        <p>erreure lors de la confirmation du mot de passe</p>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
             <p class="piti-txt3">Déjà un compte ? : <a href="<?php echo base_url('public/Connexion'); ?>" class="click-here">Cliquez ici</a></p>
             <input type="submit" value="Inscription" class="seconnecter">
         </div>

@@ -30,8 +30,12 @@
                 <input class="searchbar" type="search" placeholder="Rechercher" >
 
                 <div class="bouttons">
-                <button class="btn-type-1-inscription"><a href="<?php echo base_url('public/Inscription'); ?>">Inscription</a></button>
-                <button class="btn-type-1"><a href="<?php echo base_url('public/Connexion'); ?>">Connexion</a></button>
+                    <?php if ($session->get('nom') == null) :?>
+                        <button class="btn-type-1-inscription"><a href="<?php echo base_url('public/Inscription'); ?>">Inscription</a></button>
+                        <button class="btn-type-1"><a href="<?php echo base_url('public/Connexion'); ?>">Connexion</a></button>
+                    <?php else: ?>
+                        <h3>Bonjour <?=$session->get('prenom')?> </h3>
+                    <?php endif;?>
                 </div>
             </div>
     </nav>

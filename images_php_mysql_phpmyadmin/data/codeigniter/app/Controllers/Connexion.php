@@ -2,12 +2,39 @@
 
 namespace App\Controllers;
 
-use App\Models\DbProductModel;
+use App\Models\DbUserModel;
 
 class Connexion extends BaseController
 {
-    public function index()
-    {   
-        return view('connexion_view');
+    public function index($erreur = null)
+    {
+        $data['erreur'] = $erreur;
+        return view('connexion_view', $data);
+    }
+
+    public function connexion() {
+
+        $mail = $this->request->getPost('mail');
+        $password = $this->request->getPost('password');
+
+        $dbUserModel = new DbUserModel();
+
+        $user = $dbUserModel->where('mail', $mail)->first();
+
+        if ($user == null) {
+            return $this->index(true);
+        }
+
+        if ($user->mdp != $password) {
+            return $this->index(true);
+        }
+
+        $session = \Config\Services::session();
+
+        $session->set('nom', $user->nom);
+        $session->set('prenom', $user->prenom);
+        $session->set('mail', $mail);
+
+        return redirect()->to(base_url('public'));
     }
 }
