@@ -28,7 +28,7 @@
             <?php endif; ?>
 
             <p class="piti-txt1">Pas encore de compte ? : <a href="<?php echo base_url('public/Inscription'); ?>" class="click-here">Inscription</a></p>
-            <p class="piti-txt2">Mot de passe oublié ? : <a href="<?php echo base_url('public/Connexion'); ?>" class="click-here">Cliquez ici</a></p>
+            <p class="piti-txt2">Mot de passe oublié ? : <a href="<?php echo base_url('public/Connexion/forgotPassword'); ?>" class="click-here">Cliquez ici</a></p>
             <input class="seconnecter" type="submit" value="Se Connecter">
         </div>
     </form>

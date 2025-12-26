@@ -12,7 +12,7 @@ body {
     margin: 0;
     padding: 0;
     display: flex;
-    flex-direction: column; 
+    flex-direction: column;
     align-items: center;
     margin-top: 20px;
 }
@@ -26,7 +26,7 @@ body {
     border-radius: 25px;
     display: flex;
     margin-top: 25px;
-    flex-direction: column; 
+    flex-direction: column;
     align-items: center
 }
 
@@ -39,7 +39,7 @@ body {
 
 .title{
     font-weight: bold;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;   
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     padding-top: 10px;
     margin-top: 30px;
     margin-bottom: 40px;
@@ -98,7 +98,7 @@ body {
 }
 .duo{
     display: flex;
-    flex-direction: row; 
+    flex-direction: row;
     align-items: center;
     margin-top: 20px;
     margin-right: auto;
@@ -108,7 +108,7 @@ body {
 
 .duo2{
     display: flex;
-    flex-direction: row; 
+    flex-direction: row;
     align-items: center;
     margin-top: 20px;
     padding-left: 30px;
@@ -117,4 +117,9 @@ body {
 
 .click-here{
     color: rgb(51, 162, 253);
+}
+
+.seconnecter a {
+    color: #F2F2F2;
+    text-decoration: none;
 }

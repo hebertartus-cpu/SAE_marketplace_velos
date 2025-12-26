@@ -37,4 +37,12 @@ class Connexion extends BaseController
 
         return redirect()->to(base_url('public'));
     }
+
+    public function forgotPassword() {
+        return view('mdp_oubli_view');
+    }
+
+    public function verifyInfo() {
+        return view('info_a_verifier_view');
+    }
 }
