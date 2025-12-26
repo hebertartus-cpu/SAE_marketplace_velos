@@ -1,10 +1,20 @@
-* {
-    box-sizing: border-box;
+:root {
+    --dark-bg: #0D0D0D;
+    --dark-mid-bg: #1A1A1A;
+    --dark-high-text: #F2F2F2;
+    --dark-low-text: #B3B3B3;
+    --dark-low-primary: #0099ffd5;
 }
 
-a{
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+a {
     text-decoration: none;
-    color: #F2F2F2;
+    color: var(--dark-high-text);
 }
 
 ul {
@@ -12,148 +22,195 @@ ul {
 }
 
 body {
-    background-color: black;
-    margin: 0;
-    padding: 0;
+    background-color: var(--dark-bg);
+    font-family: Arial, sans-serif;
 }
 
 .navbar {
-    position: sticky;   
+    position: sticky;
     top: 0;
-    background-color: #0D0D0D
-    
-    ;
+    background-color: var(--dark-bg);
     border-bottom-left-radius: 20px;
     border-bottom-right-radius: 20px;
-    border:2px solid #666666;
+    border: 2px solid #666666;
     padding-bottom: 10px;
     width: 100%;
+    z-index: 100;
 }
-/*#0D0D0D*/
 
-
-.box1_header{
+.box1_header {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     height: 80px;
-
+    padding: 0 20px;
+    position: relative;
 }
 
-
-
-.logo{
+.logo {
     max-height: 60px;
-    max-width: 350px;
-    margin-left: 50px;
-    margin-top: 10px;
+    max-width: 200px;
     border-radius: 15px;
 }
 
-.categories{
-    height: 50px;
+.categories {
     width: 150px;
     border-radius: 10px;
-    padding: 0 15px;
+    padding: 10px 15px;
     font-size: 16px;
-    background-color: #1A1A1A;
-    color: #F2F2F2;
-    margin: 15px 0 0 0;
+    background-color: var(--dark-mid-bg);
+    color: var(--dark-high-text);
     border: 2px solid #11A1EE;
+    cursor: pointer;
 }
 
+.display-categories {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
 
-.box1_header ul{
+.box1_header ul {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
     padding: 0;
     margin: 0;
-
-    
+    width: 150px;
+    z-index: 1000;
 }
 
-.box1_header ul>li{
-    background-color:#1A1A1A ;
-    color: #F2F2F2;
+.box1_header ul > li {
+    background-color: var(--dark-mid-bg);
+    color: var(--dark-high-text);
     height: 40px;
-    width:  150px;
+    width: 100%;
     padding: 10px 0 0 10px;
-    border:1px solid #F2F2F2;
+    border: 1px solid var(--dark-high-text);
     font-size: 16px;
-
-
 }
-.display-categories:hover button {
-    border-bottom-left-radius:0px;
-    border-bottom-right-radius:0px;
+
+.display-categories:hover .categories {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
 }
-.display-categories:hover ul{
+
+.display-categories:hover ul {
     display: block;
 }
-.last-li{
-    border-bottom-left-radius:15px;
-    border-bottom-right-radius:15px;
+
+.last-li {
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
 }
 
-.searchbar{
+.searchbar {
     height: 40px;
     border-radius: 50px;
-    width: 600px;
+    width: 100%;
+    max-width: 600px;
     padding-left: 30px;
-    margin: 20px 250px 0 0;
-    background-color: #1A1A1A;
-    color: #B3B3B3;
+    margin: 10px 0;
+    background-color: var(--dark-mid-bg);
+    color: var(--dark-low-text);
     border: 2px solid #666666;
 }
+
 .searchbar:focus {
     outline: none;
 }
 
-.bouttons{
-    padding-right: 50px;
-    margin-top: 10px;
+.bouttons {
+    display: flex;
+    gap: 10px;
 }
 
-.btn-type-1-inscription{
+.btn-type-1-inscription, .btn-type-1 {
     height: 50px;
     width: 120px;
     border-radius: 10px;
     padding: 10px;
-    margin: 5px;
     font-size: 16px;
-    background-color: #0099ffd5;
-    color: #F2F2F2;
-    border:2px solid #666666;
-
+    background-color: var(--dark-mid-bg);
+    color: var(--dark-high-text);
+    border: 2px solid #666666;
 }
 
-.btn-type-1{
-    height: 50px;
-    width: 120px;
-    border-radius: 10px;
-    padding: 10px;
-    margin: 5px;
-    font-size: 16px;
-    background-color: #1A1A1A;
-    color: #F2F2F2;
-    border:2px solid #666666;
-
+.btn-type-1-inscription {
+    background-color: var(--dark-low-primary);
 }
 
-.btn-type-2{
+.btn-type-2 {
     height: 50px;
     width: 120px;
     border-radius: 10px;
     padding: 0 15px;
     font-size: 16px;
-    background-color: black;
-    color: #F2F2F2;
-    margin: 0 15px 0 15px;
+    background-color: var(--dark-bg);
+    color: var(--dark-high-text);
+    margin: 0 15px;
     border: 2px solid #11A1EE;
-
 }
 
-.btn-type-2:hover{
+.btn-type-2:hover {
     opacity: 1.2;
     background-color: #11a1ee71;
 }
 
+/* Pour les écrans moyens (tablettes) */
+@media (max-width: 1024px) {
+    .box1_header {
+        padding: 0 10px;
+    }
+    .searchbar {
+        width: 60%;
+    }
+}
 
+/* Pour les petits écrans (mobile) */
+@media (max-width: 768px) {
+    .box1_header {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px;
+        justify-content: flex-start;
+    }
+    .logo {
+        max-width: 150px;
+        margin: 0 10px 0 0;
+    }
+    .searchbar {
+        width: 100%;
+        margin: 10px 0;
+        order: 3;
+    }
+    .bouttons {
+        width: auto;
+        order: 2;
+        margin-left: auto;
+    }
+    .display-categories {
+        order: 1;
+    }
+}
+
+/* Pour les très petits écrans */
+@media (max-width: 480px) {
+    .box1_header {
+        flex-direction: column;
+        align-items: center;
+    }
+    .logo, .display-categories, .searchbar, .bouttons {
+        width: 100%;
+        margin: 5px 0;
+    }
+    .bouttons {
+        justify-content: center;
+    }
+    .btn-type-1-inscription, .btn-type-1 {
+        width: 48%;
+        margin: 0 1%;
+    }
+}
