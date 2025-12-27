@@ -34,6 +34,7 @@ class Connexion extends BaseController
         $session->set('nom', $user->nom);
         $session->set('prenom', $user->prenom);
         $session->set('mail', $mail);
+        $session->set('role', $user->role);
 
         return redirect()->to(base_url('public'));
     }

@@ -39,6 +39,7 @@ class Inscription extends BaseController
             $nvUser->prenom = $prenom;
             $nvUser->mail = $mail;
             $nvUser->mdp = $mdp;
+            $nvUser->role = "client";
 
             $dbUserModel->insert($nvUser);
 
@@ -47,6 +48,7 @@ class Inscription extends BaseController
             $session->set('nom', $nom);
             $session->set('prenom', $prenom);
             $session->set('mail', $mail);
+            $session->set('role', 'client');
 
             return redirect()->to(base_url('public'));
         }
