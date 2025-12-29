@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Accueil</title>
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/style.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/couleurs.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/cardArticle.css');?>">
@@ -35,6 +35,7 @@
                         <button class="btn-type-1"><a href="<?php echo base_url('public/Connexion'); ?>">Connexion</a></button>
                     <?php else: ?>
                         <h3><a href="<?= base_url('public/Dashboard') ?>">Bonjour <?=$session->get('prenom')?> </a></h3>
+                        <h3><a href="<?= base_url('public/Connexion/deconnexion') ?>">Deconnexion</a></h3>
                     <?php endif;?>
                 </div>
             </div>

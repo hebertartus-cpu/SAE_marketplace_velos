@@ -1,3 +1,11 @@
+<?php
+
+$session = \Config\Services::session();
+
+$identifiant = $session->get('mail') ?? '';
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +13,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/connexion.css'); ?>">
     
-    <title>Document</title>
+    <title>Connexion</title>
 </head>
 <body>
     <form action="<?php echo base_url('public/Connexion/connexion'); ?>" method="post">
@@ -14,7 +22,7 @@
             <h1 class="title">Connexion</h1>
             <div>
                 <p class="str-type1">Identifiant :</p>
-                <input type="text" placeholder="Identifiant" class="info-btn" name="mail">
+                <input type="text" placeholder="Identifiant" class="info-btn" name="mail" value="<?= $identifiant ?>">
             </div>
             <div>
                 <p class="str-type2">Mot de passe :</p>

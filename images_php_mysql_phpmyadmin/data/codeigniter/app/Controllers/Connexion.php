@@ -8,6 +8,12 @@ class Connexion extends BaseController
 {
     public function index($erreur = null)
     {
+        $mail = $this->request->getPost('mail');
+
+        $session = \Config\Services::session();
+
+        $session->set('mail', $mail);
+
         $data['erreur'] = $erreur;
         return view('connexion_view', $data);
     }
@@ -15,6 +21,7 @@ class Connexion extends BaseController
     public function connexion() {
 
         $mail = $this->request->getPost('mail');
+        
         $password = $this->request->getPost('password');
 
         $dbUserModel = new DbUserModel();
@@ -45,5 +52,11 @@ class Connexion extends BaseController
 
     public function verifyInfo() {
         return view('info_a_verifier_view');
+    }
+
+    public function deconnexion() {
+        $session = \Config\Services::session();
+        $session->destroy();
+        return redirect()->to(base_url('public'));
     }
 }
