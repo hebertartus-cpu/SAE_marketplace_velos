@@ -67,9 +67,9 @@ body {
     width: 400px;
     padding-left: 30px;
     margin: 0 60px 0 60px;
-    background-color: #1A1A1A;
-    color: #B3B3B3;
-    border: 2px solid #666666;
+    background-color: var(--dark-high-bg);
+    color: var(--dark-low-text);
+    border: 2px solid var(--dark-border);
 }
 
 
@@ -178,12 +178,13 @@ body {
 
 #error {
     background-color: #5f0707;
-    color: #F2F2F2;
+    color: var(--dark-high-text);
     border: 1px solid #ee1111;
-    margin-top: 20px;
+    margin: 2vh auto;
     width: 230px;
-    height: 65px;
     border-radius: 10px;
+    padding-top: 0.5vh;
+    padding-bottom: 0.5vh;
     text-align: center;
 }
 

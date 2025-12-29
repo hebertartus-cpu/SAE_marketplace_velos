@@ -12,6 +12,7 @@ $identifiant = $session->get('mail') ?? '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/connexion.css'); ?>">
+    <link rel="stylesheet" href="<?php echo base_url('public/assets/css/couleurs.css'); ?>">
     
     <title>Connexion</title>
 </head>
