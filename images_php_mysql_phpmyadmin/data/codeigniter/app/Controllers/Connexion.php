@@ -38,6 +38,7 @@ class Connexion extends BaseController
 
         $session = \Config\Services::session();
 
+        $session->set('id', $user->id);
         $session->set('nom', $user->nom);
         $session->set('prenom', $user->prenom);
         $session->set('mail', $mail);

@@ -10,15 +10,6 @@ use CodeIgniter\Database\Exceptions\DataException;
 class Dashboard extends BaseController
 {
     function index($error = null) {
-        if (session()->get('role') == 'client') {
-            return $this->client($error);
-        } else {
-            return $this->vendeur();
-        }
-    }
-
-    function client($error) {
-
         $dbCommandes = new DbCommandeModel();
         $dbUser = new DbUserModel();
         $dbProduits = new DbProductModel();
@@ -40,7 +31,7 @@ class Dashboard extends BaseController
         $data['produits'] = $produits;
         $data['user'] = $user;
 
-        return view('dashboard_client_view', $data);
+        return view('dashboard_view', $data);
     }
 
     function modifInfos() {
@@ -83,7 +74,38 @@ class Dashboard extends BaseController
         return $this->index("ok");
     }
 
-    function vendeur() {
-        return null;
+    function ajoutProduit() {
+        $id = session()->get('id');
+
+        $nom = $_POST['nom_produit'] ?? "";
+        $prix = $_POST['prix'] ?? "";
+        $stock = $_POST['stock'] ?? "";
+        $desc = $_POST['desc'] ?? "";
+
+        $session = \Config\Services::session();
+
+        $session->set('nom_produit', $nom);
+        $session->set('prix', $prix);
+        $session->set('stock', $stock);
+        $session->set('desc', $desc);
+
+        $dbProductModel = new DbProductModel();
+
+        if ($nom === "" || $prix === "" || $stock === "" || $desc === "") {
+            $error = "ajout_incomplet";
+            return $this->index($error);
+        }
+
+        $nvProduit = new \App\Entities\ProductEntity();
+
+        $nvProduit->nom = $nom;
+        $nvProduit->prix = $prix;
+        $nvProduit->stock = $stock;
+        $nvProduit->desc = $desc;
+        $nvProduit->vendeur = $id;
+
+        $dbProductModel->insert($nvProduit);
+
+        return redirect()->to(base_url('public/Dashboard'));
     }
 }
