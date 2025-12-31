@@ -10,6 +10,19 @@ use CodeIgniter\Database\Exceptions\DataException;
 class Dashboard extends BaseController
 {
     function index($error = null) {
+        $role = session()->get('role');
+        
+        if (!isset($role)) {
+
+            return redirect()->to(base_url('public/Home'));
+
+        } elseif ($role == 'vendeur') {
+
+            $productModel = new DbProductModel();
+            $productsVendeur = $productModel->where('vendeur', session()->get('id'))->findAll();
+            $data['productsVendeur'] = $productsVendeur;
+        }
+
         $dbCommandes = new DbCommandeModel();
         $dbUser = new DbUserModel();
         $dbProduits = new DbProductModel();
@@ -43,6 +56,10 @@ class Dashboard extends BaseController
         $nv_mdp = $_POST['nv_mdp'];
         $confirm_mdp = $_POST['confirm_mdp'];
 
+        if ($nv_mail == "" || $nom == "" || $prenom == "") {
+            return redirect()->to(base_url('public/Dashboard/index/incomplet'));
+        }
+
         $dbUser = new DbUserModel();
         $user = $dbUser->where('mail', $mail)->first();
 
@@ -53,9 +70,9 @@ class Dashboard extends BaseController
         if ($nv_mdp != null) {
 
             if ($ancien_mdp != $user->mdp) {
-                return $this->index("mdp");
+                return redirect()->to(base_url('public/Dashboard/index/mdp'));
             } else if ($nv_mdp != $confirm_mdp) {
-                return $this->index("confirm");
+                return redirect()->to(base_url('public/Dashboard/index/confirm'));
             } else {
                 $user->mdp = $nv_mdp;
             }
@@ -71,7 +88,7 @@ class Dashboard extends BaseController
         session()->set('mail', $user->mail);
         session()->set('role', $user->role);
 
-        return $this->index("ok");
+        return redirect()->to(base_url('public/Dashboard/index/ok'));
     }
 
     function ajoutProduit() {
@@ -84,17 +101,19 @@ class Dashboard extends BaseController
 
         $session = \Config\Services::session();
 
-        $session->set('nom_produit', $nom);
-        $session->set('prix', $prix);
-        $session->set('stock', $stock);
-        $session->set('desc', $desc);
-
         $dbProductModel = new DbProductModel();
 
         if ($nom === "" || $prix === "" || $stock === "" || $desc === "") {
-            $error = "ajout_incomplet";
-            return $this->index($error);
+
+            $session->set('nom_produit', $nom);
+            $session->set('prix', $prix);
+            $session->set('stock', $stock);
+            $session->set('desc', $desc);
+
+            return redirect()->to(base_url('public/Dashboard/index/ajout_incomplet'));
         }
+
+        $session->remove(['nom_produit', 'prix', 'stock', 'desc']);
 
         $nvProduit = new \App\Entities\ProductEntity();
 
@@ -106,6 +125,6 @@ class Dashboard extends BaseController
 
         $dbProductModel->insert($nvProduit);
 
-        return redirect()->to(base_url('public/Dashboard'));
+        return redirect()->to(base_url('public/Dashboard/index/ajout_ok'));
     }
 }

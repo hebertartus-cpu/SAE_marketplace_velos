@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/style.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/Dashboard.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/couleurs.css'); ?>">
+    <link rel="stylesheet" href="<?php echo base_url('public/assets/css/cardArticle.css'); ?>">
 </head>
 <body>
 <nav class="navbar">
@@ -80,6 +81,10 @@
                     <div id="error">
                         <p>Mot de passe et confirmation différents</p>
                     </div>
+                <?php elseif ($error == "incomplet") : ?>  
+                    <div id="error">
+                        <p>Informations manquantes</p>
+                    </div>  
                 <?php elseif ($error == "ok") : ?>
                     <div id="done">
                         <p>Modifications effectuée</p>
@@ -99,7 +104,7 @@
                 <div class="details_ajout">
                     <label for="nom_produit">Nom : </label>
                     <input class="text_input" type="text" name="nom_produit" value="<?= session()->get('nom_produit') ?>">
-                    <label for="prix">Prix(€) : </label>
+                    <label for="prix">Prix (€) : </label>
                     <input class="text_input" type="text" name="prix" value="<?= session()->get('prix') ?>">
                     <label for="stock">Stock : </label>
                     <input class="text_input" type="text" name="stock" value="<?= session()->get('stock') ?>">
@@ -110,7 +115,7 @@
                     <div id="error">
                         <p>Veuillez remplir tous les champs</p>
                     </div>
-                <?php else : ?>
+                <?php elseif ($error == "ajout_ok") : ?>
                     <div id="done">
                         <p>Ajout effectué</p>
                     </div>
@@ -118,22 +123,27 @@
                 <input id="button" type="submit" value="Ajouter">
             </form>
         </div>
-        <div id="modif_produit">
-            <h1>Modifier un Produit</h1>
-            <form action="" method="post">
-                <div class="details_modif">
-                    <label for="nom">Nom : </label>
-                    <input class="text_input" type="text" name="nom">
-                    <label for="prix">Prix(€) : </label>
-                    <input class="text_input" type="text" name="prix">
-                    <label for="stock">Stock : </label>
-                    <input class="text_input" type="text" name="stock">
-                    <label for="desc">Description : </label>
-                    <textarea class="text_input" name="desc" rows="5" cols="33" placeholder="Description du produit..."></textarea>
-                </div>
-                <input id="button" type="submit" value="Modifier">
-            </form>
-        </div>
+    </div>
+    <div id="produits">
+        <h1>Mes produits</h1>
+        <input class="searchbar" type="search" placeholder="Rechercher" >
+        <div class="diplay-card">
+            <?php foreach ($productsVendeur as $productVendeur): ?>
+            <div class="card">
+                <ul>
+                    <li><h1><?= $productVendeur->nom?></h1></li>
+                    <li><div><img src="<?php echo base_url("public/assets/img/test.png")?>" alt="produit"></div></li>
+                    <li><p><?=$productVendeur->desc?></p></li>
+                    <li>
+                    <ul class="acheter">
+                        <li><h1 class="prix"><?=$productVendeur->prix?>€</h1></li>
+                        <li><button><a href="<?php echo base_url('public/ModifProduit/index/' . $productVendeur->id)?>">⚙️</a></button></li>
+                    </ul>
+                    </li>
+                </ul>
+            </div>
+            <?php endforeach; ?>
+        </div> 
     </div> 
     <?php endif; ?>   
 </div>

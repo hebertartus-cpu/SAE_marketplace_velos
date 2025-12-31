@@ -5,6 +5,8 @@ body {
 
 #content {
     display: flex;
+    justify-content: center;
+    align-items: center;
     flex-direction: column;
 }
 
@@ -13,7 +15,7 @@ body {
     flex-direction: row;
 }
 
-#commandes , #infos , #ajout_produit , #modif_produit {
+#commandes , #infos , #ajout_produit {
     color: var(--dark-low-text);
     background-color: var(--dark-mid-bg);
     border-style: solid;
@@ -27,12 +29,27 @@ body {
     width: 49vw;
 }
 
+#produits {
+    color: var(--dark-low-text);
+    background-color: var(--dark-mid-bg);
+    border-style: solid;
+    border-color: var(--dark-border);
+    border-width: 1px;
+    border-radius: 1.5vw;
+    padding-left: 1vw;
+    padding-right: 1vw;
+    margin-top: 1vh;
+    margin-bottom: 1vh;
+    margin-left: 1vw;
+    margin-right: 1vw;
+}
+
 #commandes , #ajout_produit {
     margin-left: 1vw;
     margin-right: 0.5vw;
 }
 
-#infos , #modif_produit {
+#infos {
     margin-left: 0.5vw;
     margin-right: 1vw;
 }
@@ -41,7 +58,7 @@ h1, #commandes h3 {
     color: var(--dark-high-text);
 }
 
-.details_commande, .details_infos, .details_ajout, .details_modif {
+.details_commande, .details_infos, .details_ajout {
     background-color: var(--dark-high-bg);
     border-style: solid;
     border-color: var(--dark-border);
@@ -52,7 +69,7 @@ h1, #commandes h3 {
     padding: 1vh 1vw;
 }
 
-.details_infos, .details_ajout, .details_modif {
+.details_infos, .details_ajout {
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
