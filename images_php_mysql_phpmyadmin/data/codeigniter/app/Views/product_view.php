@@ -31,8 +31,13 @@
                 <input class="searchbar" type="search" placeholder="Rechercher" >
 
                 <div class="bouttons">
-                <button class="btn-type-1-inscription"><a href="<?php echo base_url('public/Inscription')?>">Inscription</a></button>
-                <button class="btn-type-1" ><a href="<?php echo base_url('public/Connexion')?>">Connexion</a></button>
+                    <?php if (session()->get('nom') == null) :?>
+                        <button class="btn-type-1-inscription"><a href="<?php echo base_url('public/Inscription'); ?>">Inscription</a></button>
+                        <button class="btn-type-1"><a href="<?php echo base_url('public/Connexion'); ?>">Connexion</a></button>
+                    <?php else: ?>
+                        <h3><a href="<?= base_url('public/Dashboard') ?>">Bonjour <?=session()->get('prenom')?> </a></h3>
+                        <button class="btn-type-1"><a href="<?= base_url('public/Connexion/deconnexion') ?>">Deconnexion</a></button>
+                    <?php endif;?>
                 </div>
             </div>
     </nav>
@@ -43,12 +48,12 @@
                 <h1><?=$product->nom?></h1>
                 <img src="<?php echo base_url("public/assets/img/test.png")?>"><!-- la faut mettre le carousel -->
             </div>
-            <form id="infos">
+            <form id="infos" action="<?php echo base_url("public/Product/acheter")?>" method="post">
                 <h2><?=$product->prix?>€</h2>
                 <p>Vendu et expédié par : <span id="vendeur">Lorem</span></p>
                 <p>Liraison gratuite le <span id="date-liv">quintidi 10 Nivose</span></p>
                 <p id="stock-text">En Stock</p>
-                <select id="quantity-select">
+                <select name="quantite" id="quantity-select">
                     <?php for ($i = 1; $i <= $product->stock; $i++): ?>
                         <option value="<?=$i?>"><?=$i?></option>
                     <?php endfor; ?>

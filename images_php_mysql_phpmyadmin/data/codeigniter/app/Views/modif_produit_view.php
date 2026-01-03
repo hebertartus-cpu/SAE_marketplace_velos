@@ -32,6 +32,7 @@
 
         <div class="bouttons">
             <h3><a href="<?= base_url('public/Dashboard') ?>">Bonjour <?=session()->get('prenom')?> </a></h3>
+            <button class="btn-type-1"><a href="<?= base_url('public/Connexion/deconnexion') ?>">Deconnexion</a></button>
         </div>
     </div>
 </nav>

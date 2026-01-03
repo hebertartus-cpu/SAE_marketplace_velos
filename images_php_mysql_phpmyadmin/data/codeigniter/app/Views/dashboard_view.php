@@ -32,6 +32,7 @@
 
         <div class="bouttons">
             <h3>Bonjour <?=session()->get('prenom')?> </h3>
+            <button class="btn-type-1"><a href="<?= base_url('public/Connexion/deconnexion') ?>">Deconnexion</a></button>
         </div>
     </div>
 </nav>
@@ -43,7 +44,7 @@
             <div class="details_commande">
                 <div class="premiere_ligne">
                     <h3><?= $produit['produit']->nom?></h3>
-                    <h3><?=$produit['produit']->prix?>€</h3>
+                    <h3><?=$produit['produit']->prix * $produit['commande']->quantite?>€</h3>
                     <p>Qté : <?=$produit['commande']->quantite?></p>
                 </div>
                 <div class="deuxieme_ligne">
