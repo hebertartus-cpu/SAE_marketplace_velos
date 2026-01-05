@@ -39,7 +39,7 @@
 <div id="content">
     <div id="modif_produit">
         <h1>Modifier un Produit</h1>
-        <form action="<?= base_url('public/ModifProduit/modifProduit/')?>" method="post">
+        <form action="<?= base_url('public/ModifProduit/modifProduit/')?>" method="post" enctype="multipart/form-data">
              <div class="details_modif">
                     <input type="hidden" name="id" value="<?= $product->id ?>">
                     <label for="nom_produit">Nom : </label>
@@ -57,6 +57,8 @@
                     </select>
                     <label for="desc">Description : </label>
                     <textarea class="text_input" name="desc" rows="5" cols="33" placeholder="Description du produit..."><?= session()->get('desc') ?></textarea>
+                    <label for="image">Image du produit :</label>
+                    <input type="file" name="image" accept="image/*">
                 </div>
             <input id="button" type="submit" value="Modifier">
         </form>

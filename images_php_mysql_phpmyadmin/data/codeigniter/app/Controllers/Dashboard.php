@@ -117,6 +117,19 @@ class Dashboard extends BaseController
 
         $session->remove(['nom_produit', 'prix', 'stock','categorie', 'desc']);
 
+
+        $image = $this->request->getFile('image');
+
+        if (!$image || !$image->isValid()) {
+            return redirect()->back()->with('error', 'Image invalide');
+        }
+
+        $typesAutorises = ['image/jpeg', 'image/png', 'image/webp'];
+        if (!in_array($image->getMimeType(), $typesAutorises)) {
+            return redirect()->back()->with('error', 'Format image non autorisé');
+        }
+
+
         $nvProduit = new \App\Entities\ProductEntity();
 
         $nvProduit->nom = $nom;
@@ -126,7 +139,34 @@ class Dashboard extends BaseController
         $nvProduit->desc = $desc;
         $nvProduit->vendeur = $id;
 
-        $dbProductModel->insert($nvProduit);
+        $productId = $dbProductModel->insert($nvProduit);
+
+
+        $path = FCPATH . 'assets/imageProduit/';
+        if (!is_dir($path)) {
+            mkdir($path, 0777, true);
+        }
+
+        $imagePath = $image->getTempName();
+        $mime = $image->getMimeType();
+
+        switch ($mime) {
+            case 'image/jpeg':
+                $src = imagecreatefromjpeg($imagePath);
+                break;
+            case 'image/png':
+                $src = imagecreatefrompng($imagePath);
+                break;
+            case 'image/webp':
+                $src = imagecreatefromwebp($imagePath);
+                break;
+            default:
+                return redirect()->back()->with('error', 'Image non supportée');
+        }
+
+        // Enregistrement en JPG
+        imagejpeg($src, $path . $productId . '.jpg', 85);
+        imagedestroy($src);
 
         return redirect()->to(base_url('public/Dashboard/index/ajout_ok'));
     }

@@ -35,15 +35,52 @@ class ModifProduit extends BaseController
 
         $product = $productModel->find($id);
 
-        $product->nom = $nom;
-        $product->prix = $prix;
-        $product->stock = $stock;
-        $product->categorie = $categorie;
-        $product->desc = $desc;
+        
 
-        try {
-            $productModel->update($id, $product);
-        } catch (DataException $e) {}
+        if ($product->nom != $nom || $product->prix != $prix || $product->stock != $stock || $product->desc != $desc) {
+            $product->nom = $nom;
+            $product->prix = $prix;
+            $product->stock = $stock;
+            $product->categorie = $categorie;
+            $product->desc = $desc;
+
+            try {
+                $productModel->update($id, $product);
+            } catch (DataException $e) {}
+        }
+        
+        if ($this->request->getFile('image') && $this->request->getFile('image')->isValid()) {
+            $image = $this->request->getFile('image');
+
+            if (!$image || !$image->isValid()) {
+                return redirect()->back()->with('error', 'Image invalide');
+            }
+
+            $typesAutorises = ['image/jpeg', 'image/png', 'image/webp'];
+            if (!in_array($image->getMimeType(), $typesAutorises)) {
+                return redirect()->back()->with('error', 'Format image non autorisé');
+            }
+            $tmp  = $image->getTempName();
+            $mime = $image->getMimeType();
+
+            switch ($mime) {
+                case 'image/jpeg':
+                    $src = imagecreatefromjpeg($tmp);
+                    break;
+                case 'image/png':
+                    $src = imagecreatefrompng($tmp);
+                    break;
+                case 'image/webp':
+                    $src = imagecreatefromwebp($tmp);
+                    break;
+                default:
+                    return redirect()->back()->with('error', 'Format non supporté');
+            }
+
+            imagejpeg($src, FCPATH . 'assets/imageProduit/' . $id . '.jpg', 85);
+            imagedestroy($src);
+        }
+
         return redirect()->to(base_url('public/Dashboard'));
     }
 }

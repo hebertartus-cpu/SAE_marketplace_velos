@@ -107,7 +107,7 @@
     <div id="vendeur">
         <div id="ajout_produit">
             <h1>Ajouter un Produit</h1>
-            <form action="<?= base_url('public/Dashboard/ajoutProduit')?>" method="post">
+            <form action="<?= base_url('public/Dashboard/ajoutProduit')?>" method="post" enctype="multipart/form-data" >
                 <div class="details_ajout">
                     <label for="nom_produit">Nom : </label>
                     <input class="text_input" type="text" name="nom_produit" value="<?= session()->get('nom_produit') ?>">
@@ -124,6 +124,8 @@
                     </select>
                     <label for="desc">Description : </label>
                     <textarea class="text_input" name="desc" rows="5" cols="33" placeholder="Description du produit..."><?= session()->get('desc') ?></textarea>
+                    <label for="image">Image du produit :</label>
+                    <input type="file" name="image" accept="image/*" required>
                 </div>
                 <?php if ($error == "ajout_incomplet") : ?>
                     <div id="error">
@@ -146,7 +148,7 @@
             <div class="card">
                 <ul>
                     <li><h1><?= $productVendeur->nom?></h1></li>
-                    <li><div><img src="<?php echo base_url("public/assets/img/test.png")?>" alt="produit"></div></li>
+                    <li><div><img src="<?php echo base_url("public/assets/imageProduit/$productVendeur->id.jpg")?>" alt="produit"></div></li>
                     <li><p><?=$productVendeur->desc?></p></li>
                     <li>
                     <ul class="acheter">
