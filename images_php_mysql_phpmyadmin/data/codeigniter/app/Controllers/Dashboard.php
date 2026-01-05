@@ -98,28 +98,31 @@ class Dashboard extends BaseController
         $prix = $_POST['prix'] ?? "";
         $stock = $_POST['stock'] ?? "";
         $desc = $_POST['desc'] ?? "";
+        $categorie = $_POST['categorie'] ?? "";
 
         $session = \Config\Services::session();
 
         $dbProductModel = new DbProductModel();
 
-        if ($nom === "" || $prix === "" || $stock === "" || $desc === "") {
+        if ($nom === "" || $prix === "" || $stock === "" || $desc === "" || $categorie === "") {
 
             $session->set('nom_produit', $nom);
             $session->set('prix', $prix);
             $session->set('stock', $stock);
+            $session->set('categorie', $categorie);
             $session->set('desc', $desc);
 
             return redirect()->to(base_url('public/Dashboard/index/ajout_incomplet'));
         }
 
-        $session->remove(['nom_produit', 'prix', 'stock', 'desc']);
+        $session->remove(['nom_produit', 'prix', 'stock','categorie', 'desc']);
 
         $nvProduit = new \App\Entities\ProductEntity();
 
         $nvProduit->nom = $nom;
         $nvProduit->prix = $prix;
         $nvProduit->stock = $stock;
+        $nvProduit->categorie = $categorie;
         $nvProduit->desc = $desc;
         $nvProduit->vendeur = $id;
 

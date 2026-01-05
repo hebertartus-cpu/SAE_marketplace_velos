@@ -15,17 +15,16 @@
                     <img class="logo" src="<?php echo base_url('public/assets/img/logo.jpg');?>">
                 </a>
                 <div class="display-categories">
-                    <button class="categories">Catégories v</button>
-                    <ul>
-                        <li><a>test1</a></li>
-                        <li><a>test2</a></li>
-                        <li><a>test3</a></li>
-                        <li><a>test4</a></li>
-                        <li><a>test5</a></li>
-                        <li><a>test6</a></li>
-                        <li><a>test7</a></li>
-                        <li class="last-li"><a>test8</a></li>
-                    </ul>
+                    <form action="<?php echo base_url('public/Home/recherche'); ?>" method="post">
+                        <select class="categories" name="categorie" onchange="document.getElementById('submit-button').click()">
+                            <option>Categorie</option>
+                            <option value="tout">Tout</option>
+                            <?php foreach ($categories as $categorie) :?>
+                                <option value="<?=$categorie?>"><?=$categorie?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <input type="submit" id="submit-button" style="display: none;">
+                    </form>
                 </div>
                 <input class="searchbar" type="search" placeholder="Rechercher" >
 
