@@ -1,12 +1,18 @@
+.main-title {
+    text-align: center;
+    height: 300px;
+    margin: 100px 0 0 0;
+    color: var(--dark-high-text);
+    font-size: 25px;
+}
+
 .diplay-card {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
     justify-content: center;
     gap: 1.5rem;
     padding: 1rem;
-    width: 100%;
     max-width: 1200px;
-    margin: 0 auto;
 }
 
 .card {
@@ -104,13 +110,93 @@ h1.prix {
     padding: 0;
 }
 
+.main-content {
+    display: flex;
+    margin: 15px auto;
+    width: 100%;
+}
+
+.tri-box {
+    width: 25%;
+    height: auto;
+    min-height: 800px;
+    border: 3px solid var(--dark-low-primary);
+    color: white;
+    
+    padding: 25px 25px 0 25px;
+    background-color: var(--dark-mid-bg);
+}
+
+.tri-options{
+    display: flex;
+    flex-direction: column;
+}
+.fieldset{
+    margin:30px 0 25px 0;
+    padding: 0 15px 15px 15px;
+}
+
+.radio{
+margin-top:20px ;
+}
+
+.h3{
+    margin-top: 60px;
+    margin-bottom: 10px;
+}
+
+.category-select{
+    margin-top: 15px;
+    width: 100%;
+    height: 35px;
+    border-radius: 5px;
+    background-color: var(--dark-low-bg);
+    color: var(--dark-high-text);
+    border: 1px solid var(--dark-border);
+    padding: 5px;
+}
+
+.btn-apply-filters{
+    margin-top: 30px;
+    width: 100%;
+    height: 60px;
+    border-radius: 10px;
+    margin-top: 100px;
+    background-color: var(--dark-low-primary);
+    color: var(--dark-high-text);
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.btn-apply-filters:hover{
+    background-color: var(--primary);
+}
+@media (max-width: 900px) {
+    .main-content {
+        flex-direction: column;
+    }
+    .tri-box {
+        width: 100%;
+        margin-bottom: 1rem;
+        order: 1;
+    }
+    .diplay-card {
+        order: 2;
+    }
+}
 /* Pour les très petits écrans (1 carte centrée) */
 @media (max-width: 600px) {
-    .diplay-card {
-        grid-template-columns: 1fr;
+    .main-content {
+        flex-direction: column;
     }
-    .card {
-        max-width: 100%;
-        margin: 0 auto;
+    .tri-box {
+        width: 100%;
+        margin-bottom: 1rem;
+        order: 1;
+    }
+    .diplay-card {
+        order: 2;
+        margin-left: 70px;
     }
 }

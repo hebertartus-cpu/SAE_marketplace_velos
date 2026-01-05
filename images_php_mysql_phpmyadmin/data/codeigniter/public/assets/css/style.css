@@ -1,3 +1,44 @@
+@keyframes carousel-animation {
+    /* Image 1 : 0% à 16.66% (5s) */
+    0% {
+        transform: translateX(0);
+    }
+    16.66% {
+        transform: translateX(0);
+    }
+    /* Transition vers Image 2 : 16.66% à 22.22% (1s) */
+    22.22% {
+        transform: translateX(-33.32%);
+    }
+    /* Image 2 : 22.22% à 38.88% (5s) */
+    38.88% {
+        transform: translateX(-33.32%);
+    }
+    /* Transition vers Image 3 : 38.88% à 44.44% (1s) */
+    44.44% {
+        transform: translateX(-66.7%);
+    }
+    /* Image 3 : 44.44% à 61.11% (5s) */
+    61.11% {
+        transform: translateX(-66.7%);
+    }
+    /* Transition vers Image 2 : 61.11% à 66.66% (1s) */
+    66.66% {
+        transform: translateX(-33.32%);
+    }
+    /* Image 2 : 66.66% à 83.33% (5s) */
+    83.33% {
+        transform: translateX(-33.32%);
+    }
+    /* Transition vers Image 1 : 83.33% à 88.88% (1s) */
+    88.88% {
+        transform: translateX(0);
+    }
+    /* Image 1 : 88.88% à 100% (5s) */
+    100% {
+        transform: translateX(0);
+    }
+}
 * {
     box-sizing: border-box;
     margin: 0;
@@ -28,6 +69,23 @@ body {
     padding-bottom: 10px;
     width: 100%;
     z-index: 100;
+}
+
+.carousel {
+    margin-top: 20px;
+    width: 100%;
+    height: 80vh;
+    overflow: hidden; /* ← Très important ! */
+}
+.carousel-slide {
+    width: 300%;
+    display: flex;
+    animation: carousel-animation 35s infinite ;
+}
+.carousel-slide img {
+    width: calc(100%/3);
+    height: 50%;
+    object-fit: cover;
 }
 
 .box1_header {
