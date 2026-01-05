@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/Dashboard.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/couleurs.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/cardArticle.css'); ?>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
 </head>
 <body>
 <nav class="navbar">
@@ -147,6 +149,11 @@
             <?php foreach ($productsVendeur as $productVendeur): ?>
             <div class="card">
                 <ul>
+                    <li>
+                        <a href="<?= base_url('public/Dashboard/delete/' . $productVendeur->id) ?>" onclick="return confirm('Voulez-vous vraiment supprimer ce produit ?');">
+                        <i class="fa-regular fa-square-minus" id="delete"></i>
+                        </a>
+                    </li> 
                     <li><h1><?= $productVendeur->nom?></h1></li>
                     <li><div><img src="<?php echo base_url("public/assets/imageProduit/$productVendeur->id.jpg")?>" alt="produit"></div></li>
                     <li><p><?=$productVendeur->desc?></p></li>

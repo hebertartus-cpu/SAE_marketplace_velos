@@ -162,3 +162,9 @@ label {
     padding-bottom: 0.5vh;
     text-align: center;
 }
+
+#delete {
+    color: red;
+    float: left;
+    margin-right: -14px;
+}
