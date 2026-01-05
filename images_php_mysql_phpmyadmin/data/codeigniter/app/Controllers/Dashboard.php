@@ -127,4 +127,21 @@ class Dashboard extends BaseController
 
         return redirect()->to(base_url('public/Dashboard/index/ajout_ok'));
     }
+
+    function devenirVendeur() {
+        
+        $mail = session()->get('mail');
+        
+        $dbUser = new DbUserModel();
+        $user = $dbUser->where('mail', $mail)->first();
+        $user->role = 'vendeur';
+
+        try {
+            $dbUser->update($user->id, $user);
+        } catch (DataException $e) {}
+
+        session()->set('role', $user->role);
+
+        return $this->index();
+    }
 }

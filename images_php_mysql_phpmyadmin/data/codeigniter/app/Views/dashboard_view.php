@@ -93,9 +93,15 @@
                 <?php endif; ?>
 
                 <input id="button" type="submit" value="Modifier">
-            </form>
+            </form>    
         </div>
     </div>
+
+    <?php if (session()->get('role') == 'client') : ?>
+        <form action="<?= base_url('public/Dashboard/devenirVendeur')?>" method="post">
+            <input id="button" type="submit" value="Devenir vendeur">
+        </form>
+    <?php endif;?>
     
     <?php if (session()->get('role') == 'vendeur') : ?>
     <div id="vendeur">
