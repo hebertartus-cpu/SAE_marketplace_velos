@@ -9,7 +9,7 @@ use CodeIgniter\Database\Exceptions\DataException;
 
 class Dashboard extends BaseController
 {
-    function index($error = null) {
+    public function index($error = null) {
         $role = session()->get('role');
         
         if (!isset($role)) {

@@ -30,8 +30,9 @@
                 <li class="last-li"><a>test8</a></li>
             </ul>
         </div>
-        <input class="searchbar" type="search" placeholder="Rechercher" >
-
+        <form action="<?php echo base_url('public/Home/searchbar'); ?>" method="post">
+            <input class="searchbar" type="search" name="keyword" placeholder="Rechercher" >
+        </form>    
         <div class="bouttons">
             <h3>Bonjour <?=session()->get('prenom')?> </h3>
             <button class="btn-type-1"><a href="<?= base_url('public/Connexion/deconnexion') ?>">Deconnexion</a></button>
@@ -144,7 +145,9 @@
     </div>
     <div id="produits">
         <h1>Mes produits</h1>
-        <input class="searchbar" type="search" placeholder="Rechercher" >
+        <form action="<?php echo base_url('public/Dashboard'); ?>" method="post">
+            <input class="searchbar" type="search" name="keyword" placeholder="Rechercher" >
+        </form>    
         <div class="diplay-card">
             <?php foreach ($productsVendeur as $productVendeur): ?>
             <div class="card">

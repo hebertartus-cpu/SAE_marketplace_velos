@@ -38,6 +38,24 @@ class Home extends BaseController
         return view('home_view', $data);
     }
 
+    public function searchbar() {
+        $keyword = $_POST['keyword'];
+
+        if ($keyword == "") {
+            return redirect()->to(base_url('public'));
+        }
+
+        $productModel = new DbProductModel();
+
+        $session = \Config\Services::session();
+
+        $data['products'] = $productModel->searchbar($keyword);
+        $data['categories'] = $this->getCategories();
+        $data['session'] = $session;
+
+        return view('home_view', $data);
+    }
+
     function getCategories() {
         $productModel = new DbProductModel();
 

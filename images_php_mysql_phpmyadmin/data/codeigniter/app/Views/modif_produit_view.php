@@ -28,7 +28,9 @@
                 <li class="last-li"><a>test8</a></li>
             </ul>
         </div>
-        <input class="searchbar" type="search" placeholder="Rechercher" >
+        <form action="<?php echo base_url('public/Home/searchbar'); ?>" method="post">
+            <input class="searchbar" type="search" name="keyword" placeholder="Rechercher" >
+        </form>    
 
         <div class="bouttons">
             <h3><a href="<?= base_url('public/Dashboard') ?>">Bonjour <?=session()->get('prenom')?> </a></h3>

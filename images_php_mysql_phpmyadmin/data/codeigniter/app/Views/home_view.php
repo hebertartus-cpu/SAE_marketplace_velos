@@ -26,7 +26,9 @@
                         <input type="submit" id="submit-button" style="display: none;">
                     </form>
                 </div>
-                <input class="searchbar" type="search" placeholder="Rechercher" >
+                <form action="<?php echo base_url('public/Home/searchbar'); ?>" method="post">
+                    <input class="searchbar" type="search" name="keyword" placeholder="Rechercher" >
+                </form>    
 
                 <div class="bouttons">
                     <?php if ($session->get('nom') == null) :?>
