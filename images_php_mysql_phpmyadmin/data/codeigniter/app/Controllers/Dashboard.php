@@ -93,7 +93,7 @@ class Dashboard extends BaseController
 
     function ajoutProduit() {
         $id = session()->get('id');
-
+        var_dump($id);
         $nom = $_POST['nom_produit'] ?? "";
         $prix = $_POST['prix'] ?? "";
         $stock = $_POST['stock'] ?? "";

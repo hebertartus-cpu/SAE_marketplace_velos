@@ -163,6 +163,10 @@ body {
     border-bottom-right-radius: 15px;
 }
 
+#search-form {
+    width:25vw;
+}
+
 .searchbar {
     height: 40px;
     border-radius: 50px;

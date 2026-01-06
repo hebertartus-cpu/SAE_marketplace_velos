@@ -59,6 +59,10 @@ class Inscription extends BaseController
 
             $dbUserModel->insert($nvUser);
 
+            $user = $dbUserModel->where('mail', $mail)->first();
+
+            $session->set('id', $user->id);
+
             return redirect()->to(base_url('public'));
         }
     }

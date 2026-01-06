@@ -26,7 +26,7 @@
                         <input type="submit" id="submit-button" style="display: none;">
                     </form>
                 </div>
-                <form action="<?php echo base_url('public/Home/searchbar'); ?>" method="post">
+                <form id="search-form" action="<?php echo base_url('public/Home/recherche'); ?>" method="post">
                     <input class="searchbar" type="search" name="keyword" placeholder="Rechercher" >
                 </form>    
 

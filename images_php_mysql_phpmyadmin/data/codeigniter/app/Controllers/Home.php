@@ -6,13 +6,18 @@ use App\Models\DbProductModel;
 
 class Home extends BaseController
 {
-    public function index()
+    public function index($products = null)
     {   
         $productModel = new DbProductModel();
 
         $session = \Config\Services::session();
 
-        $data['products'] = $productModel->findAll();
+        if ($products == null) {
+            $data['products'] = $productModel->findAll();
+        } else {
+            $data['products'] = $products;
+        }
+
         $data['categories'] = $this->getCategories();
         $data['session'] = $session;
 
@@ -21,39 +26,32 @@ class Home extends BaseController
 
     public function recherche() {
 
-        $selectedCategorie = $_POST['categorie'];
+        $productModel = new DbProductModel();
+        $products = $productModel->findAll();
 
-        if ($selectedCategorie == "tout") {
-            return redirect()->to(base_url('public'));
+        $keyword = $_POST['keyword'] ?? "";
+
+        if ($keyword != NULL and $keyword != "") {
+
+            $products = $productModel->searchbar($keyword);
         }
 
-        $productModel = new DbProductModel();
+        $selectedCategorie = $_POST['categorie'] ?? "";
 
-        $session = \Config\Services::session();
+        if ($selectedCategorie != NULL and $selectedCategorie != "tout" and $selectedCategorie != "") {
 
-        $data['products'] = $productModel->where('categorie', $selectedCategorie)->findAll();
-        $data['categories'] = $this->getCategories();
-        $data['session'] = $session;
+            $temp_products = array();
 
-        return view('home_view', $data);
-    }
+            foreach ($products as $product) {
+                if ($product->categorie == $selectedCategorie) {
+                    $temp_products[] = $product;
+                }
+            }
 
-    public function searchbar() {
-        $keyword = $_POST['keyword'];
-
-        if ($keyword == "") {
-            return redirect()->to(base_url('public'));
+            $products = $temp_products;
         }
 
-        $productModel = new DbProductModel();
-
-        $session = \Config\Services::session();
-
-        $data['products'] = $productModel->searchbar($keyword);
-        $data['categories'] = $this->getCategories();
-        $data['session'] = $session;
-
-        return view('home_view', $data);
+        return $this->index($products);
     }
 
     function getCategories() {
@@ -63,7 +61,9 @@ class Home extends BaseController
         $categories = [];
 
         foreach ($data['products'] as $prod) {
-            $categories[] = $prod->categorie;
+            if (!in_array($prod->categorie, $categories)) {
+                $categories[] = $prod->categorie;
+            }
         }
 
         return $categories;
