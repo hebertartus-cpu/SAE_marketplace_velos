@@ -20,7 +20,6 @@ class Home extends BaseController
 
         $data['categories'] = $this->getCategories();
         $data['session'] = $session;
-
         return view('home_view', $data);
     }
 

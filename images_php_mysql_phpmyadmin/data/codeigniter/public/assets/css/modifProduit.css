@@ -51,19 +51,6 @@ h1 {
     border: 2px solid var(--dark-border);
 }
 
-#category-select {
-    background-color: var(--dark-mid-bg);
-    border-color: var(--dark-border);
-    height: 3.5vh;
-    border-style: solid;
-    color: var(--dark-high-text);
-    border-radius: 1.5vw;
-    padding-left: 1vw;
-    padding-right: 1vw;
-    margin-bottom: 1vh;
-    margin-top: 1vh;
-}
-
 #button {
     background-color: var(--dark-low-bg);
     color: var(--dark-high-text);
