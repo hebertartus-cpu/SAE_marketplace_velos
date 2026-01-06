@@ -203,6 +203,35 @@ body {
     background-color: var(--dark-low-primary);
 }
 
+
+.footer{
+    margin-top: -5px;
+    padding: 0;
+    background-color: var(--dark-low-primary);
+    color: white;
+}
+
+.footergrossebox{
+    display:flex;
+    justify-content: center;
+}
+
+.footerbox{
+    padding:0 250px 0 250px;
+}
+
+.footerbox ul {
+    padding:20px 0 0 40px; 
+}
+.footerbox ul li {
+    padding:10px 0 0 0;
+}
+.line{
+    display: flex;
+    justify-content: center;
+    margin:40px 0 0 0;
+}
+
 /* Mode tablette/mobile (switch avant que la barre ne devienne trop petite) */
 @media (max-width: 900px) {
     .box1_header {

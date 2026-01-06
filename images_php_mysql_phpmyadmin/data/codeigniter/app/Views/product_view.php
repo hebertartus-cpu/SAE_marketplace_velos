@@ -28,9 +28,7 @@
                         <li class="last-li"><a>test8</a></li>
                     </ul>
                 </div>
-                <form action="<?php echo base_url('public/Home/searchbar'); ?>" method="post">
-                    <input class="searchbar" type="search" name="keyword" placeholder="Rechercher" >
-                </form>    
+                <input class="searchbar" type="search" placeholder="Rechercher" >
 
                 <div class="bouttons">
                     <?php if (session()->get('nom') == null) :?>
@@ -48,7 +46,7 @@
         <div id="subdiv-1">
             <div id="presentation">
                 <h1><?=$product->nom?></h1>
-                <img src="<?php echo base_url("public/assets/imageProduit/$product->id.jpg")?>"><!-- la faut mettre le carousel -->
+                <img src="<?php echo base_url("public/assets/img/test.png")?>"><!-- la faut mettre le carousel -->
             </div>
             <form id="infos" action="<?php echo base_url("public/Product/acheter")?>" method="post">
                 <h2><?=$product->prix?>€</h2>
@@ -74,7 +72,7 @@
                 <div class="card">
                     <ul>
                         <li><h1><?= $element->nom?></h1></li>
-                        <li><div><img src="<?php echo base_url("public/assets/imageProduit/$product->id.jpg")?>" alt="produit"></div></li>
+                        <li><div><img src="<?php echo base_url("public/assets/img/test.png")?>" alt="produit"></div></li>
                         <li><p><?=$element->desc?></p></li>
                         <li>
                         <ul class="acheter">

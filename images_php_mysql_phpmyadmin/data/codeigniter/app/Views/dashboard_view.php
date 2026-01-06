@@ -8,8 +8,6 @@
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/Dashboard.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/couleurs.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/cardArticle.css'); ?>">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-
 </head>
 <body>
 <nav class="navbar">
@@ -30,9 +28,8 @@
                 <li class="last-li"><a>test8</a></li>
             </ul>
         </div>
-        <form action="<?php echo base_url('public/Home/searchbar'); ?>" method="post">
-            <input class="searchbar" type="search" name="keyword" placeholder="Rechercher" >
-        </form>    
+        <input class="searchbar" type="search" placeholder="Rechercher" >
+
         <div class="bouttons">
             <h3>Bonjour <?=session()->get('prenom')?> </h3>
             <button class="btn-type-1"><a href="<?= base_url('public/Connexion/deconnexion') ?>">Deconnexion</a></button>
@@ -110,7 +107,7 @@
     <div id="vendeur">
         <div id="ajout_produit">
             <h1>Ajouter un Produit</h1>
-            <form action="<?= base_url('public/Dashboard/ajoutProduit')?>" method="post" enctype="multipart/form-data" >
+            <form action="<?= base_url('public/Dashboard/ajoutProduit')?>" method="post">
                 <div class="details_ajout">
                     <label for="nom_produit">Nom : </label>
                     <input class="text_input" type="text" name="nom_produit" value="<?= session()->get('nom_produit') ?>">
@@ -118,17 +115,8 @@
                     <input class="text_input" type="text" name="prix" value="<?= session()->get('prix') ?>">
                     <label for="stock">Stock : </label>
                     <input class="text_input" type="text" name="stock" value="<?= session()->get('stock') ?>">
-                    <label for="categorie" >Categorie : </label>
-                    <select name="categorie" id="category-select">
-                        <option value="VTT" <?= session()->get('categorie') == 'VTT' ? 'selected' : '' ?>>VTT</option>
-                        <option value="VTC" <?= session()->get('categorie') == 'VTC' ? 'selected' : '' ?>>VTC</option>
-                        <option value="Velo de Ville" <?= session()->get('categorie') == 'Velo de Ville' ? 'selected' : '' ?>>Velo de Ville</option>
-                        <option value="Cargo" <?= session()->get('categorie') == 'Cargo' ? 'selected' : '' ?>>Cargo</option>
-                    </select>
                     <label for="desc">Description : </label>
                     <textarea class="text_input" name="desc" rows="5" cols="33" placeholder="Description du produit..."><?= session()->get('desc') ?></textarea>
-                    <label for="image">Image du produit :</label>
-                    <input type="file" name="image" accept="image/*" required>
                 </div>
                 <?php if ($error == "ajout_incomplet") : ?>
                     <div id="error">
@@ -145,20 +133,13 @@
     </div>
     <div id="produits">
         <h1>Mes produits</h1>
-        <form action="<?php echo base_url('public/Dashboard'); ?>" method="post">
-            <input class="searchbar" type="search" name="keyword" placeholder="Rechercher" >
-        </form>    
+        <input class="searchbar" type="search" placeholder="Rechercher" >
         <div class="diplay-card">
             <?php foreach ($productsVendeur as $productVendeur): ?>
             <div class="card">
                 <ul>
-                    <li>
-                        <a href="<?= base_url('public/Dashboard/delete/' . $productVendeur->id) ?>" onclick="return confirm('Voulez-vous vraiment supprimer ce produit ?');">
-                        <i class="fa-regular fa-square-minus" id="delete"></i>
-                        </a>
-                    </li> 
                     <li><h1><?= $productVendeur->nom?></h1></li>
-                    <li><div><img src="<?php echo base_url("public/assets/imageProduit/$productVendeur->id.jpg")?>" alt="produit"></div></li>
+                    <li><div><img src="<?php echo base_url("public/assets/img/test.png")?>" alt="produit"></div></li>
                     <li><p><?=$productVendeur->desc?></p></li>
                     <li>
                     <ul class="acheter">
