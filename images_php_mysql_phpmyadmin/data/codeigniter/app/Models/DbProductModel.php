@@ -9,7 +9,7 @@ class DbProductModel extends Model
     protected $table = 'product'; // Nom de la table
     protected $primaryKey = 'id'; // Clé primaire
     protected $returnType = \App\Entities\ProductEntity::class;  // Retourne une instance de ProductEntity
-    protected $allowedFields = ['nom', 'prix', 'stock', 'desc','categorie', 'vendeur'];
+    protected $allowedFields = ['nom', 'prix', 'stock', 'desc', 'categorie', 'vendeur'];
 
     protected function mapEntity(array $data)
     {
@@ -19,12 +19,11 @@ class DbProductModel extends Model
 
         $payload = $data['data'];
 
-        // Handle findAll/where results (array of rows)
         if (is_array($payload) && $payload !== [] && is_array(reset($payload))) {
             $mapped = [];
             foreach ($payload as $row) {
                 if (is_array($row)) {
-                    $mapped[] = \App\Factories\VeloFactory::fromArray($row);
+                    $mapped[] = \App\Entities\ProductEntity::fromArray($row);
                 } else {
                     $mapped[] = $row;
                 }
@@ -33,9 +32,8 @@ class DbProductModel extends Model
             return $data;
         }
 
-        // Handle single row
         if (is_array($payload)) {
-            $data['data'] = \App\Factories\VeloFactory::fromArray($payload);
+            $data['data'] = \App\Entities\ProductEntity::fromArray($payload);
             return $data;
         }
 
