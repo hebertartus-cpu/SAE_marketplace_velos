@@ -35,9 +35,11 @@ class Dashboard extends BaseController
         foreach ($commandes as $commande) {
             $produit = $dbProduits->where('id', $commande->produit)->first();
 
-            $vendeur = $dbUser->where('id', $produit->vendeur)->first();
+            if ($produit) {
+                $vendeur = $dbUser->where('id', $produit->vendeur)->first();
 
-            $produits[] = array('produit' => $produit, 'vendeur' => $vendeur, 'commande' => $commande);
+                $produits[] = array('produit' => $produit, 'vendeur' => $vendeur, 'commande' => $commande);
+            }
         }
 
         $data['error'] = $error;
@@ -159,6 +161,12 @@ class Dashboard extends BaseController
                 break;
             case 'image/webp':
                 $src = imagecreatefromwebp($imagePath);
+                break;
+            case 'image/gif':
+                $src = imagecreatefromgif($imagePath);
+                break;
+            case 'image/bmp':
+                $src = imagecreatefrombmp($imagePath);
                 break;
             default:
                 return redirect()->back()->with('error', 'Image non supportée');

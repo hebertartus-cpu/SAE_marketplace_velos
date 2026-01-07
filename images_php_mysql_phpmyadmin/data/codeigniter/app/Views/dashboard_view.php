@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/couleurs.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('public/assets/css/cardArticle.css'); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
 <nav class="navbar">
@@ -152,7 +153,7 @@
             <div class="card">
                 <ul>
                     <li>
-                        <a href="<?= base_url('public/Dashboard/delete/' . $productVendeur->id) ?>" onclick="return confirm('Voulez-vous vraiment supprimer ce produit ?');">
+                        <a href="<?= base_url('public/Dashboard/delete/' . $productVendeur->id) ?>" class="delete-product">
                             <i class="fa-regular fa-square-minus" id="delete"></i>
                         </a>
                     </li>
@@ -172,5 +173,29 @@
     </div> 
     <?php endif; ?>   
 </div>
+<script>
+    document.querySelectorAll('.delete-product').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const url = this.getAttribute('href');
+            
+            Swal.fire({
+                title: 'Supprimer le produit',
+                text: 'Voulez-vous vraiment supprimer ce produit ?',
+                icon: 'warning',
+                theme: 'dark',
+                showCancelButton: true,
+                confirmButtonColor: '#f00',
+                cancelButtonColor: '#08f',
+                confirmButtonText: 'Oui, supprimer',
+                cancelButtonText: 'Annuler'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = url;
+                }
+            });
+        });
+    });
+</script>
 </body>
 </html>
