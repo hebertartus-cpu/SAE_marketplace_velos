@@ -45,7 +45,9 @@
             <li><p><?=$product->desc?></p></li>
             <li>
                 <ul class="acheter">
-                    <li><h1 class="prix"><?=$product->prix * $quantite?>€</h1></li>
+                    <li><h1 class="prix">Sous-total: <?=number_format($product->prix * $quantite, 2)?>€</h1></li>
+                    <li><h2 class="prix">Frais de livraison: <span id="fraisLivraison"><?= isset($fraisLivraison) ? number_format($fraisLivraison, 2) : '0.00' ?>€</span></h2></li>
+                    <li><h1 class="prix">Total: <span id="totalAchat"><?= isset($total) ? number_format($total, 2) : number_format($product->prix * $quantite, 2) ?>€</span></h1></li>
                     <li><h1 class="prix">quantite : <?=$quantite?></h1></li>
                 </ul>
             </li>
@@ -54,7 +56,59 @@
     <div id="achat-produit">
         <h2>Confirmation de l'achat</h2>
         <form action="<?= base_url('public/Product/achatConfirme')?>" method="post">
+            <label for="mode_livraison">Mode de livraison</label>
+            <select name="mode_livraison" id="mode_livraison">
+                <?php $selected = $modeLivraison ?? 'standard'; ?>
+                <option value="standard" data-fee="<?= isset($livraisonModes['standard']) ? $livraisonModes['standard'] : 0 ?>" <?= $selected === 'standard' ? 'selected' : '' ?>>Standard</option>
+                <option value="express" data-fee="<?= isset($livraisonModes['express']) ? $livraisonModes['express'] : 0 ?>" <?= $selected === 'express' ? 'selected' : '' ?>>Express</option>
+                <option value="point_relais" data-fee="<?= isset($livraisonModes['point_relais']) ? $livraisonModes['point_relais'] : 0 ?>" <?= $selected === 'point_relais' ? 'selected' : '' ?>>Point relais</option>
+            </select>
+            <div style="margin-top:1rem">
+                <label><input type="checkbox" name="gravage" id="gravage" data-fee="20"> Gravage (+20€)</label>
+                <br>
+                <label><input type="checkbox" name="assurance" id="assurance" data-fee="50"> Assurance (+50€)</label>
+                <br>
+                <label><input type="checkbox" name="livraison_montee" id="livraison_montee" data-fee="30"> Livraison montée (+30€)</label>
+            </div>
             <input id="button" type="submit" value="Confirmer l'achat">
         </form>
     </div>
 </div>
+
+<script>
+    (function() {
+        var select = document.getElementById('mode_livraison');
+        if (!select) return;
+        var fraisSpan = document.getElementById('fraisLivraison');
+        var totalSpan = document.getElementById('totalAchat');
+        var basePrix = <?= json_encode((float)($product->prix)) ?>;
+        var quantite = <?= json_encode((int)$quantite) ?>;
+        var sousTotalSpan = document.querySelector('.acheter .prix');
+        var sousTotal = basePrix * quantite;
+        var optionCheckboxes = [
+            document.getElementById('gravage'),
+            document.getElementById('assurance'),
+            document.getElementById('livraison_montee')
+        ].filter(Boolean);
+
+        function updateTotals() {
+            var fee = parseFloat(select.options[select.selectedIndex].getAttribute('data-fee') || '0');
+            var optionsFee = 0;
+            for (var i = 0; i < optionCheckboxes.length; i++) {
+                if (optionCheckboxes[i].checked) {
+                    optionsFee += parseFloat(optionCheckboxes[i].getAttribute('data-fee') || '0');
+                }
+            }
+            var prixUnitaire = basePrix + optionsFee;
+            sousTotal = prixUnitaire * quantite;
+            if (sousTotalSpan) sousTotalSpan.textContent = 'Sous-total: ' + sousTotal.toFixed(2) + '€';
+            if (fraisSpan) fraisSpan.textContent = fee.toFixed(2) + '€';
+            if (totalSpan) totalSpan.textContent = (sousTotal + fee).toFixed(2) + '€';
+        }
+        select.addEventListener('change', updateTotals);
+        for (var i = 0; i < optionCheckboxes.length; i++) {
+            optionCheckboxes[i].addEventListener('change', updateTotals);
+        }
+        updateTotals();
+    })();
+</script>
