@@ -27,15 +27,19 @@
                     </form>
                 </div>
                 <form id="search-form" action="<?php echo base_url('public/Home/recherche'); ?>" method="post">
-                    <input class="searchbar" type="search" name="keyword" placeholder="Rechercher" >
+                    <?php if (session()->get('keyword') != NULL) :?>
+                        <input class="searchbar" type="search" name="keyword" placeholder="Rechercher" value="<?=session()->get('keyword')?>">
+                    <?php else :?>
+                        <input class="searchbar" type="search" name="keyword" placeholder="Rechercher" >
+                    <?php endif; ?>
                 </form>    
 
                 <div class="bouttons">
-                    <?php if ($session->get('nom') == null) :?>
+                    <?php if (session()->get('nom') == null) :?>
                         <button class="btn-type-1-inscription"><a href="<?php echo base_url('public/Inscription'); ?>">Inscription</a></button>
                         <button class="btn-type-1"><a href="<?php echo base_url('public/Connexion'); ?>">Connexion</a></button>
                     <?php else: ?>
-                        <button class="btn-type-1"><a href="<?= base_url('public/Dashboard') ?>">Bonjour <?=$session->get('prenom')?> </a></button>
+                        <button class="btn-type-1"><a href="<?= base_url('public/Dashboard') ?>">Bonjour <?=session()->get('prenom')?> </a></button>
                         <button class="btn-type-1"><a href="<?= base_url('public/Connexion/deconnexion') ?>">Deconnexion</a></button>
                     <?php endif;?>
                 </div>
@@ -57,28 +61,30 @@
         <div class="tri-box">
             <h1 >Trier par :</h1>
             <div class="tri-options">
-                <fieldset class="fieldset">
-                    <legend>Trier par prix</legend>
-                    <div class="radio"><input type="radio" name="prix" value="croissant">Prix croissant</div>
-                    <div class="radio"><input type="radio" name="prix" value="decroissant">Prix décroissant</div>
-                </fieldset>
-                <fieldset class="fieldset">
-                    <legend>Trier par nom</legend>
-                    <div class="radio"><input type="radio" name="nom" value="az">Nom A-Z</div>
-                    <div class="radio"><input type="radio" name="nom" value="za">Nom Z-A</div>
-                </fieldset>
-                <h3 class="h3">Filtrer par catégorie :</h3>
-                <div class="select-container">
-                <label for="category-select">Choisir une catégorie :</label>
-                <select id="category-select" class="category-select">
-                    <option value="">-- Sélectionner --</option>
-                    <option value="cat1">Catégorie 1</option>
-                    <option value="cat2">Catégorie 2</option>
-                    <option value="cat3">Catégorie 3</option>
-                </select>
-                </div>
-
-                <button class="btn-apply-filters">Filtrer</button>
+                <form action="<?= base_url('public/Home/recherche'); ?>" method="post">
+                    <fieldset class="fieldset">
+                        <legend>Trier par : </legend>
+                        <div class="radio"><input type="radio" name="tri" value="croissant">Prix croissant</div>
+                        <div class="radio"><input type="radio" name="tri" value="decroissant">Prix décroissant</div>
+                        <div class="radio"><input type="radio" name="tri" value="az">Nom A-Z</div>
+                        <div class="radio"><input type="radio" name="tri" value="za">Nom Z-A</div>
+                    </fieldset>
+                    <h3 class="h3">Filtrer par catégorie :</h3>
+                    <div class="select-container">
+                        <label for="category-select">Choisir une catégorie :</label>
+                        <select class="category-select" name="categorie">
+                            <option value="tout">Tout</option>
+                            <?php foreach ($categories as $categorie) :?>
+                                <?php if ($categorie == session()->get('selectedCategorie')) : ?>
+                                    <option value="<?=$categorie?>" selected><?=$categorie?></option>
+                                <?php else : ?>
+                                    <option value="<?=$categorie?>"><?=$categorie?></option>
+                                <?php endif;?>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <input class="btn-apply-filters" type="submit" value="Filtrer">
+                </form>
             </div>
         </div>
         <div class="diplay-card">

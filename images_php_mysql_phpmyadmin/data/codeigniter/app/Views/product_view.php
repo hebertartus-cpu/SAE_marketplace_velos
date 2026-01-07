@@ -28,10 +28,9 @@
                         <li class="last-li"><a>test8</a></li>
                     </ul>
                 </div>
-                <form action="<?php echo base_url('public/Home/searchbar'); ?>" method="post">
+                <form id="search-form" action="<?php echo base_url('public/Home/recherche'); ?>" method="post">
                     <input class="searchbar" type="search" name="keyword" placeholder="Rechercher" >
                 </form>
-
                 <div class="bouttons">
                     <?php if (session()->get('nom') == null) :?>
                         <button class="btn-type-1-inscription"><a href="<?php echo base_url('public/Inscription'); ?>">Inscription</a></button>
