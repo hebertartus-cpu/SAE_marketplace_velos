@@ -28,7 +28,9 @@
                 <li class="last-li"><a>test8</a></li>
             </ul>
         </div>
-        <input class="searchbar" type="search" placeholder="Rechercher" >
+        <form action="<?php echo base_url('public/Home/searchbar'); ?>" method="post">
+            <input class="searchbar" type="search" name="keyword" placeholder="Rechercher" >
+        </form>
 
         <div class="bouttons">
             <h3><a href="<?= base_url('public/Dashboard') ?>">Bonjour <?=session()->get('prenom')?> </a></h3>
@@ -39,17 +41,26 @@
 <div id="content">
     <div id="modif_produit">
         <h1>Modifier un Produit</h1>
-        <form action="<?= base_url('public/ModifProduit/modifProduit')?>" method="post">
+        <form action="<?= base_url('public/ModifProduit/modifProduit/')?>" method="post" enctype="multipart/form-data">
             <div class="details_modif">
                 <input type="hidden" name="id" value="<?= $product->id ?>">
-                <label for="nom">Nom : </label>
-                <input class="text_input" type="text" name="nom" value="<?= $product->nom ?>">
+                <label for="nom_produit">Nom : </label>
+                <input class="text_input" type="text" name="nom" value="<?= session()->get('nom_produit') ?>">
                 <label for="prix">Prix (€) : </label>
-                <input class="text_input" type="text" name="prix" value="<?= $product->prix ?>">
+                <input class="text_input" type="text" name="prix" value="<?= session()->get('prix') ?>">
                 <label for="stock">Stock : </label>
-                <input class="text_input" type="text" name="stock" value="<?= $product->stock ?>">
+                <input class="text_input" type="text" name="stock" value="<?= session()->get('stock') ?>">
+                <label for="categorie" >Categorie : </label>
+                <select name="categorie" id="category-select">
+                    <option value="VTT" <?= session()->get('categorie') == 'VTT' ? 'selected' : '' ?>>VTT</option>
+                    <option value="VTC" <?= session()->get('categorie') == 'VTC' ? 'selected' : '' ?>>VTC</option>
+                    <option value="Velo de Ville" <?= session()->get('categorie') == 'Velo de Ville' ? 'selected' : '' ?>>Velo de Ville</option>
+                    <option value="Cargo" <?= session()->get('categorie') == 'Cargo' ? 'selected' : '' ?>>Cargo</option>
+                </select>
                 <label for="desc">Description : </label>
-                <textarea class="text_input" name="desc" rows="5" cols="33" placeholder="Description du produit..."><?= $product->desc ?></textarea>
+                <textarea class="text_input" name="desc" rows="5" cols="33" placeholder="Description du produit..."><?= session()->get('desc') ?></textarea>
+                <label for="image">Image du produit :</label>
+                <input type="file" name="image" accept="image/*">
             </div>
             <input id="button" type="submit" value="Modifier">
         </form>
