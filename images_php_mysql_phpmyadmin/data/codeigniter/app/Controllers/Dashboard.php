@@ -141,6 +141,8 @@ class Dashboard extends BaseController
         $nvProduit->desc = $desc;
         $nvProduit->vendeur = $id;
 
+        $dbProductModel->ajouterCaracteristiques($nvProduit);
+
         $productId = $dbProductModel->insert($nvProduit);
 
 

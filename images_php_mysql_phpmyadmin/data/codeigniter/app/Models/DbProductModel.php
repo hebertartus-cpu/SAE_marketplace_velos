@@ -8,42 +8,23 @@ class DbProductModel extends Model
 {
     protected $table = 'product'; // Nom de la table
     protected $primaryKey = 'id'; // Clé primaire
-    protected $returnType = \App\Entities\ProductEntity::class;  // Retourne une instance de ProductEntity
+    protected $returnType = \App\Entities\ProductEntity::class;
     protected $allowedFields = ['nom', 'prix', 'stock', 'desc', 'categorie', 'vendeur'];
 
-    protected function mapEntity(array $data)
+    public function ajouterCaracteristiques(\App\Entities\ProductEntity $product)
     {
-        if (! isset($data['data'])) {
-            return $data;
-        }
+        $categorie = $product->categorie;
+        $typeProduct = \App\Entities\ProductEntity::fabrique($categorie);
+        $caracteristiques = $typeProduct->caractéristiques();
 
-        $payload = $data['data'];
-
-        if (is_array($payload) && $payload !== [] && is_array(reset($payload))) {
-            $mapped = [];
-            foreach ($payload as $row) {
-                if (is_array($row)) {
-                    $mapped[] = \App\Entities\ProductEntity::fromArray($row);
-                } else {
-                    $mapped[] = $row;
-                }
-            }
-            $data['data'] = $mapped;
-            return $data;
-        }
-
-        if (is_array($payload)) {
-            $data['data'] = \App\Entities\ProductEntity::fromArray($payload);
-            return $data;
-        }
-
-        return $data;
+        $product->desc = $caracteristiques . ' ' . $product->desc;
     }
 
     public function searchbar($keyword) {
         return $this->table('product')
             ->like('nom', $keyword)
             ->orLike('desc', $keyword)
+            ->orLike('categorie', $keyword)
             ->findAll();
     }
 }

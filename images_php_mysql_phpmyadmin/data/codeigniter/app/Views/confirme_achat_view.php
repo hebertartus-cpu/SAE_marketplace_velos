@@ -64,7 +64,7 @@
                 <option value="point_relais" data-fee="<?= isset($livraisonModes['point_relais']) ? $livraisonModes['point_relais'] : 0 ?>" <?= $selected === 'point_relais' ? 'selected' : '' ?>>Point relais</option>
             </select>
             <div style="margin-top:1rem">
-                <label><input type="checkbox" name="gravage" id="gravage" data-fee="20"> Gravage (+20€)</label>
+                <label><input type="checkbox" name="gardeboue" id="gardeboue" data-fee="10"> Garde-boue (+10€)</label>
                 <br>
                 <label><input type="checkbox" name="assurance" id="assurance" data-fee="50"> Assurance (+50€)</label>
                 <br>
@@ -86,7 +86,7 @@
         var sousTotalSpan = document.querySelector('.acheter .prix');
         var sousTotal = basePrix * quantite;
         var optionCheckboxes = [
-            document.getElementById('gravage'),
+            document.getElementById('gardeboue'),
             document.getElementById('assurance'),
             document.getElementById('livraison_montee')
         ].filter(Boolean);
