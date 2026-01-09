@@ -19,7 +19,7 @@
     background-color: var(--dark-mid-bg);
     width: 100%;
     max-width: 21rem;
-    height: auto;
+    height: 300px;
     min-height: 27rem;
     border-radius: 25px;
     border: 2px solid var(--dark-border);
