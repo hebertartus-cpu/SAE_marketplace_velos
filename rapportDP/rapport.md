@@ -49,7 +49,7 @@ La méthode `fabrique()` centralise la logiqe de création et retourne automatiq
 
 #### Diagramme UML 
 
-![UML Factory](/images/UML_Factory.png)
+Regarder dans le dossier Images (UML_Factory.png)
 
 **Description :**
 - `ProductEntity` contient la méthode statique `fabrique(categorie: string)` qui agit comme factory
@@ -197,7 +197,7 @@ Le Decorator permet d'envelopper un objet vélo de base dans des couches d'optio
 
 #### Diagramme UML (Conception détaillée)
 
-![UML Decorator](/images/UML_Decorator.png)
+Regarder dans le dossier Images (UML_Decorator.png)
 
 **Description :**
 - **Interface `Velo`** : définit les méthodes communes (`getPrix()`, `getDescription()`)
@@ -396,7 +396,7 @@ Le pattern Strategy encapsule chaque algorithme de calcul dans une classe distin
 
 #### Diagramme UML (Conception détaillée)
 
-![UML Strategy](/images/UML_Strategy.png)
+Regarder dans le dossier Images (UML_Strategy.png)
 
 **Description :**
 - **Interface `CalculFraisLivraison`** : définit le contrat `calculer(produit, quantite)`

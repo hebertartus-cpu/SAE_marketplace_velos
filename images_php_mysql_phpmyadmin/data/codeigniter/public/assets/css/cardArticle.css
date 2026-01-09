@@ -171,6 +171,12 @@ margin-top:20px ;
 .btn-apply-filters:hover{
     background-color: var(--primary);
 }
+
+
+.text_input{
+    padding-top: 15px;
+}
+
 @media (max-width: 900px) {
     .main-content {
         flex-direction: column;

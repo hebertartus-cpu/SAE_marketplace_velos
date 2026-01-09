@@ -170,3 +170,17 @@ label {
     padding-bottom: 0.5vh;
     text-align: center;
 }
+
+.info-container{
+    display: flex;
+    justify-content: center;
+}
+
+@media (max-width: 600px) {
+    #button {
+        font-size: 18px;
+    }
+    .text_input{
+        padding-bottom: 15px;
+    }
+}

@@ -49,6 +49,9 @@ class Dashboard extends BaseController
         return view('dashboard_view', $data);
     }
 
+
+
+
     function modifInfos() {
         $mail = session()->get('mail');
         $nv_mail = $_POST['mail'];
