@@ -1,0 +1,13 @@
+$ttl 38400
+@	IN	SOA	dns-2.delegation.pol.com. postmaster.dns-2.delegation.pol.com. (
+		1	; Numero de serie, a incrementer a chaque modification
+		10800	; Rafraichissement
+		3600	; Nouvel essai apres 1 heure
+		604800	; Obsolescence apres 1 semaine
+		86400 )	; TTL minimale de 1 jour
+	
+        IN    NS    dns-2.delegation.pol.com.
+dns-2   IN A 10.0.12.3
+routeur IN A 10.0.12.1
+serveur IN A 10.0.12.2
+www     IN CNAME serveur.pol.com.

@@ -1,0 +1,14 @@
+//
+// Do any local configuration here
+//
+
+zone "pol.com" in { //  déclaration de la zone
+          type master; // déclaration type maître
+          file "/etc/bind/db.pol"; // on indique le fichier contenant les enregistrements de cette zone
+
+};
+
+
+// Consider adding the 1918 zones here, if they are not used in your
+// organization
+//include "/etc/bind/zones.rfc1918";

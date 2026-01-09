@@ -1,0 +1,14 @@
+$ttl 38400
+@	IN	SOA	routeur.pol.com. postmaster.routeur.pol.com. (
+		1	; Numero de serie, a incrementer a chaque modification
+		10800	; Rafraichissement
+		3600	; Nouvel essai apres 1 heure
+		604800	; Obsolescence apres 1 semaine
+		86400 )	; TTL minimale de 1 jour
+	
+           IN NS    routeur.pol.com.
+routeur    IN A     192.168.12.1
+serveur    IN A     10.0.12.2
+dns-2      IN A     10.0.12.3
+delegation IN NS    dns-2.pol.com.
+www        IN CNAME serveur.pol.com.
