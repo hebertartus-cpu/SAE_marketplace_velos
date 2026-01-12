@@ -220,13 +220,11 @@ body {
 }
 
 .footergrossebox{
-    display:flex;
-    justify-content: center;
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap; /* 👈 permet la superposition */
 }
 
-.footerbox{
-    padding:0 250px 0 250px;
-}
 
 .footerbox ul {
     padding:20px 0 0 40px; 
@@ -238,6 +236,12 @@ body {
     display: flex;
     justify-content: center;
     margin:40px 0 0 0;
+}
+.line-credits{
+    display: flex;
+    justify-content: center;
+    margin:40px 0 0 0;
+    padding-bottom: 15px;
 }
 
 /* Mode tablette/mobile (switch avant que la barre ne devienne trop petite) */
@@ -268,6 +272,25 @@ body {
     }
 }
 
+@media screen and (max-width: 768px) {
+    .footergrossebox {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footerbox {
+        width: 100%;
+        max-width: 400px;
+        margin-bottom: 30px;
+    }
+
+    .footerbox ul {
+        padding: 10px 0 0 0;
+    }
+}
+
+
 /* Très petits écrans (alignement symétrique) */
 @media (max-width: 600px) {
     .box1_header {
@@ -284,5 +307,7 @@ body {
     }
     .searchbar {
         margin-top: 10px;
+        width: 350px;
+        margin-left: -120px;
     }
 }

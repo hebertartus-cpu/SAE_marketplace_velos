@@ -14,48 +14,72 @@
 </head>
 <body>
     <nav class="navbar">
-        <div class="box1_header">
-            <a href="<?php echo base_url('public'); ?>">
-                <img class="logo" src="<?php echo base_url('public/assets/img/logo.jpg');?>">
-            </a>
-            <div class="display-categories">
-                <button class="categories">Catégories v</button>
-                <ul>
-                    <li><a>test1</a></li>
-                    <li><a>test2</a></li>
-                    <li><a>test3</a></li>
-                    <li><a>test4</a></li>
-                    <li><a>test5</a></li>
-                    <li><a>test6</a></li>
-                    <li><a>test7</a></li>
-                    <li class="last-li"><a>test8</a></li>
-                </ul>
-            </div>
-            <form id="search-form" action="<?php echo base_url('public/Home/recherche'); ?>" method="post">
-                <input class="searchbar" type="search" name="keyword" placeholder="Rechercher" >
-            </form>
-            <div class="bouttons">
-                <div class="profil-container">
-                    <button id="profil" class="profil" >Bonjour <?=session()->get('prenom')?> </a></button>
-                    <div id="options" class="options-vendeur">
-                        <h2><img src="<?php echo base_url('public/assets/img/profil.jpg') ; ?>" class="img-profil"> Mon Profil</h2>
-                        <h4>Connecté en tant que : <?=session()->get('prenom')?> <?=session()->get('nom')?></h4>
-                        <p class="pline">____________________________</p>
-                        <button class="line-red"><img src="<?php echo base_url('public/assets/img/rouage.png') ; ?>" class="img-profil"> Modifier des Informations</button>
-                        <p class="pline">____________________________</p>
-                        <button class="line-red"><img src="<?php echo base_url('public/assets/img/panier.png') ; ?>" class="img-profil"> Consulter ses commandes</button>
-                        <button class="line-red"><img src="<?php echo base_url('public/assets/img/panier.png') ; ?>" class="img-profil"> Consulter les commandes</button>
-                        <button class="line-red"><img src="<?php echo base_url('public/assets/img/colis.png') ; ?>" class="img-profil"> Consulter ses produits</button>
-                        <a href="<?= base_url('public/Connexion') ?>"><button class="line-red"><img src="<?php echo base_url('public/assets/img/colis.png') ; ?>" class="img-profil"> Ajouter produits</button></a>
-                        <p class="pline">____________________________</p>
-                        <button class="line-bas-red"><img src="<?php echo base_url('public/assets/img/deco.png') ; ?>" class="img-profil"> Se déconnecter</button>
-                        <button class="line-bas-red"><img src="<?php echo base_url('public/assets/img/poubelle.png') ; ?>" class="img-profil"> Supprimer son profil</button>
-                        <p class="pline">____________________________</p>
-                    </div>
+            <div class="box1_header">
+                <a href="<?php echo base_url('public'); ?>">
+                    <img class="logo" src="<?php echo base_url('public/assets/img/logo.jpg');?>">
+                </a>
+                <div class="display-categories">
+                    <form action="<?php echo base_url('public/Home/recherche'); ?>" method="post">
+                        <input type="submit" id="submit-button" style="display: none;">
+                    </form>
                 </div>
-                <button class="btn-type-1"><a href="<?= base_url('public/Connexion/deconnexion') ?>">Deconnexion</a></button>
+                <form id="search-form" action="<?php echo base_url('public/Home/recherche'); ?>" method="post">
+                    <?php if (session()->get('keyword') != NULL) :?>
+                        <input class="searchbar" type="search" name="keyword" placeholder="Rechercher" value="<?=session()->get('keyword')?>">
+                    <?php else :?>
+                        <input class="searchbar" type="search" name="keyword" placeholder="Rechercher" >
+                    <?php endif; ?>
+                </form>    
+
+                <div class="bouttons">
+                    <?php if (session()->get('nom') == null) :?>
+                        <button class="btn-type-1-inscription"><a href="<?php echo base_url('public/Inscription'); ?>">Inscription</a></button>
+                        <button class="btn-type-1"><a href="<?php echo base_url('public/Connexion'); ?>">Connexion</a></button>
+                   <?php elseif (session()->get('role') == 'vendeur') : ?>
+                        <div class="profil-container">
+                            <button id="profil" class="profil" >Bonjour <?=session()->get('prenom')?> </a></button>
+                            <div id="options" class="options-vendeur">
+                                <h2><img src="<?php echo base_url('public/assets/img/profil.jpg') ; ?>" class="img-profil"> Mon Profil</h2>
+                                <h4>Connecté en tant que : <?=session()->get('prenom')?> <?=session()->get('nom')?></h4>
+                                <p class="pline">____________________________</p>
+                                <button class="line-red"><img src="<?php echo base_url('public/assets/img/rouage.png') ; ?>" class="img-profil"> Modifier des Informations</button>
+                                <p class="pline">____________________________</p>
+                                <button class="line-red"><img src="<?php echo base_url('public/assets/img/panier.png') ; ?>" class="img-profil"> Consulter ses commandes</button>
+                                <button class="line-red"><img src="<?php echo base_url('public/assets/img/panier.png') ; ?>" class="img-profil"> Consulter les commandes</button>
+                                <button class="line-red"><img src="<?php echo base_url('public/assets/img/colis.png') ; ?>" class="img-profil"> Consulter ses produits</button>
+                                <a href="<?= base_url('public/Connexion') ?>"><button class="line-red"><img src="<?php echo base_url('public/assets/img/colis.png') ; ?>" class="img-profil"> Ajouter produits</button></a>
+                                <p class="pline">____________________________</p>
+                                <button class="line-bas-red"><img src="<?php echo base_url('public/assets/img/deco.png') ; ?>" class="img-profil"> Se déconnecter</button>
+                                <button class="line-bas-red"><img src="<?php echo base_url('public/assets/img/poubelle.png') ; ?>" class="img-profil"> Supprimer son profil</button>
+                                <p class="pline">____________________________</p>
+                            </div>
+                        </div>
+                        <button class="btn-type-1"><a href="<?= base_url('public/Connexion/deconnexion') ?>">Deconnexion</a></button>
+                   <?php elseif (session()->get('role') == 'moderateur') : ?>
+                        <div class="profil-container">
+                            <button id="profil" class="profil" >Bonjour <?=session()->get('prenom')?> </a></button>
+                            <div id="options" class="options-modo">
+                                <h2><img src="<?php echo base_url('public/assets/img/profil.jpg') ; ?>" class="img-profil"> Mon Profil</h2>
+                                <h4>Connecté en tant que : <?=session()->get('prenom')?> <?=session()->get('nom')?></h4>
+                                <p class="pline">____________________________</p>
+                                <a href="<?= base_url('public/Connexion') ?>"><button class="line-red"><img src="<?php echo base_url('public/assets/img/rouage.png') ; ?>" class="img-profil"> Modifier des Informations</button></a>
+                                <p class="pline">____________________________</p>
+                                <button class="line-red"><img src="<?php echo base_url('public/assets/img/panier.png') ; ?>" class="img-profil"> Consulter ses commandes</button>
+                                <button class="line-red"><img src="<?php echo base_url('public/assets/img/panier.png') ; ?>" class="img-profil"> Consulter les commandes</button>
+                                <a href="<?= base_url('public/Connexion') ?>"><button class="line-red"><img src="<?php echo base_url('public/assets/img/colis.png') ; ?>" class="img-profil"> Consulter les produits</button></a>
+                                <a href="<?= base_url('public/Connexion') ?>"><button class="line-red"><img src="<?php echo base_url('public/assets/img/colis.png') ; ?>" class="img-profil"> Ajouter produits</button></a>
+                                <p class="pline">____________________________</p>
+                                <button class="line-red"><img src="<?php echo base_url('public/assets/img/modo.png') ; ?>" class="img-profil"> Consulter liste users</button>
+                                <p class="pline">____________________________</p>
+                                <button class="line-bas-red"><img src="<?php echo base_url('public/assets/img/deco.png') ; ?>" class="img-profil"> Se déconnecter</button>
+                                <button class="line-bas-red"><img src="<?php echo base_url('public/assets/img/poubelle.png') ; ?>" class="img-profil"> Supprimer son profil</button>
+                                <p class="pline">____________________________</p>
+                            </div>
+                        </div>
+                        <button class="btn-type-1"><a href="<?= base_url('public/Connexion/deconnexion') ?>">Deconnexion</a></button>
+                    <?php endif;?>
+                </div>
             </div>
-        </div>
     </nav>
     <div id="content">
         <div id="default">
@@ -92,24 +116,35 @@
     <footer class="footer">
         <div class="footergrossebox">
             <div class="footerbox">
-                <h2>Pour mieux nous connaître</h2>
+                <h1>Pour mieux nous connaître</h1>
                 <ul>
-                    <li>Qui sommes-nous ?</li>
-                    <li>Recrutement</li>
-                    <li>Durabilité</li>
+                    <a href="<?= base_url('public/Connexion'); ?>#1"><li>Qui sommes-nous ?</li></a>
+                    <a href="<?= base_url('public/Connexion'); ?>#2"><li>Notre mission</li></a>
+                    <a href="<?= base_url('public/Connexion'); ?>#3"><li>Une marketplace collaborative</li></a>
+                    <a href="<?= base_url('public/Connexion'); ?>#4"><li>Un cadre sécurisé</li></a>
+                    <a href="<?= base_url('public/Connexion'); ?>#5"><li>Une passion commune</li></a>
                 </ul>
             </div>
             <div class="footerbox">
-                <h2>Besoin d'aide ?</h2>
+                <h1>Informations légales</h1>
                 <ul>
-                    <li>Voir ou suivre vos commandes</li>
-                    <li>Garantie légale</li>
-                    <li>Infos sur notre Marketplace</li>
+                    <a href="<?= base_url('public/Connexion'); ?>#7"><li>Mentions légales</li></a>
+                    <a href="<?= base_url('public/Connexion'); ?>#12"><li>Conditions Générales de Vente (CGV)</li></a>
+                    <a href="<?= base_url('public/Connexion'); ?>#19"><li>Conditions Générales d’Utilisation (CGU)</li></a>
+                    <a href="<?= base_url('public/Connexion'); ?>#24"><li>Politique de confidentialité</li></a>
+                    <a href="<?= base_url('public/Connexion'); ?>#28"><li>Politique de cookies</li></a>
+                </ul>
+            </div>
+            <div class="footerbox">
+                <h1>Achats & services</h1>
+                <ul>
+                    <a href="#32"><li>Livraison et retours</li></a>
+                    <a href="#33"><li>Service après-vente & garanties</li></a>
+                    <a href="#36"><li>Responsabilité et sécurité</li></a>
                 </ul>
             </div>
         </div>
-        <p class="line">___________________________________________________________________________________________________________________________________________________________________</p>
-        <p class="line">© 2024-2026, VéloScope.com Inc. ou ses affiliés</p>
+        <p class="line-credits">© 2024-2026, VéloScope.com Inc. ou ses affiliés</p>
     </footer>
 <script src="<?php echo base_url('public/assets/js/test.js'); ?>"></script>
 </body>

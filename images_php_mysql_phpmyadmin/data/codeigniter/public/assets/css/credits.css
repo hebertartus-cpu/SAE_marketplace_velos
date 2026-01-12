@@ -21,19 +21,21 @@ body {
 }
 
 .sommaire-box {
-    background-color: red;
+    background-color: var(--dark-high-bg);
     flex: 1 1 250px; /* prend 1 part mais min 250px */
     border-radius: 15px;
     padding: 20px;
     max-width: 300px;
     min-width: 220px;
     box-sizing: border-box;
-    height: 1320px;
+    height: 1210px;
+    border:solid 2px red;
 }
 
 .sommaire-box ul{
     padding-top: 10px;
     padding-bottom: 10px;
+    margin-left: 25px;
     list-style: upper-roman;
 }
 
@@ -52,14 +54,18 @@ body {
 }
 
 .legal-box {
-    background-color: blue;
+    background-color: var(--dark-high-bg);
     flex: 3 1 600px; /* prend 3 parts, min 600px */
     border-radius: 15px;
     padding: 20px;
     box-sizing: border-box;
     min-width: 300px;
+    border: solid 2px var(--primary);
 }
-
+.legal-box ul{
+    list-style: square;
+    margin-left: 35px;
+}
 
 .legal-box h1,
 .legal-box h2,
@@ -67,6 +73,7 @@ body {
     font-weight: bold;
     text-decoration: underline;
     margin-top: 20px;
+    margin-bottom: 20px;
 }
 
 html {
