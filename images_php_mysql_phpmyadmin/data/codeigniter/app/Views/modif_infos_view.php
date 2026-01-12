@@ -109,14 +109,14 @@
     <div class="info-container">
         <div id="infos">
             <h1>Modifier mes Informations</h1>
-            <form action="<?= base_url('public/Dashboard/modifInfos')?>" method="post">
+            <form action="<?= base_url('public/ModifInfos/modifInfos')?>" method="post">
                 <div class="details_infos">
                     <label for="mail">Email : </label>
-                    <input class="text_input" type="text" name="mail" value="$user->mail?>">
+                    <input class="text_input" type="text" name="mail" value="<?=$user->mail?>">
                     <label for="nom">Nom : </label>
-                    <input class="text_input" type="text" name="nom" value="?=$user->nom?>">
+                    <input class="text_input" type="text" name="nom" value="<?=$user->nom?>">
                     <label for="prenom">Prenom : </label>
-                    <input class="text_input" type="text" name="prenom" value="?=$user->prenom?>">
+                    <input class="text_input" type="text" name="prenom" value="<?=$user->prenom?>">
                 </div>
                 <div class="details_infos">
                     <label for="ancien_mdp">Mot de Passe : </label>
