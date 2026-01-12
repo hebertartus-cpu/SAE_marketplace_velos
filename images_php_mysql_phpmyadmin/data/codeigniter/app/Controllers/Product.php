@@ -82,8 +82,8 @@ class Product extends BaseController {
         }
         $fraisLivraison = $context->calculerFrais($product, (int) $commande->quantite);
         $velo = new VeloSimple($product);
-        if ($this->request->getPost('gravage')) {
-            $velo = new OptionGravage($velo);
+        if ($this->request->getPost('gardeboue')) {
+            $velo = new OptionGardeBoue($velo);
         }
         if ($this->request->getPost('assurance')) {
             $velo = new OptionAssurance($velo);
