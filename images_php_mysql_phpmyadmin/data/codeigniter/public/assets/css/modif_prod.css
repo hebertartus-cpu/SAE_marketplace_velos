@@ -41,7 +41,7 @@
   transform: rotate(360deg);
 
 }
-
+.prod-box2,
 .prod-box{
     display: flex;
     width: 99%;
@@ -361,6 +361,10 @@
         margin-left: 5px;
         height: auto;
     }
+    .prod-box2 {
+        margin-left: 5px;
+        height: auto;
+    }
 
     .box1,
     .box3 {
@@ -434,6 +438,11 @@
     .prod-box {
         flex-direction: column;
         height: auto;
+        align-items: center;
+    }
+    .prod-box2 {
+        height: auto;
+        flex-direction: column;
         align-items: center;
     }
 
