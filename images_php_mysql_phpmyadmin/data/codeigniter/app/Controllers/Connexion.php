@@ -15,7 +15,7 @@ class Connexion extends BaseController
         $session->set('mail', $mail);
 
         $data['erreur'] = $erreur;
-        return view('gerer_commande', $data);
+        return view('connexion_view', $data);
     }
 
     public function connexion() {

@@ -50,7 +50,11 @@ class Dashboard extends BaseController
     }
 
 
-
+    function afficheModifInfos($error = null) {
+        //finir ça
+        $data['error'] = $error;
+        return view('modif_infos_view', $data);
+    }
 
     function modifInfos() {
         $mail = session()->get('mail');
@@ -62,7 +66,7 @@ class Dashboard extends BaseController
         $confirm_mdp = $_POST['confirm_mdp'];
 
         if ($nv_mail == "" || $nom == "" || $prenom == "") {
-            return redirect()->to(base_url('public/Dashboard/index/incomplet'));
+            return redirect()->to(base_url('public/Dashboard/afficheModfiInfos/incomplet'));
         }
 
         $dbUser = new DbUserModel();
@@ -75,9 +79,9 @@ class Dashboard extends BaseController
         if ($nv_mdp != null) {
 
             if ($ancien_mdp != $user->mdp) {
-                return redirect()->to(base_url('public/Dashboard/index/mdp'));
+                return redirect()->to(base_url('public/Dashboard/afficheModfiInfos/mdp'));
             } else if ($nv_mdp != $confirm_mdp) {
-                return redirect()->to(base_url('public/Dashboard/index/confirm'));
+                return redirect()->to(base_url('public/Dashboard/afficheModfiInfos/confirm'));
             } else {
                 $user->mdp = $nv_mdp;
             }
@@ -93,7 +97,7 @@ class Dashboard extends BaseController
         session()->set('mail', $user->mail);
         session()->set('role', $user->role);
 
-        return redirect()->to(base_url('public/Dashboard/index/ok'));
+        return redirect()->to(base_url('public/Dashboard/afficheModfiInfos/ok'));
     }
 
     function ajoutProduit() {
