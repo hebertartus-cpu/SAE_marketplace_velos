@@ -316,3 +316,86 @@ dhclient -v eth1.12
 	```bash
 	./stop.sh
 	```
+
+
+
+
+
+1. **Installation du serveur HTTP (INTERNE)**
+
+Sur la machine INTERNE:
+    ```bash
+    apt-get update
+    apt-get install apache2 php php-sqlite3 sqlite3 -y
+    ```
+
+2. **Activation et démarrage du service Apache :**
+    ```bash
+    systemctl enable apache2
+    systemctl start apache2
+    systemctl status apache2
+    ```
+
+Vérification du fonctionnement local :
+    ```bash
+    curl http://localhost
+    ```
+
+
+3. **Configuration DNS associée:**
+
+Le serveur web est accessible via les noms DNS définis précédemment permet l’accès au site via :
+    ```bash
+    http://www.pol.com
+    ```
+
+Mise en place du NAT sur le routeur:
+    ```bash
+    apt-get update
+    apt-get install iptables -y
+    ```
+
+Redirection du port 8080 vers le port 80 de la machine INTERNE :
+    ```bash
+    iptables -t nat -A PREROUTING -p tcp --dport 8080 -j DNAT --to-destination 10.0.12.12:80
+    iptables -A FORWARD -p tcp -d 10.0.12.12 --dport 80 -j ACCEPT
+    ```
+
+Activation du routage IP :
+    ```bash
+    echo 1 > /proc/sys/net/ipv4/ip_forward
+    ```
+
+4. **Déploiement de l’application MVC:**
+
+Model : accès aux données via SQLite
+
+View : affichage HTML
+
+Controller : logique applicative
+
+index.php : point d’entrée de l’application
+
+Les droits sont ajustés pour Apache :
+    ```bash
+    chown -R www-data:www-data /var/www/html
+    chmod -R 755 /var/www/html
+    ```
+
+
+5. **Vérifications**
+
+Depuis INTERNE :
+    ```bash
+    curl http://localhost
+    ```
+
+Depuis EXTERNE :
+    ```bas
+    curl http://routeur.pol.com:8080
+    ```
+
+Ou via un navigateur web :
+    ```bash
+    http://routeur.pol.com:8080
+    ```
