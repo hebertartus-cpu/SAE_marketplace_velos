@@ -42,6 +42,6 @@ class MesCommandes extends BaseController
 
         $dbCommandes->where('id', $commandeId)->delete();
 
-        return redirect()->to(base_url('public/MesCommandes'));
+        return redirect()->to(base_url('MesCommandes'));
     }
 }

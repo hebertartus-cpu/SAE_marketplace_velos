@@ -14,7 +14,7 @@ class Dashboard extends BaseController
         
         if (!isset($role)) {
 
-            return redirect()->to(base_url('public/Home'));
+            return redirect()->to(base_url('Home'));
 
         } elseif ($role == 'vendeur') {
 
@@ -75,6 +75,6 @@ class Dashboard extends BaseController
             unlink($imagePath);
         }
 
-        return redirect()->to(base_url('public/Dashboard'));
+        return redirect()->to(base_url('Dashboard'));
     }
 }

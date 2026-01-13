@@ -11,17 +11,17 @@ $identifiant = $session->get('mail') ?? '';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="<?php echo base_url('public/assets/css/connexion.css'); ?>">
-    <link rel="stylesheet" href="<?php echo base_url('public/assets/css/couleurs.css'); ?>">
-    <link rel="stylesheet" href="<?php echo base_url('public/assets/css/style.css'); ?>">
+    <link rel="stylesheet" href="<?php echo base_url('assets/css/connexion.css'); ?>">
+    <link rel="stylesheet" href="<?php echo base_url('assets/css/couleurs.css'); ?>">
+    <link rel="stylesheet" href="<?php echo base_url('assets/css/style.css'); ?>">
     
     <title>Connexion</title>
 </head>
 <body>
     
-    <form action="<?php echo base_url('public/Connexion/connexion'); ?>" method="post">
+    <form action="<?php echo base_url('Connexion/connexion'); ?>" method="post">
         <div class="connexion-card">
-            <a href="<?php echo base_url('public'); ?>"><img src="<?php echo base_url('public/assets/img/logo.jpg'); ?>" class="logo"></a>
+            <a href="/"><img src="<?php echo base_url('assets/img/logo.jpg'); ?>" class="logo"></a>
             <h1 class="title">Connexion</h1>
             <div>
                 <p class="str-type1">Identifiant :</p>
@@ -38,8 +38,8 @@ $identifiant = $session->get('mail') ?? '';
                 </div>
             <?php endif; ?>
 
-            <p class="piti-txt1">Pas encore de compte ? : <a href="<?php echo base_url('public/Inscription'); ?>" class="click-here">Inscription</a></p>
-            <p class="piti-txt2">Mot de passe oublié ? : <a href="<?php echo base_url('public/Connexion/forgotPassword'); ?>" class="click-here">Cliquez ici</a></p>
+            <p class="piti-txt1">Pas encore de compte ? : <a href="<?php echo base_url('Inscription'); ?>" class="click-here">Inscription</a></p>
+            <p class="piti-txt2">Mot de passe oublié ? : <a href="<?php echo base_url('Connexion/forgotPassword'); ?>" class="click-here">Cliquez ici</a></p>
             <input class="seconnecter" type="submit" value="Se Connecter">
         </div>
     </form>
@@ -50,21 +50,21 @@ $identifiant = $session->get('mail') ?? '';
             <div class="footerbox">
                 <h1>Pour mieux nous connaître</h1>
                 <ul>
-                    <a href="<?= base_url('public/Connexion'); ?>#1"><li>Qui sommes-nous ?</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#2"><li>Notre mission</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#3"><li>Une marketplace collaborative</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#4"><li>Un cadre sécurisé</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#5"><li>Une passion commune</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#1"><li>Qui sommes-nous ?</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#2"><li>Notre mission</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#3"><li>Une marketplace collaborative</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#4"><li>Un cadre sécurisé</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#5"><li>Une passion commune</li></a>
                 </ul>
             </div>
             <div class="footerbox">
                 <h1>Informations légales</h1>
                 <ul>
-                    <a href="<?= base_url('public/Connexion'); ?>#7"><li>Mentions légales</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#12"><li>Conditions Générales de Vente (CGV)</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#19"><li>Conditions Générales d’Utilisation (CGU)</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#24"><li>Politique de confidentialité</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#28"><li>Politique de cookies</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#7"><li>Mentions légales</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#12"><li>Conditions Générales de Vente (CGV)</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#19"><li>Conditions Générales d’Utilisation (CGU)</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#24"><li>Politique de confidentialité</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#28"><li>Politique de cookies</li></a>
                 </ul>
             </div>
             <div class="footerbox">
