@@ -86,8 +86,9 @@
     </nav>
     <div class="main-title">
         <h1>Bienvenue sur VéloScope</h1>
-        <h2>Le meilleur site de vente de vélo</h2>
-        <p>Découvrez notre sélection de produits de qualité pour tous vos de sportif.</p>
+        <h2 >Le Marché Complet du Vélo</h2>
+        <p class="test">Découvrez notre sélection de produits de qualité pour tous vos types d'envies.</p>
+        <p>Véloscope est un Marketplace responsable laissant place à différents vendeurs pour qu'ils puissent exposer leurs produits.</p>
     </div>
     <div class="carousel">
         <div class="carousel-slide">

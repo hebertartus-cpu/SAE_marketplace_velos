@@ -54,6 +54,19 @@
 
 }
 
+.test-box{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 99%;
+    height: 250px;
+    background-color: var(--dark-low-primary);
+    margin: 10px 0 10px 8px;
+    border-radius: 25px;
+    color: white;
+
+}
+
 .box1{
     display: flex;
     flex-direction: column;
