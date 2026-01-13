@@ -65,16 +65,4 @@ class Dashboard extends BaseController
 
         return $this->index();
     }
-
-    function delete($id) {
-        $dbProductModel = new DbProductModel();
-        $dbProductModel->delete($id);
-
-        $imagePath = FCPATH . 'assets/imageProduit/' . $id . '.jpg';
-        if (file_exists($imagePath)) {
-            unlink($imagePath);
-        }
-
-        return redirect()->to(base_url('Dashboard'));
-    }
 }

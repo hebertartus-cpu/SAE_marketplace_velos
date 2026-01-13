@@ -24,7 +24,7 @@ class MesVentes extends BaseController
         $commandes = [];
 
         foreach ($produits as $produit) {
-               array_merge($commandesBrut, $dbCommandes->where('produit', $produit->id)->findAll());
+            $commandesBrut = array_merge($commandesBrut, $dbCommandes->where('produit', $produit->id)->findAll());
         }
 
         foreach ($commandesBrut as $commande) {

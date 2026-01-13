@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="<?php echo base_url('assets/css/modifProduit.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('assets/css/couleurs.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('assets/css/cardArticle.css'); ?>">
+    <link rel="stylesheet" href="<?php echo base_url('assets/css/btn-profil.css');?>">
 </head>
 <body>        <nav class="navbar">
             <div class="box1_header">

@@ -53,8 +53,8 @@
                                 <form action="<?= base_url('Dashboard/devenirVendeur')?>" method="post">
                                     <button class="line-red"><img src="<?php echo base_url('assets/img/vendeur.png') ; ?>" class="img-profil"> Devenir vendeur</button>
                                 </form>
-                                    <p class="pline">____________________________</p>
-                                <button class="line-bas-red"><img src="<?php echo base_url('assets/img/deco.png') ; ?>" class="img-profil"> Se déconnecter</button>
+                                <p class="pline">____________________________</p>
+                                <a href="<?=base_url("Connexion/deconnexion")?>"></a><button class="line-bas-red"><img src="<?php echo base_url('assets/img/deco.png') ; ?>" class="img-profil"> Se déconnecter</button></a>
                                 <button class="line-bas-red"><img src="<?php echo base_url('assets/img/poubelle.png') ; ?>" class="img-profil"> Supprimer son profil</button>
                                 <p class="pline">____________________________</p>
                             </div>
@@ -71,10 +71,10 @@
                                 <p class="pline">____________________________</p>
                                 <a href="<?php echo base_url('MesCommandes'); ?>"><button class="line-red"><img src="<?php echo base_url('assets/img/panier.png') ; ?>" class="img-profil"> Mes Commandes</button></a>
                                 <a href="<?php echo base_url('MesVentes'); ?>"><button class="line-red"><img src="<?php echo base_url('assets/img/panier.png') ; ?>" class="img-profil"> Mes Ventes</button></a>
-                                <button class="line-red"><img src="<?php echo base_url('assets/img/colis.png') ; ?>" class="img-profil"> Mon Magasin</button>
+                                <a href="<?= base_url('MonMagasin')?>"><button class="line-red"><img src="<?php echo base_url('assets/img/colis.png') ; ?>" class="img-profil"> Mon Magasin</button></a>
                                 <a href="<?= base_url('AjouterProd') ?>"><button class="line-red"><img src="<?php echo base_url('assets/img/colis.png') ; ?>" class="img-profil"> Ajouter produits</button></a>
                                 <p class="pline">____________________________</p>
-                                <button class="line-bas-red"><img src="<?php echo base_url('assets/img/deco.png') ; ?>" class="img-profil"> Se déconnecter</button>
+                                <a href="<?=base_url("Connexion/deconnexion")?>"><button class="line-bas-red"><img src="<?php echo base_url('assets/img/deco.png') ; ?>" class="img-profil"> Se déconnecter</button></a>
                                 <button class="line-bas-red"><img src="<?php echo base_url('assets/img/poubelle.png') ; ?>" class="img-profil"> Supprimer son profil</button>
                                 <p class="pline">____________________________</p>
                             </div>
