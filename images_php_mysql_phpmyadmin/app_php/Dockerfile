@@ -2,7 +2,7 @@
 ARG PHP_VERSION=8.4
 FROM --platform=$BUILDPLATFORM docker.io/library/php:${PHP_VERSION}-apache as builder
 
-ADD data/ci.conf data/default.conf /etc/apache2/sites-available
+ADD data/default.conf /etc/apache2/sites-available
 ADD data/ports.conf /etc/apache2
 
 
