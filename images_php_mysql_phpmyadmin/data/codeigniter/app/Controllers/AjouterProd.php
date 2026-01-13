@@ -8,25 +8,15 @@ class AjouterProd extends BaseController
 {
     function index($error = null) {
 
-        $data['error'] = $error;
+        $dbProduct = new DbProductModel();
 
-        if (session()->get('role') == null) {
-            return redirect()->to(base_url('Connexion'));
-        }
-        if (session()->get('role') != "vendeur") {
-            return redirect()->to(base_url('/'));
-        }
+        $data['error'] = $error;
+        $data['categories'] = $dbProduct->getCategories();
 
         return view('ajout_prod_view', $data);
     }
 
     function ajouterProd() {
-        if (session()->get('role') == null) {
-            return redirect()->to(base_url('Connexion'));
-        }
-        if (session()->get('role') != "vendeur") {
-            return redirect()->to(base_url('/'));
-        }
         $id = session()->get('id');
         $nom = $_POST['nom_produit'] ?? "";
         $prix = $_POST['prix'] ?? "";

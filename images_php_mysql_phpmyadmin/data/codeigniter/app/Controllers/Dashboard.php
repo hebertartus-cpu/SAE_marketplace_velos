@@ -48,28 +48,4 @@ class Dashboard extends BaseController
 
         return view('dashboard_view', $data);
     }
-
-    function devenirVendeur() {
-
-        if (session()->get('role') == null) {
-            return redirect()->to(base_url('Connexion'));
-        }
-        if (session()->get('role') != "client") {
-            return redirect()->to(base_url('/'));
-        }
-        
-        $mail = session()->get('mail');
-        
-        $dbUser = new DbUserModel();
-        $user = $dbUser->where('mail', $mail)->first();
-        $user->role = 'vendeur';
-
-        try {
-            $dbUser->update($user->id, $user);
-        } catch (DataException $e) {}
-
-        session()->set('role', $user->role);
-
-        return $this->index();
-    }
 }

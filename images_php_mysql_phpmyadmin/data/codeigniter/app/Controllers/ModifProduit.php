@@ -9,12 +9,6 @@ class ModifProduit extends BaseController
 {
     function index($id)
     {   
-        if (session()->get('role') == null) {
-            return redirect()->to(base_url('Connexion'));
-        }
-        if (session()->get('role') != "vendeur") {
-            return redirect()->to(base_url('/'));
-        }
         $productModel = new DbProductModel();
         $data['data'] = $productModel->findAll();
         $data['product'] = $productModel->find($id);
@@ -31,12 +25,6 @@ class ModifProduit extends BaseController
 
     function modifProduit()
     {
-        if (session()->get('role') == null) {
-            return redirect()->to(base_url('Connexion'));
-        }
-        if (session()->get('role') != "vendeur") {
-            return redirect()->to(base_url('/'));
-        }
         $productModel = new DbProductModel();
 
         $id = $_POST['id'];

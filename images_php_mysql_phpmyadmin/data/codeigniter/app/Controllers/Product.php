@@ -9,7 +9,7 @@ use App\Libraries\Shipping\LivraisonStandard;
 use App\Libraries\Shipping\LivraisonExpress;
 use App\Libraries\Shipping\LivraisonPointRelais;
 use App\Libraries\Pricing\VeloSimple;
-use App\Libraries\Pricing\OptionGardeBoue;
+use App\Libraries\Pricing\OptionGravage;
 use App\Libraries\Pricing\OptionAssurance;
 use App\Libraries\Pricing\OptionLivraisonMontee;
 
@@ -17,6 +17,8 @@ class Product extends BaseController {
     public function index($id) {
 
         $productModel = new DbProductModel();
+
+        $data['categories'] = $productModel->getCategories();
         $data['data'] = $productModel->findAll();
         $data['product'] = $productModel->find($id);
         session()->set("currentProductId", $id);
@@ -25,8 +27,6 @@ class Product extends BaseController {
     }
 
     public function acheter() {
-
-
 
         $id = session()->get("currentProductId");
 

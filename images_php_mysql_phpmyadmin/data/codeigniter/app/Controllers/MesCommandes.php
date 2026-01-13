@@ -10,12 +10,11 @@ class MesCommandes extends BaseController
 {
     function index() {
 
-        if (session()->get('role') == null) {
-            return redirect()->to(base_url('Connexion'));
-        }
+        $dbProduct = new DbProductModel();
 
         $userId = session('id');
 
+        $data['categories'] = $dbProduct->getCategories();
         $data['commandes'] = $this->getCommandes($userId);
         $data['mode'] = 'client';
 
@@ -23,11 +22,6 @@ class MesCommandes extends BaseController
     }
 
     function getCommandes($userId) {
-
-        if (session()->get('role') == null) {
-            return redirect()->to(base_url('Connexion'));
-        }
-
         $dbCommandes = new DbCommandeModel();
         $dbUser = new DbUserModel();
         $dbProduct = new DbProductModel();
@@ -46,21 +40,9 @@ class MesCommandes extends BaseController
     }
 
     function annulerCommande() {
-
-        if (session()->get('role') == null) {
-            return redirect()->to(base_url('Connexion'));
-        }
-
         $commandeId = $_POST['commandeId'];
-
-        
         $dbCommandes = new DbCommandeModel();
-        $dbProduct = new DbProductModel();
 
-        $commande = $dbCommandes->find($commandeId);
-        $product = $dbProduct->find($commande->produit);
-        $product->stock += $commande->quantite;
-        $dbProduct->save($product);
         $dbCommandes->where('id', $commandeId)->delete();
 
         return redirect()->to(base_url('MesCommandes'));

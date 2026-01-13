@@ -72,7 +72,7 @@
     max-width: 18rem;
     height: 10rem;
     display: block;
-    padding: 0.25rem;
+    margin: 1rem auto;
 }
 
 .card div {
@@ -80,8 +80,6 @@
     height: 10rem;
     display: flex;
     justify-content: center;
-    background-color: white;
-    border-radius: 10px;
 }
 
 .card ul {

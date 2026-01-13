@@ -22,7 +22,7 @@ $mail = $session->get('mail') ?? '';
 <body>
     <form action="<?php echo base_url('Inscription/inscription'); ?>" method="post">
         <div class="connexion-card2">
-            <a href="/">
+            <a href="<?php echo base_url('public')?>">
                 <img class="logo" src="<?php echo base_url('assets/img/logo.jpg');?>">
             </a>
             <p class="title2">Inscription</p>
@@ -69,21 +69,21 @@ $mail = $session->get('mail') ?? '';
             <div class="footerbox">
                 <h1>Pour mieux nous connaître</h1>
                 <ul>
-                    <a href="<?= base_url('Home/credits'); ?>#1"><li>Qui sommes-nous ?</li></a>
-                    <a href="<?= base_url('Home/credits'); ?>#2"><li>Notre mission</li></a>
-                    <a href="<?= base_url('Home/credits'); ?>#3"><li>Une marketplace collaborative</li></a>
-                    <a href="<?= base_url('Home/credits'); ?>#4"><li>Un cadre sécurisé</li></a>
-                    <a href="<?= base_url('Home/credits'); ?>#5"><li>Une passion commune</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#1"><li>Qui sommes-nous ?</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#2"><li>Notre mission</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#3"><li>Une marketplace collaborative</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#4"><li>Un cadre sécurisé</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#5"><li>Une passion commune</li></a>
                 </ul>
             </div>
             <div class="footerbox">
                 <h1>Informations légales</h1>
                 <ul>
-                    <a href="<?= base_url('Home/credits'); ?>#7"><li>Mentions légales</li></a>
-                    <a href="<?= base_url('Home/credits'); ?>#12"><li>Conditions Générales de Vente (CGV)</li></a>
-                    <a href="<?= base_url('Home/credits'); ?>#19"><li>Conditions Générales d’Utilisation (CGU)</li></a>
-                    <a href="<?= base_url('Home/credits'); ?>#24"><li>Politique de confidentialité</li></a>
-                    <a href="<?= base_url('Home/credits'); ?>#28"><li>Politique de cookies</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#7"><li>Mentions légales</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#12"><li>Conditions Générales de Vente (CGV)</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#19"><li>Conditions Générales d’Utilisation (CGU)</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#24"><li>Politique de confidentialité</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#28"><li>Politique de cookies</li></a>
                 </ul>
             </div>
             <div class="footerbox">
@@ -97,6 +97,5 @@ $mail = $session->get('mail') ?? '';
         </div>
         <p class="line-credits">© 2024-2026, VéloScope.com Inc. ou ses affiliés</p>
     </footer>
-    <script src="<?php echo base_url('assets/js/test.js'); ?>"></script>
 </body>
 </html>

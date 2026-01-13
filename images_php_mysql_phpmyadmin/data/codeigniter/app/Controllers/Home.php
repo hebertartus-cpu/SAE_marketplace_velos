@@ -3,6 +3,8 @@
 namespace App\Controllers;
 
 use App\Models\DbProductModel;
+use App\Models\DbUserModel;
+use CodeIgniter\Database\Exceptions\DataException;
 
 class Home extends BaseController
 {
@@ -91,7 +93,21 @@ class Home extends BaseController
 
         return $a->nom < $b->nom;
     }
-    function credits(){
-        return view('credits');
+
+    function devenirVendeur() {
+        
+        $mail = session()->get('mail');
+        
+        $dbUser = new DbUserModel();
+        $user = $dbUser->where('mail', $mail)->first();
+        $user->role = 'vendeur';
+
+        try {
+            $dbUser->update($user->id, $user);
+        } catch (DataException $e) {}
+
+        session()->set('role', $user->role);
+
+        return redirect()->to(base_url('Home'));
     }
 }

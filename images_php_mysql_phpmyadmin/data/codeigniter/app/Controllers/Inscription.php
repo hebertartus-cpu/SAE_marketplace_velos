@@ -7,21 +7,11 @@ use App\Models\DbUserModel;
 class Inscription extends BaseController
 {
     public function index($erreur = null) {
-
-        if (session()->get('role') != null) {
-            return redirect()->to(base_url('/'));
-        }
-
         $data['erreur'] = $erreur;
         return view('inscription_view', $data);
     }
 
     public function inscription() {
-
-        if (session()->get('role') != null) {
-            return redirect()->to(base_url('/'));
-        }
-
         // Récupérer l'instance de la classe Request
 
         $nom = $this->request->getPost('nom');

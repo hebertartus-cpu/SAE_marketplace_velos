@@ -3,19 +3,20 @@
 namespace App\Controllers;
 
 use App\Models\DbUserModel;
+use App\Models\DbProductModel;
 use CodeIgniter\Database\Exceptions\DataException;
 
 class ModifInfos extends BaseController
 {
     function index($error = null) {
-        if (session()->get('role') == null) {
-            return redirect()->to(base_url('Connexion'));
-        }
 
         $dbUser = new DbUserModel();
+        $dbProduct = new DbProductModel();
+
         $id = session()->get('id');
         $user = $dbUser->find($id);
 
+        $data['categories'] = $dbProduct->getCategories();
         $data['user'] = $user;
         $data['error'] = $error;
 
@@ -23,9 +24,6 @@ class ModifInfos extends BaseController
     }
 
     function modifInfos() {
-        if (session()->get('role') == null) {
-            return redirect()->to(base_url('Connexion'));
-        }
         $mail = session()->get('mail');
         $nv_mail = $_POST['mail'];
         $nom = $_POST['nom'];
