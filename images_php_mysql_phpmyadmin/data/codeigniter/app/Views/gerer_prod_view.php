@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="<?php echo base_url('assets/css/couleurs.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('assets/css/modif_prod.css'); ?>">
     <link rel="stylesheet" href="<?php echo base_url('assets/css/btn-profil.css'); ?>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
 
     <title>Document</title>
 </head>
@@ -82,7 +84,7 @@
     <div class="main-box">
 
         <?php if (session()->get('role')=='vendeur') : ?>
-        <a href="<?= base_url('AjouterProd') ?>"><div class="ajout-box"><img src="<?= base_url('assets/img/plus.png') ?>" class="plus"></div></a>
+        <a href="<?= base_url('AjouterProd') ?>"><div class="ajout-box"><i class="fa-solid fa-plus plus"></i></div></a>
         <?php endif;?>        
         <div class="prod-box2">
             <?php if (empty($produits)) : ?>

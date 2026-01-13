@@ -13,6 +13,7 @@
 .ajout-box{
     display: flex;
     justify-content: center;
+    align-items: center;       /* Centre verticalement */
     width: 99%;
     height: 220px;
     background-color: black;
@@ -22,10 +23,7 @@
 }
 
 .plus{
-    margin-top: 35px;
-    margin-bottom: 20px;
-    width: 150px;
-    height: 150px;
+    font-size: 150px;
     transition: transform 1.5s ease;
 }
 
