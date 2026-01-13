@@ -244,84 +244,132 @@ dhclient -v eth1.12
 
 ## HTTP <a name="http"></a>
 
-1. **Installation du serveur HTTP (INTERNE)**
 
-Sur la machine INTERNE:
-    ```bash
-    apt-get update
-    apt-get install apache2 php php-sqlite3 sqlite3 -y
-    ```
+1. **Activation et démarrage du service Apache :**
 
-2. **Activation et démarrage du service Apache :**
-    ```bash
-    systemctl enable apache2
-    systemctl start apache2
-    systemctl status apache2
-    ```
+	```bash
+	systemctl enable apache2
+	systemctl start apache2
+	systemctl status apache2
+	```
 
-Vérification du fonctionnement local :
-    ```bash
-    curl http://localhost
-    ```
+2. **Configuaration du VirtualHost (INTERNE)**
 
+	```bash
+	nano /etc/apache2/sites-available/resolv.conf
+	```
+
+	puis y ajouter : 
+
+	```bash
+	<VirtualHost *:80>
+		ServerName www.pol.com
+		DocumentRoot /var/www/html/public
+
+		<Directory /var/www/html>
+		    Options Indexes FollowSymLinks
+		    AllowOverride All
+		    Require all granted
+		</Directory>
+
+		ErrorLog ${APACHE_LOG_DIR}/error.log
+		CustomLog ${APACHE_LOG_DIR}/access.log combined
+	</VirtualHost>
+	```
+
+	Configuration interface VLAN sur la machine INTERNE:
+
+	```bash
+	ip link add link eth1 name eth1.12 type vlan id 12
+	ip link set up dev eth1.12
+	ip a add 10.0.12.12/24 dev eth1.12
+	```
 
 3. **Configuration DNS associée:**
 
-Le serveur web est accessible via les noms DNS définis précédemment permet l’accès au site via :
-    ```bash
-    http://www.pol.com
-    ```
+	Le serveur web est accessible via les noms DNS définis précédemment permet l’accès au site via :
 
-Mise en place du NAT sur le routeur:
-    ```bash
-    apt-get update
-    apt-get install iptables -y
-    ```
+	```bash
+	http://www.pol.com
+	```
 
-Redirection du port 8080 vers le port 80 de la machine INTERNE :
-    ```bash
-    iptables -t nat -A PREROUTING -p tcp --dport 8080 -j DNAT --to-destination 10.0.12.12:80
-    iptables -A FORWARD -p tcp -d 10.0.12.12 --dport 80 -j ACCEPT
-    ```
+	Mise en place du NAT sur le routeur:
 
-Activation du routage IP :
-    ```bash
-    echo 1 > /proc/sys/net/ipv4/ip_forward
-    ```
+	Redirection du port 8080 vers le port 80 de la machine INTERNE :
+
+	```bash
+	iptables -t nat -A PREROUTING -p tcp --dport 8080 -j DNAT --to-destination 10.0.12.12:80
+	iptables -A FORWARD -p tcp -d 10.0.12.12 --dport 80 -j ACCEPT
+	```
+
+	Activation du routage IP :
+
+	```bash
+	echo 1 > /proc/sys/net/ipv4/ip_forward
+	```
 
 4. **Déploiement de l’application MVC:**
 
-Model : accès aux données via SQLite
+	Model : accès aux données via SQLite
 
-View : affichage HTML
+	View : affichage HTML
 
-Controller : logique applicative
+	Controller : logique applicative
 
-index.php : point d’entrée de l’application
+	index.php : point d’entrée de l’application
 
-Les droits sont ajustés pour Apache :
-    ```bash
-    chown -R www-data:www-data /var/www/html
-    chmod -R 755 /var/www/html
-    ```
+	Créer la structure de dossiers:
+
+	```bash 
+	mkdir -p /var/www/html/public /var/www/html/src/{Model,View,Controller} /var/www/html/data
+	```
+
+	Créer un fichier de test MVC:
+
+	```bash
+	nano /var/www/html/public/index.php
+	```
+
+	puis y ajouter: 
+
+	```php
+	<?php
+	echo "<h1>Architecture MVC activée</h1>";
+	try {
+		$db = new PDO('sqlite:../data/database.db');
+		echo "Connexion SQLite : OK";
+	} catch(Exception $e) { echo "Erreur : " . $e->getMessage(); }
+	?>
+	```
+
+	Les droits sont ajustés pour Apache :
+
+	```bash
+	chown -R www-data:www-data /var/www/html
+	chmod -R 755 /var/www/html
+	```
 
 
 5. **Vérifications**
 
-Depuis INTERNE :
-    ```bash
-    curl http://localhost
-    ```
+	Depuis INTERNE :
 
-Depuis EXTERNE :
-    ```bas
-    curl http://routeur.pol.com:8080
-    ```
+	```bash
+	curl http://localhost
+	```
 
-Ou via un navigateur web :
-    ```bash
-    http://routeur.pol.com:8080
-    ```
+	Depuis EXTERNE :
+
+	```bash
+	curl http://routeur.pol.com:8080
+	```
+
+	Ou via un navigateur web :
+
+	```bash
+	http://routeur.pol.com:8080
+	```
+	(Il y a une erreur de proxy lors des tests depuis EXTERNE et un navigateur que l'on arrive pas à résoudre) 
 
 ## Utilisation <a name="utilisation"></a>
 
@@ -384,8 +432,13 @@ Ou via un navigateur web :
 
     utiliser la même [procédure](#procedure) que pour `interne`
 
-6. **Lancer la commande `dhclient eth1.12` sur `interne`**
+6. **Sur la machine INTERNE:**
 
+```bash
+apt-get update
+apt-get install apache2 php php-sqlite3 sqlite3 -y
+dhclient eth1.12
+```
 7. **Lancer toutes les autres VMs avec leur script**
 
     utiliser la même [procédure](#procedure) que pour `interne`
