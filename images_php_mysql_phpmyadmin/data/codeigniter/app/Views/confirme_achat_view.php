@@ -85,17 +85,17 @@
             </div>
     </nav>
     <div id="content">
-        <div class="card">
+        <div class="card2">
             <ul>
                 <li><h1><?= $product->nom?></h1></li>
                 <li><div><img src="<?php echo base_url("assets/imageProduit/$product->id.jpg")?>" alt="produit"></div></li>
                 <li><p><?=$product->desc?></p></li>
                 <li>
                     <ul class="acheter">
-                        <li><h1 class="prix">Sous-total: <?=number_format($product->prix * $quantite, 2)?>€</h1></li>
+                        <li><h2 class="prix">Sous-total: <?=number_format($product->prix * $quantite, 2)?>€</h2></li>
                         <li><h2 class="prix">Frais de livraison: <span id="fraisLivraison"><?= isset($fraisLivraison) ? number_format($fraisLivraison, 2) : '0.00' ?>€</span></h2></li>
-                        <li><h1 class="prix">Total: <span id="totalAchat"><?= isset($total) ? number_format($total, 2) : number_format($product->prix * $quantite, 2) ?>€</span></h1></li>
-                        <li><h1 class="prix">quantite : <?=$quantite?></h1></li>
+                        <li><h2 class="prix">Total: <span id="totalAchat"><?= isset($total) ? number_format($total, 2) : number_format($product->prix * $quantite, 2) ?>€</span></h2></li>
+                        <li><h2 class="prix">quantite : <?=$quantite?></h2></li>
                     </ul>
                 </li>
             </ul>

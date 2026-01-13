@@ -21,13 +21,7 @@
                 </a>
                 <div class="display-categories">
                     <form action="<?php echo base_url('Home/recherche'); ?>" method="post">
-                        <select class="categories" name="categorie" onchange="document.getElementById('submit-button').click()">
-                            <option>Categorie</option>
-                            <option value="tout">Tout</option>
-                            <?php foreach ($categories as $categorie) :?>
-                                <option value="<?=$categorie?>"><?=$categorie?></option>
-                            <?php endforeach; ?>
-                        </select>
+
                         <input type="submit" id="submit-button" style="display: none;">
                     </form>
                 </div>
