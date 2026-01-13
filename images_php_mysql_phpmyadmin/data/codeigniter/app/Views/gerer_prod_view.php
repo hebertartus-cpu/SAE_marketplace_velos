@@ -80,25 +80,34 @@
             </div>
     </nav>
     <div class="main-box">
+
+        <?php if (session()->get('role')=='vendeur') : ?>
         <a href="<?= base_url('AjouterProd') ?>"><div class="ajout-box"><img src="<?= base_url('assets/img/plus.png') ?>" class="plus"></div></a>
+        <?php endif;?>        
         <div class="prod-box2">
-            <?php foreach ($produits as $produit) : ?>
-            <div class="box1">
-                <h2><?= $produit['produit']->nom?></h2>
-                <img src="<?= base_url('assets/img/images.png') ?>" class="img-prod">
-                <p><?= $produit['produit']->desc?></p>
-            </div>
-            <div class="box3">
-                <h2 class="question6">Stock Actuel: <?= $produit['produit']->stock?></h2>
-            </div>
-            <div class="box4">
-                <?php if (session()->get('role') == 'moderateur') : ?>
-                <h2><?=$produit['vendeur']->prenom?> <?=$produit['vendeur']->nom?></h2>
-                <?php endif;?>
-                <a href="<?=base_url('ModifProduit/index/' . $produit['produit']->id)?>"><button class="apply-changes">Modifier Produit</button></a>
-                <a href="<?=base_url('MonMagasin/deleteProduit/' . $produit['produit']->id)?>"><button class="suppr-product">Supprimer produit</button></a>
-            </div>
-            <?php endforeach; ?>
+            <?php if (empty($produits)) : ?>
+                    <h1>TEST REUSSI</h1>
+            <?php else :?>
+                <?php foreach ($produits as $produit) : ?>
+                <div class="box1">
+                    <h2><?= $produit['produit']->nom?></h2>
+                    <img src="<?= base_url('assets/img/images.png') ?>" class="img-prod">
+                    <p><?= $produit['produit']->desc?></p>
+                </div>
+                <div class="box3">
+                    <h2 class="question6">Stock Actuel: <?= $produit['produit']->stock?></h2>
+                    <h2 class="question6">Prix Actuel: <?= $produit['produit']->prix?></h2>
+                    <h2 class="question6">Catégorie: <?= $produit['produit']->categorie?></h2>
+                </div>
+                <div class="box4">
+                    <?php if (session()->get('role') == 'moderateur') : ?>
+                    <h2><?=$produit['vendeur']->prenom?> <?=$produit['vendeur']->nom?></h2>
+                    <?php endif;?>
+                    <a href="<?=base_url('ModifProduit/index/' . $produit['produit']->id)?>"><button class="apply-changes">Modifier Produit</button></a>
+                    <a href="<?=base_url('MonMagasin/deleteProduit/' . $produit['produit']->id)?>"><button class="suppr-product">Supprimer produit</button></a>
+                </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
         </div>
     </div>
 
@@ -108,21 +117,21 @@
             <div class="footerbox">
                 <h1>Pour mieux nous connaître</h1>
                 <ul>
-                    <a href="<?= base_url('Connexion'); ?>#1"><li>Qui sommes-nous ?</li></a>
-                    <a href="<?= base_url('Connexion'); ?>#2"><li>Notre mission</li></a>
-                    <a href="<?= base_url('Connexion'); ?>#3"><li>Une marketplace collaborative</li></a>
-                    <a href="<?= base_url('Connexion'); ?>#4"><li>Un cadre sécurisé</li></a>
-                    <a href="<?= base_url('Connexion'); ?>#5"><li>Une passion commune</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#1"><li>Qui sommes-nous ?</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#2"><li>Notre mission</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#3"><li>Une marketplace collaborative</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#4"><li>Un cadre sécurisé</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#5"><li>Une passion commune</li></a>
                 </ul>
             </div>
             <div class="footerbox">
                 <h1>Informations légales</h1>
                 <ul>
-                    <a href="<?= base_url('Connexion'); ?>#7"><li>Mentions légales</li></a>
-                    <a href="<?= base_url('Connexion'); ?>#12"><li>Conditions Générales de Vente (CGV)</li></a>
-                    <a href="<?= base_url('Connexion'); ?>#19"><li>Conditions Générales d’Utilisation (CGU)</li></a>
-                    <a href="<?= base_url('Connexion'); ?>#24"><li>Politique de confidentialité</li></a>
-                    <a href="<?= base_url('Connexion'); ?>#28"><li>Politique de cookies</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#7"><li>Mentions légales</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#12"><li>Conditions Générales de Vente (CGV)</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#19"><li>Conditions Générales d’Utilisation (CGU)</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#24"><li>Politique de confidentialité</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#28"><li>Politique de cookies</li></a>
                 </ul>
             </div>
             <div class="footerbox">

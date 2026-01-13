@@ -91,4 +91,7 @@ class Home extends BaseController
 
         return $a->nom < $b->nom;
     }
+    function credits(){
+        return view('credits');
+    }
 }
