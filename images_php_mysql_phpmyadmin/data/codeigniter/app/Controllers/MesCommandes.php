@@ -52,8 +52,15 @@ class MesCommandes extends BaseController
         }
 
         $commandeId = $_POST['commandeId'];
-        $dbCommandes = new DbCommandeModel();
 
+        
+        $dbCommandes = new DbCommandeModel();
+        $dbProduct = new DbProductModel();
+
+        $commande = $dbCommandes->find($commandeId);
+        $product = $dbProduct->find($commande->produit);
+        $product->stock += $commande->quantite;
+        $dbProduct->save($product);
         $dbCommandes->where('id', $commandeId)->delete();
 
         return redirect()->to(base_url('MesCommandes'));
