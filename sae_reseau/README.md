@@ -244,83 +244,6 @@ dhclient -v eth1.12
 
 ## HTTP <a name="http"></a>
 
-## Utilisation <a name="utilisation"></a>
-
-1. **Lancer le fichier `start.sh`**
-
-   ```bash
-   ./start.sh
-   ```
-
-2. **Lancer la VM `interne`**
-   
-   ```bash
-   vm-run interne
-   ```
-
-3. **Recuperer les fichiers du dossier `interne` sur la VM** <a name="procedure"></a>
-
-    - Sur `interne` faire `ip a` et récuperer l'adresse ip de la VM
-
-        ![addr_ip](img/addr_ip.png)
-
-        ici `172.21.180.139`
-
-    - Sur la SilverBlue :
-
-        ```bash
-        sftp root@addr_ip
-        ```
-
-        ici : 
-
-        ```bash
-        sftp root@172.21.180.139
-        ```
-
-        puis : 
-
-        ```
-        Connected to 172.21.180.139.
-        sftp> put interne/* .
-        ```
-    
-    - Sur `interne` :
-
-        ```bash
-        ./interne.sh
-        ```
-
-4. **Recuperer l'adresse MAC de `interne` sur `eth1.12` et modifier la configuration de dhcp**
-
-    - faire `ip a` sur `interne` et récuperer l'adresse MAC pour l'interface `eth1.12`
-
-        ![addr_mac](img/addr_mac.png)
-
-        ici `7a:87:50:b9:11:e5`
-    
-    - modifier le fichier [dhcp/dhcpd.conf](dhcp/dhcpd.conf) à `hardware ethernet` mettre l'adresse mac de `interne`
-
-5. **Lancer la VM `dhcp` avec son script**
-
-    utiliser la même [procédure](#procedure) que pour `interne`
-
-6. **Lancer la commande `dhclient eth1.12` sur `interne`**
-
-7. **Lancer toutes les autres VMs avec leur script**
-
-    utiliser la même [procédure](#procedure) que pour `interne`
-
-8. **Pour éteindre, executer le fichier `stop.sh`**
-	
-	```bash
-	./stop.sh
-	```
-
-
-
-
-
 1. **Installation du serveur HTTP (INTERNE)**
 
 Sur la machine INTERNE:
@@ -399,3 +322,76 @@ Ou via un navigateur web :
     ```bash
     http://routeur.pol.com:8080
     ```
+
+## Utilisation <a name="utilisation"></a>
+
+1. **Lancer le fichier `start.sh`**
+
+   ```bash
+   ./start.sh
+   ```
+
+2. **Lancer la VM `interne`**
+   
+   ```bash
+   vm-run interne
+   ```
+
+3. **Recuperer les fichiers du dossier `interne` sur la VM** <a name="procedure"></a>
+
+    - Sur `interne` faire `ip a` et récuperer l'adresse ip de la VM
+
+        ![addr_ip](img/addr_ip.png)
+
+        ici `172.21.180.139`
+
+    - Sur la SilverBlue :
+
+        ```bash
+        sftp root@addr_ip
+        ```
+
+        ici : 
+
+        ```bash
+        sftp root@172.21.180.139
+        ```
+
+        puis : 
+
+        ```
+        Connected to 172.21.180.139.
+        sftp> put interne/* .
+        ```
+    
+    - Sur `interne` :
+
+        ```bash
+        ./interne.sh
+        ```
+
+4. **Recuperer l'adresse MAC de `interne` sur `eth1.12` et modifier la configuration de dhcp**
+
+    - faire `ip a` sur `interne` et récuperer l'adresse MAC pour l'interface `eth1.12`
+
+        ![addr_mac](img/addr_mac.png)
+
+        ici `7a:87:50:b9:11:e5`
+    
+    - modifier le fichier [dhcp/dhcpd.conf](dhcp/dhcpd.conf) à `hardware ethernet` mettre l'adresse mac de `interne`
+
+5. **Lancer la VM `dhcp` avec son script**
+
+    utiliser la même [procédure](#procedure) que pour `interne`
+
+6. **Lancer la commande `dhclient eth1.12` sur `interne`**
+
+7. **Lancer toutes les autres VMs avec leur script**
+
+    utiliser la même [procédure](#procedure) que pour `interne`
+
+8. **Pour éteindre, executer le fichier `stop.sh`**
+	
+	```bash
+	./stop.sh
+	```
