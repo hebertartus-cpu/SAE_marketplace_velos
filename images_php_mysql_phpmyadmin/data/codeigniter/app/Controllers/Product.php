@@ -26,6 +26,8 @@ class Product extends BaseController {
 
     public function acheter() {
 
+        
+
         $id = session()->get("currentProductId");
 
         $productModel = new DbProductModel();

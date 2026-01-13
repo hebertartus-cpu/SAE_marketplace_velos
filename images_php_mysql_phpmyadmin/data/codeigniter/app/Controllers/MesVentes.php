@@ -9,12 +9,24 @@ use App\Models\DbUserModel;
 class MesVentes extends BaseController
 {
     function index() {
+        if (session()->get('role') == null) {
+            return redirect()->to(base_url('Connexion'));
+        }
+        if (session()->get('role') != "vendeur") {
+            return redirect()->to(base_url('/'));
+        }
         $data['mode'] = 'vendeur';
         $data['commandes'] = $this->getCommandes(session('id'));
         return view('gerer_commande_view', $data);
     }
 
     function getCommandes($userId) {
+        if (session()->get('role') == null) {
+            return redirect()->to(base_url('Connexion'));
+        }
+        if (session()->get('role') != "vendeur") {
+            return redirect()->to(base_url('/'));
+        }
         $dbCommandes = new DbCommandeModel();
         $dbUser = new DbUserModel();
         $dbProduct = new DbProductModel();

@@ -10,6 +10,10 @@ class MesCommandes extends BaseController
 {
     function index() {
 
+        if (session()->get('role') == null) {
+            return redirect()->to(base_url('Connexion'));
+        }
+
         $userId = session('id');
 
         $data['commandes'] = $this->getCommandes($userId);
@@ -19,6 +23,11 @@ class MesCommandes extends BaseController
     }
 
     function getCommandes($userId) {
+
+        if (session()->get('role') == null) {
+            return redirect()->to(base_url('Connexion'));
+        }
+
         $dbCommandes = new DbCommandeModel();
         $dbUser = new DbUserModel();
         $dbProduct = new DbProductModel();
@@ -37,6 +46,11 @@ class MesCommandes extends BaseController
     }
 
     function annulerCommande() {
+
+        if (session()->get('role') == null) {
+            return redirect()->to(base_url('Connexion'));
+        }
+
         $commandeId = $_POST['commandeId'];
         $dbCommandes = new DbCommandeModel();
 

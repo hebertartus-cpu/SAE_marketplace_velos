@@ -8,6 +8,9 @@ use CodeIgniter\Database\Exceptions\DataException;
 class ModifInfos extends BaseController
 {
     function index($error = null) {
+        if (session()->get('role') == null) {
+            return redirect()->to(base_url('Connexion'));
+        }
 
         $dbUser = new DbUserModel();
         $id = session()->get('id');
@@ -20,6 +23,9 @@ class ModifInfos extends BaseController
     }
 
     function modifInfos() {
+        if (session()->get('role') == null) {
+            return redirect()->to(base_url('Connexion'));
+        }
         $mail = session()->get('mail');
         $nv_mail = $_POST['mail'];
         $nom = $_POST['nom'];

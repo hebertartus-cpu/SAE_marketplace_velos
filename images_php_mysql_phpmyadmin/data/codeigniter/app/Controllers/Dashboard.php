@@ -50,6 +50,13 @@ class Dashboard extends BaseController
     }
 
     function devenirVendeur() {
+
+        if (session()->get('role') == null) {
+            return redirect()->to(base_url('Connexion'));
+        }
+        if (session()->get('role') != "client") {
+            return redirect()->to(base_url('/'));
+        }
         
         $mail = session()->get('mail');
         

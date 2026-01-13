@@ -9,6 +9,13 @@ use App\Models\DbUserModel;
 class MonMagasin extends BaseController {
     function index() {
 
+        if (session()->get('role') == null) {
+            return redirect()->to(base_url('Connexion'));
+        }
+        if (session()->get('role') != "vendeur") {
+            return redirect()->to(base_url('/'));
+        }
+
         session()->remove(['nom_produit', 'prix', 'stock', 'categorie', 'desc']);
 
         $data['produits'] = $this->getProduits(session('id'));
@@ -17,6 +24,12 @@ class MonMagasin extends BaseController {
     }
 
     function getProduits($userId) {
+        if (session()->get('role') == null) {
+            return redirect()->to(base_url('Connexion'));
+        }
+        if (session()->get('role') != "vendeur") {
+            return redirect()->to(base_url('/'));
+        }
         $dbProduct = new DbProductModel();
 
         $products = $dbProduct->where('vendeur', $userId)->findAll();
@@ -35,6 +48,12 @@ class MonMagasin extends BaseController {
     }
 
     function deleteProduit($id) {
+        if (session()->get('role') == null) {
+            return redirect()->to(base_url('Connexion'));
+        }
+        if (session()->get('role') != "vendeur" || session()->get('role') != "moderateur") {
+            return redirect()->to(base_url('/'));
+        }
         $dbProductModel = new DbProductModel();
         $dbProductModel->delete($id);
 
@@ -47,6 +66,6 @@ class MonMagasin extends BaseController {
             unlink($imagePath);
         }
 
-        return redirect()->to(base_url('public/MonMagasin'));
+        return redirect()->to(base_url('MonMagasin'));
     }
 }

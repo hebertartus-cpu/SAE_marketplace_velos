@@ -57,7 +57,7 @@
                                     <button class="line-red"><i class="fa-solid fa-user-tie"></i> Devenir vendeur</button>
                                 </form>
                                     <p class="pline">____________________________</p>
-                                <a href="<?= base_url('public/Connexion/deconnexion') ?>"><button class="line-bas-red"><i class="fa-solid fa-user-xmark"></i> Se déconnecter</button></a>
+                                <a href="<?= base_url('Connexion/deconnexion') ?>"><button class="line-bas-red"><i class="fa-solid fa-user-xmark"></i> Se déconnecter</button></a>
                                 <button class="line-bas-red"><i class="fa-solid fa-trash-can"></i> Supprimer son profil</button>
                                 <p class="pline">____________________________</p>
                             </div>
