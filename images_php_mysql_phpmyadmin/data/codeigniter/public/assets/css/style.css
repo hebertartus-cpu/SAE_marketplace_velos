@@ -55,7 +55,9 @@ ul {
 }
 
 body {
-    background-color: var(--dark-low-bg);
+    background-image: url('../img/blackwall.jpg');
+    background-repeat: repeat;
+    background-attachment: scroll;
     font-family: Arial, sans-serif;
 }
 
