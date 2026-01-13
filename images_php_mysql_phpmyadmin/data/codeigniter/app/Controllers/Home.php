@@ -110,4 +110,8 @@ class Home extends BaseController
 
         return redirect()->to(base_url('Home'));
     }
+
+    function credits(){
+        return view('credits');
+    }
 }

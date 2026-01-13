@@ -29,21 +29,21 @@
             <div class="footerbox">
                 <h1>Pour mieux nous connaître</h1>
                 <ul>
-                    <a href="<?= base_url('public/Connexion'); ?>#1"><li>Qui sommes-nous ?</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#2"><li>Notre mission</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#3"><li>Une marketplace collaborative</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#4"><li>Un cadre sécurisé</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#5"><li>Une passion commune</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#1"><li>Qui sommes-nous ?</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#2"><li>Notre mission</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#3"><li>Une marketplace collaborative</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#4"><li>Un cadre sécurisé</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#5"><li>Une passion commune</li></a>
                 </ul>
             </div>
             <div class="footerbox">
                 <h1>Informations légales</h1>
                 <ul>
-                    <a href="<?= base_url('public/Connexion'); ?>#7"><li>Mentions légales</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#12"><li>Conditions Générales de Vente (CGV)</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#19"><li>Conditions Générales d’Utilisation (CGU)</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#24"><li>Politique de confidentialité</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#28"><li>Politique de cookies</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#7"><li>Mentions légales</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#12"><li>Conditions Générales de Vente (CGV)</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#19"><li>Conditions Générales d’Utilisation (CGU)</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#24"><li>Politique de confidentialité</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#28"><li>Politique de cookies</li></a>
                 </ul>
             </div>
             <div class="footerbox">

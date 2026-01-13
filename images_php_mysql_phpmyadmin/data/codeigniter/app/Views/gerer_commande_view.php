@@ -116,24 +116,35 @@
     <footer class="footer">
         <div class="footergrossebox">
             <div class="footerbox">
-                <h2>Pour mieux nous connaître</h2>
+                <h1>Pour mieux nous connaître</h1>
                 <ul>
-                    <li>Qui sommes-nous ?</li>
-                    <li>Recrutement</li>
-                    <li>Durabilité</li>
+                    <a href="<?= base_url('Home/credits'); ?>#1"><li>Qui sommes-nous ?</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#2"><li>Notre mission</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#3"><li>Une marketplace collaborative</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#4"><li>Un cadre sécurisé</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#5"><li>Une passion commune</li></a>
                 </ul>
             </div>
             <div class="footerbox">
-                <h2>Besoin d'aide ?</h2>
+                <h1>Informations légales</h1>
                 <ul>
-                    <li>Voir ou suivre vos commandes</li>
-                    <li>Garantie légale</li>
-                    <li>Infos sur notre Marketplace</li>
+                    <a href="<?= base_url('Home/credits'); ?>#7"><li>Mentions légales</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#12"><li>Conditions Générales de Vente (CGV)</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#19"><li>Conditions Générales d’Utilisation (CGU)</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#24"><li>Politique de confidentialité</li></a>
+                    <a href="<?= base_url('Home/credits'); ?>#28"><li>Politique de cookies</li></a>
+                </ul>
+            </div>
+            <div class="footerbox">
+                <h1>Achats & services</h1>
+                <ul>
+                    <a href="#32"><li>Livraison et retours</li></a>
+                    <a href="#33"><li>Service après-vente & garanties</li></a>
+                    <a href="#36"><li>Responsabilité et sécurité</li></a>
                 </ul>
             </div>
         </div>
-        <p class="line">___________________________________________________________________________________________________________________________________________________________________</p>
-        <p class="line">© 2024-2026, VéloScope.com Inc. ou ses affiliés</p>
+        <p class="line-credits">© 2024-2026, VéloScope.com Inc. ou ses affiliés</p>
     </footer>
 </body>
 </html>
