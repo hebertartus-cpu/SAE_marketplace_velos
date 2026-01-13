@@ -50,6 +50,6 @@ class MonMagasin extends BaseController {
             unlink($imagePath);
         }
 
-        return redirect()->to(base_url('public/MonMagasin'));
+        return redirect()->to(base_url('MonMagasin'));
     }
 }

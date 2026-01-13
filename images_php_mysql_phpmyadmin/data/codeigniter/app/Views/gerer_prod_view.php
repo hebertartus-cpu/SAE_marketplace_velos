@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="<?php echo base_url('public/assets/css/style.css'); ?>">
-    <link rel="stylesheet" href="<?php echo base_url('public/assets/css/couleurs.css'); ?>">
-    <link rel="stylesheet" href="<?php echo base_url('public/assets/css/modif_prod.css'); ?>">
-    <link rel="stylesheet" href="<?php echo base_url('public/assets/css/btn-profil.css'); ?>">
+    <link rel="stylesheet" href="<?php echo base_url('assets/css/style.css'); ?>">
+    <link rel="stylesheet" href="<?php echo base_url('assets/css/couleurs.css'); ?>">
+    <link rel="stylesheet" href="<?php echo base_url('assets/css/modif_prod.css'); ?>">
+    <link rel="stylesheet" href="<?php echo base_url('assets/css/btn-profil.css'); ?>">
     <title>Document</title>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="<?=base_url("assets/js/alertBox.js")?>" defer></script>
@@ -122,21 +122,21 @@
             <div class="footerbox">
                 <h1>Pour mieux nous connaître</h1>
                 <ul>
-                    <a href="<?= base_url('public/Connexion'); ?>#1"><li>Qui sommes-nous ?</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#2"><li>Notre mission</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#3"><li>Une marketplace collaborative</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#4"><li>Un cadre sécurisé</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#5"><li>Une passion commune</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#1"><li>Qui sommes-nous ?</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#2"><li>Notre mission</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#3"><li>Une marketplace collaborative</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#4"><li>Un cadre sécurisé</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#5"><li>Une passion commune</li></a>
                 </ul>
             </div>
             <div class="footerbox">
                 <h1>Informations légales</h1>
                 <ul>
-                    <a href="<?= base_url('public/Connexion'); ?>#7"><li>Mentions légales</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#12"><li>Conditions Générales de Vente (CGV)</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#19"><li>Conditions Générales d’Utilisation (CGU)</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#24"><li>Politique de confidentialité</li></a>
-                    <a href="<?= base_url('public/Connexion'); ?>#28"><li>Politique de cookies</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#7"><li>Mentions légales</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#12"><li>Conditions Générales de Vente (CGV)</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#19"><li>Conditions Générales d’Utilisation (CGU)</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#24"><li>Politique de confidentialité</li></a>
+                    <a href="<?= base_url('Connexion'); ?>#28"><li>Politique de cookies</li></a>
                 </ul>
             </div>
             <div class="footerbox">
@@ -150,6 +150,6 @@
         </div>
         <p class="line-credits">© 2024-2026, VéloScope.com Inc. ou ses affiliés</p>
     </footer>
-    <script src="<?php echo base_url('public/assets/js/test.js'); ?>"></script>
+    <script src="<?php echo base_url('assets/js/test.js'); ?>"></script>
 </body>
 </html>
