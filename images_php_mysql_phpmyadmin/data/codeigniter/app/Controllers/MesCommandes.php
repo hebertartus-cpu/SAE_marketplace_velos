@@ -42,7 +42,15 @@ class MesCommandes extends BaseController
     function annulerCommande() {
         $commandeId = $_POST['commandeId'];
         $dbCommandes = new DbCommandeModel();
+        $dbProduct = new DbProductModel();
 
+        $commande = $dbCommandes->where('id', $commandeId)->first();
+        $product = $dbProduct->where('id', $commande->produit)->first();
+
+        $product->stock += $commande->quantite;
+
+
+        $dbProduct->save($product);
         $dbCommandes->where('id', $commandeId)->delete();
 
         return redirect()->to(base_url('MesCommandes'));
