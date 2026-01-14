@@ -211,7 +211,7 @@
                     <p>Capital social : 20 000 €</p>
                     <p>Siège social : 3 rue Maréchal Joffre, 44000, France</p>
                     <p>Téléphone : 06 70 85 74 77</p>
-                    <p>Email : contact@veloscope.fr A CHANGER</p>
+                    <p>Email : contact@veloscope.fr</p>
                 </li>
                 <li><h3 id="9">Immatriculation</h3>
                     <p>SIRET : 987 654 321 00000</p>

@@ -1,7 +1,7 @@
 .main-title {
     text-align: center;
     height: 300px;
-    margin: 100px 0 0 0;
+    margin: 100px 0 100px 0;
     color: var(--dark-high-text);
     font-size: 25px;
 }
@@ -201,9 +201,7 @@ margin-top:20px ;
 }
 
 
-.text_input{
-    padding-top: 15px;
-}
+
 
 @media (max-width: 900px) {
     .main-content {

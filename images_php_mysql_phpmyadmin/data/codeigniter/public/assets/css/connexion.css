@@ -95,12 +95,24 @@ body {
     background-color: black;
     color: #F2F2F2;
     border: 1px solid #11A1EE;
+    margin-top: 80px;
+    width: 230px;
+    height: 65px;
+    font-size: 25px;
+    border-radius: 10px;
+}
+
+.seconnecter2{
+    background-color: black;
+    color: #F2F2F2;
+    border: 1px solid #11A1EE;
     margin-top: 20px;
     width: 230px;
     height: 65px;
     font-size: 25px;
     border-radius: 10px;
 }
+
 
 .seconnecter:hover{
     cursor: pointer;
@@ -126,12 +138,13 @@ body {
     font-weight: bold;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;   
     font-size: 35px ;
+    margin-top: 25px;
 }
 
 
 .title-name{
     display: flex;
-    margin-top: -35px;
+    margin-top: -15px;
 }
 .infos-name{
     display: flex;
@@ -173,7 +186,7 @@ body {
 .piti-txt3{
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     font-size: 15px;
-    margin-top: 60px;
+    margin-top: 30px;
 }
 
 #error {
