@@ -1,7 +1,12 @@
 # Rapport de Validation de l'Application - Système de Vente de Vélos
 
-**Date:** 12 janvier 2026  
-**Framework:** CodeIgniter 4  
+- Alex Blanchet
+- Baptiste Fenart
+- Paul Gloannec
+- Artus Hebert
+
+**Groupe_4_05**
+
 **Type de projet:** Application Web E-commerce de Vente de Vélos
 
 ---
@@ -942,6 +947,9 @@ confirm_mdp: NewPass124
 ### 4.6 Impact de l’hébergement sur les temps de réponse
 - **Latence réseau** : chaque 50 ms ajoutés entre app et DB se répercute sur toutes les requêtes (sensible aux pages avec multiples requêtes, ex. dashboard). D’où l’intérêt des joins et de la réduction N+1.
 - **CDN** : rapproche les images statiques des utilisateurs, réduit la latence perçue côté front.
+
+___
+*Utilisation de Gemini 3 sur le Plan de dimensionnement.
 
 
 
