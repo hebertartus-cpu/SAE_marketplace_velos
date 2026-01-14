@@ -35,7 +35,7 @@ class AjouterProd extends BaseController
             session()->set('categorie', $categorie);
             session()->set('desc', $desc);
 
-            return redirect()->to(base_url('AjouterProd/index/ajout_incomplet')); // ici modif
+            return redirect()->to(base_url('AjouterProd/index/ajout_incomplet'));
         }
 
         session()->remove(['nom_produit', 'prix', 'stock','categorie', 'desc']);

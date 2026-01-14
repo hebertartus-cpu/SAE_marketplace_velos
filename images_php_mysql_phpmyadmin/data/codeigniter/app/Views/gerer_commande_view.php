@@ -27,21 +27,24 @@
                     <h2 class="petit-txtbox3"><?=$commande['commande']->id?></h2>
                     <?php if ($mode == 'client') : ?>
                         <h1 class="petit-txtbox">Vendeur :</h1>
-                        <h2 class="petit-txtbox2"><?=$commande['vendeur']->prenom?> <?=$commande['vendeur']->nom?></h2>
+                        <h2 class="petit-txtbox2"><a href="<?=base_url('Vendeur/index/' . $commande['vendeur']->id)?>"><?=$commande['vendeur']->prenom?> <?=$commande['vendeur']->nom?></a></h2>
                     <?php elseif ($mode == 'vendeur') : ?>
                         <h1 class="petit-txtbox">Client :</h1>
                         <h2 class="petit-txtbox2"><?=$commande['client']->prenom?> <?=$commande['client']->nom?></h2>
                     <?php else : ?>
                         <h1 class="petit-txtbox">Utilisateurs :</h1>
-                        <h2 class="petit-txtbox2">Client : <?=$commande['client']?>  Vendeur : <?=$commande['vendeur']?></h2>
+                        <h2 class="petit-txtbox2">Client : <?=$commande['client']?>  Vendeur : <a href="<?=base_url('Vendeur/index/' . $commande['vendeur'])?>"><?=$commande['vendeur']?></a></h2>
                     <?php endif; ?>
                     <h1 class="petit-txtbox">Etat :</h1>
-                    <h2 class="petit-txtbox2">Livré/En cours</h2>
+                    <h2 class="petit-txtbox2"><?=$commande['commande']->etat?></h2>
                 </div>
                 <div class="text-box4">
                     <h1>Article acheté :</h1>
                     <h2><?=$commande['produit']->nom?></h2>
                 </div>
+                <?php if ($mode == 'vendeur' and $commande['commande']->etat != 'livré') : ?>
+                    <a href="<?=base_url('MesVentes/livrerCommande/' . $commande['commande']->id)?>"><button>Livrer Commande</button></a>
+                <?php endif; ?>
                 <form action="<?= base_url('MesCommandes/annulerCommande')?>" method="post">
                     <input type="hidden" name="commandeId" value="<?=$commande['commande']->id?>">
                     <div class="box4">

@@ -9,7 +9,7 @@ use App\Models\DbUserModel;
 class ProduitsAdmin extends BaseController {
     function index() {
 
-        session()->remove(['nom_produit', 'prix', 'stock', 'categorie', 'desc']);
+        session()->remove(['nom_produit', 'prix', 'stock', 'categorie', 'desc', 'etat']);
 
         $dbProduct = new DbProductModel();
 

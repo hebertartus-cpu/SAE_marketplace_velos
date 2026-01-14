@@ -45,8 +45,6 @@ class UsersAdmin extends BaseController {
 
         $dbUser->save($user);
 
-        session()->set('role', $user->role);
-
         return redirect()->to(base_url('UsersAdmin'));
     }
 
