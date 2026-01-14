@@ -49,7 +49,7 @@ La méthode `fabrique()` centralise la logiqe de création et retourne automatiq
 
 #### Diagramme UML 
 
-Regarder dans le dossier Images (UML_Factory.png)
+![img](images/UML_Factory.png)
 
 **Description :**
 - `ProductEntity` contient la méthode statique `fabrique(categorie: string)` qui agit comme factory
