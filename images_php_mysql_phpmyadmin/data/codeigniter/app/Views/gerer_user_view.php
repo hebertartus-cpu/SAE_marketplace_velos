@@ -42,7 +42,7 @@
             </section>
 
             <?php if ($user->role !== 'moderateur') : ?>
-                <section class="user-actions">
+                <section class="user-actions2">
 
                     <?php if ($user->role === 'client') : ?>
                         <a href="<?= base_url('UsersAdmin/toVendeur/' . $user->id) ?>">
