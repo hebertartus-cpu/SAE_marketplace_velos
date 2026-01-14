@@ -14,6 +14,16 @@
 </head>
 <body>
     <?php require_once('navbar.php'); ?>
+    <form  action="<?=base_url('ProduitsAdmin/recherche')?>" method="post">
+        <select name="categorie">
+            <option value="tout">Tout</option>
+            <?php foreach ($categories as $categorie) :?>
+                <option value="<?=$categorie?>"><?=$categorie?></option>
+            <?php endforeach; ?>
+        </select>
+        <input type="search" name="productName" placeholder="Rechercher un produit">
+        <input type="submit" value="Rechercher">
+    </form>
     <div class="main-box">
 
         <?php if (session()->get('role')=='vendeur') : ?>

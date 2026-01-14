@@ -14,7 +14,17 @@
 </head>
 <body>
 <?php require_once('navbar.php'); ?>
-
+<div>
+    <form  action="<?=base_url('UsersAdmin/recherche')?>" method="post">
+        <select name="selectedRole">
+            <option value="tous">Tous</option>
+            <option value="client">Client</option>
+            <option value="vendeur">Vendeur</option>
+        </select>
+        <input type="search" name="userName" placeholder="entrez un nom ou un prénom">
+        <input type="submit" value="Rechercher">
+    </form>
+</div>
 <main class="main-box">
 
     <?php foreach ($users as $user) : ?>

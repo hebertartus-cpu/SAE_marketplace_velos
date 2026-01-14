@@ -63,7 +63,6 @@
                                 <a href="<?=base_url('Home/supprProfil')?>" id="suppr-anchor"><button class="line-bas-red" id="suppr-profil"><i class="fa-solid fa-trash-can"></i> Supprimer son profil</button></a>
                             </div>
                         </div>
-                        <a href="<?= base_url('Connexion/deconnexion') ?>"><button class="btn-type-1">Deconnexion</button></a>
                     <?php endif;?>
                 </div>
             </div>

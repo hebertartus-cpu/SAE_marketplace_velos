@@ -50,7 +50,7 @@
                         <h2>Article acheté</h2>
                         <p><?=$commande['produit']->nom?></p>
                         <h2>Nombre d'articles</h2>
-                        <p><?=$commande['produit']->prix?></p>
+                        <p><?=$commande['commande']->quantite?></p>
                         <h2>Montant</h2>
                         <p><?=$commande['produit']->prix?></p>
 
@@ -67,7 +67,11 @@
 
                         <form action="<?= base_url('MesCommandes/annulerCommande')?>" method="post">
                             <input type="hidden" name="commandeId" value="<?=$commande['commande']->id?>">
-                            <button class="suppr-product" type="submit">Annuler la commande</button>
+                            <?php if ($commande['commande']->etat == 'livré') : ?>
+                                <button class="suppr-product" type="submit">Supprimer la commande</button>
+                            <?php else : ?>    
+                                <button class="suppr-product" type="submit">Annuler la commande</button>
+                            <?php endif; ?>
                         </form>
 
                     </div>
