@@ -44,6 +44,7 @@ body {
     margin-top: 30px;
     margin-bottom: 40px;
     font-size: 35px ;
+    margin-left: 50px;
 }
 
 
@@ -57,6 +58,8 @@ body {
     font-weight: bold;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     font-size: 20px;
+    margin: 10px 0 10px 0;
+
 }
 
 
@@ -124,7 +127,6 @@ body {
     color: #F2F2F2;
     text-decoration: none;
 }
-
 
 
 @media (max-width: 1338px) {
