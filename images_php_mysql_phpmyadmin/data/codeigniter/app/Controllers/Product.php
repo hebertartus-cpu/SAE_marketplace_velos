@@ -9,7 +9,7 @@ use App\Libraries\Shipping\LivraisonStandard;
 use App\Libraries\Shipping\LivraisonExpress;
 use App\Libraries\Shipping\LivraisonPointRelais;
 use App\Libraries\Pricing\VeloSimple;
-use App\Libraries\Pricing\OptionGravage;
+use App\Libraries\Pricing\OptionGardeBoue;
 use App\Libraries\Pricing\OptionAssurance;
 use App\Libraries\Pricing\OptionLivraisonMontee;
 use App\Models\DbUserModel;
