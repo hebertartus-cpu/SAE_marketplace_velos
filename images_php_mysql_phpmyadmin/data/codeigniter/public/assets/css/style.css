@@ -246,6 +246,12 @@ body {
     padding-bottom: 15px;
 }
 
+@media (min-width: 901px) {
+    .bouttons {
+        margin-right: 40px;
+    }
+}
+
 /* Mode tablette/mobile (switch avant que la barre ne devienne trop petite) */
 @media (max-width: 900px) {
     .box1_header {
@@ -268,6 +274,7 @@ body {
         justify-content: center;
         order: 2;
         margin-bottom: 10px;
+        margin-right: 0;
     }
     .btn-type-1-inscription, .btn-type-1 {
         width: 100%;

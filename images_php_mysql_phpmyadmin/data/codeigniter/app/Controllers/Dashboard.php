@@ -56,7 +56,7 @@ class Dashboard extends BaseController
         $dbUser = new DbUserModel();
         $user = $dbUser->where('mail', $mail)->first();
         $user->role = 'vendeur';
-
+        
         try {
             $dbUser->update($user->id, $user);
         } catch (DataException $e) {}

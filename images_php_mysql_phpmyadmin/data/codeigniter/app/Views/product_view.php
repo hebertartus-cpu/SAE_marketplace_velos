@@ -46,7 +46,7 @@
                 <div class="card">
                     <ul>
                         <li><h1><?= $element->nom?></h1></li>
-                        <li><div><img src="<?php echo base_url("assets/imageProduit/$product->id.jpg")?>" alt="produit"></div></li>
+                        <li><div><img src="<?php echo base_url("assets/imageProduit/$element->id.jpg")?>" alt="produit"></div></li>
                         <li><p><?=$element->desc?></p></li>
                         <li>
                         <ul class="acheter">

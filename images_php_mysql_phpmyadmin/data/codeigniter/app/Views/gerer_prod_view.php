@@ -27,7 +27,7 @@
     <div class="main-box">
 
         <?php if (session()->get('role')=='vendeur') : ?>
-        <a href="<?= base_url('AjouterProd') ?>"><div class="ajout-box"><img src="<?= base_url('assets/img/plus.png') ?>" class="plus"></div></a>
+        <a href="<?= base_url('AjouterProd') ?>"><div class="ajout-box"><i class="fa-solid fa-plus plus"></i></div></a>
         <?php endif;?>        
         <?php if (empty($produits)) : ?>
             <div class="test-box">
