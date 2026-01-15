@@ -1,4 +1,225 @@
-# DOSSIER DE COMMUNICATION
+# Rapport Communication et fonctionnalités
+
+
+Pour gérer les accès aux fonctionnalités, notre site étant une marketplace, nous avons décidé d’avoir trois rôles différents :
+
+- Client
+
+- Vendeur
+
+- Modérateur
+
+Chacun a accès à certaines fonctionnalités en fonction de son rôle.
+
+Avant de décrire chaque accès et chaque fonctionnalité, nous allons expliquer comment se déroule le système de login.
+
+## 1. Login
+
+### A. Inscription
+Lorsqu’un utilisateur arrive pour la première fois sur le site, il n’est pas connecté.
+Il existe un bouton Inscription présent sur la navbar, visible uniquement si l’utilisateur n’est pas connecté.
+
+En cliquant dessus, l’utilisateur arrive sur une page d’inscription où il doit renseigner :
+
+- Nom
+
+- Prénom
+
+- Mail
+
+- Mot de passe
+
+L’inscription est faisable uniquement si tous les champs sont remplis et si l’adresse e-mail n’est pas déjà utilisée.
+
+La page d’inscription est accessible partout via la navbar et via un lien présent sur la page de connexion.
+
+### B. Connexion
+
+Une fois le compte créé, l’utilisateur est directement connecté.
+Cependant, s’il a besoin de se reconnecter, il existe un bouton Connexion dans la navbar, à côté de Inscription.
+
+Sur la page de connexion, l’utilisateur doit renseigner :
+
+- Son mail
+
+- Son mot de passe
+
+Si les identifiants sont corrects, l’utilisateur est connecté.
+Sinon, un message s’affiche :
+« Mot de passe ou identifiant incorrect ».
+
+La page de connexion est accessible partout via la navbar et via un lien présent sur la page d’inscription.
+
+### C. Mot de passe oublié
+
+Si l’utilisateur oublie son mot de passe, il peut le réinitialiser via la page Mot de passe oublié.
+
+
+
+
+## 2. Fonctionnalités globales du site
+### A. Page Home
+
+La page d’accueil contient de nombreuses informations présentant le site.
+Elle affiche les différents produits disponibles et propose, sur la gauche, une interface permettant de trier les articles de différentes manières :
+
+- Par catégories
+
+- Par ordre alphabétique
+
+- Par prix
+
+### B. Page Produit
+
+Chaque produit possède une page dédiée contenant :
+
+- Son nom
+
+- Une photo
+
+- Sa description
+
+- Son stock
+
+- Le vendeur associé
+
+Le reste de la page affiche les autres produits disponibles sur le site.
+
+En cliquant sur Acheter, l’utilisateur est redirigé :
+
+- Vers la page de connexion s’il n’est pas connecté
+
+- Vers la page d’achat du produit s’il est connecté
+
+
+### C. Page d’achat produit
+
+Sur cette page, après que l’utilisateur se soit connecté et ait choisi un article, un résumé de l’achat s’affiche avec :
+
+- Un bref rappel du produit choisi
+
+- Le prix et les charges impliquées
+
+- La possibilité de se faire livrer plus rapidement
+
+- L’ajout de suppléments (exemple : assurance)
+
+### D. Page Vendeur
+
+Courte page montrant toutes les informations du vendeur liées à l’article choisi.
+
+### E. Page Mentions légales
+
+Longue page présentant complètement le site Véloscope.
+
+## 3. Fonctionnalités liées aux rôles
+### A. Fonctionnalités du Client
+
+Un client a accès à :
+
+- Une page permettant de modifier ses informations personnelles :
+
+    - Nom
+
+    - Prénom
+
+    - Mail
+
+    - Mot de passe
+
+- Une page résumant toutes les commandes qu’il a passées :
+
+    - Si aucune commande n’a été passée, un texte informatif s’affiche
+
+    - Sinon, l’utilisateur peut consulter ses commandes, les annuler s’il change d’avis ou les supprimer après livraison
+
+- Un bouton Devenir vendeur qui transforme le rôle du client en vendeur
+
+- Un bouton Se déconnecter
+
+- Un bouton Supprimer son profil
+
+
+### B. Fonctionnalités du Vendeur
+
+Un vendeur a accès à :
+
+- Une page permettant de modifier ses informations personnelles
+
+- Une page résumant toutes les commandes qu’il a passées (commandes personnelles)
+
+- Une page Ventes montrant toutes les commandes passées par les clients ayant choisi un de ses articles. Le vendeur peut :
+
+    - Valider une commande : passage de l’état En cours à Livrée
+
+    - Refuser une commande : suppression de la commande de la liste des ventes et de la liste des commandes du client
+
+- Une page Magasin affichant tous les produits que le vendeur a mis en ligne :
+
+    - Trier l’affichage de ses produits et rechercher des produits spécifiques
+
+    - Modifier un produit (nom, description, image, prix, stock)
+
+    - Supprimer un produit, ce qui retire le produit du catalogue du site
+
+- Une page pour modifier un produit
+
+- Une page pour ajouter un produit
+
+- Un bouton Se déconnecter
+
+- Un bouton Supprimer son profil. Supprimer son profil vendeur retire automatiquement tous les produits mis en vente. 
+
+
+### C. Fonctionnalités du Modérateur
+
+Un modérateur a accès à :
+
+- Une page permettant de modifier ses informations personnelles
+
+- Une page résumant toutes les commandes qu’il a passées (commandes personnelles)
+
+- Une page affichant toutes les commandes passées par tous les utilisateurs, avec la possibilité d’annuler n’importe quelle commande
+
+- Une page affichant tous les produits disponibles sur le site. Le modérateur peut :
+
+    - Trier l’affichage des produits et rechercher des produits spécifiques
+
+    - Modifier un produit (nom, description, image, prix, stock)
+
+    - Supprimer un produit, ce qui retire le produit du catalogue du site
+
+- Une page affichant tous les utilisateurs du site avec leurs informations personnelles (hors mots de passe) et leur rôle. Le modérateur peut :
+
+- Trier et rechercher des utilisateurs
+
+    - Changer un vendeur en client (ce qui supprime automatiquement sa boutique)
+
+    - Changer un client en vendeur
+
+    - Bannir un utilisateur (un modérateur ne peut pas être banni)
+
+- Un bouton Se déconnecter
+
+- Un bouton Supprimer son profil
+
+
+
+## 4. Cookies et sessions
+
+Nous utilisons des cookies et des sessions afin de gérer l’authentification des utilisateurs et sécuriser l’accès aux fonctionnalités du site.
+
+### A. Cookies
+
+Les cookies permettent de conserver l’état de connexion de l’utilisateur.
+Ils stockent un identifiant de session qui permet de reconnaître l’utilisateur lors de sa navigation sur le site et de faciliter une reconnexion ultérieure.
+
+Aucune information sensible (comme le mot de passe) n’est stockée dans les cookies.
+
+
+
+
+# DOSSIER DE COMMUNICATION (SAE d'il y'a 2 ans)
 
 **Entreprise de vente en ligne – Veloscope**
 

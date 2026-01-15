@@ -25,7 +25,7 @@
             <form id="infos" action="<?php echo base_url("Product/acheter")?>" method="post">
                 <h2><?=$product->prix?>€</h2>
                 <p>Vendu et expédié par : <a href="<?=base_url('Vendeur/index/' . $vendeur->id)?>"><span id="vendeur"><?=$vendeur->prenom?> <?=$vendeur->nom?></span></a></p>
-                <p>Liraison gratuite le <span id="date-liv">quintidi 10 Nivose</span></p>
+                <p>Liraison gratuite le <span id="date-liv">17 Janvier 2026</span></p>
                 <p id="stock-text">En Stock</p>
                 <select name="quantite" id="quantity-select">
                     <?php for ($i = 1; $i <= $product->stock; $i++): ?>

@@ -23,9 +23,9 @@
     </div>
     <div class="carousel">
         <div class="carousel-slide">
-            <img class="carousel-photo" src="<?php echo base_url('assets/img/img-test1.jpeg'); ?>" alt="img01" />
-            <img src ="<?php echo base_url('assets/img/img-test2.jpeg'); ?>" alt="img02" class="carousel-photo"/>
-            <img src ="<?php echo base_url('assets/img/img-test3.jpg'); ?>" alt="img03" class="carousel-photo"/>
+            <img class="carousel-photo" src="<?php echo base_url('assets/img/caroussel1.png'); ?>" alt="img01" />
+            <img src ="<?php echo base_url('assets/img/caroussel2.jpg'); ?>" alt="img02" class="carousel-photo"/>
+            <img src ="<?php echo base_url('assets/img/caroussel3.jpg'); ?>" alt="img03" class="carousel-photo"/>
         </div>
     </div>
     <div class="main-content">
