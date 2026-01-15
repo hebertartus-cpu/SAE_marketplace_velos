@@ -65,12 +65,12 @@
                             </a>
                         <?php endif; ?>
 
-                        <form action="<?= base_url('MesCommandes/annulerCommande')?>" method="post">
+                        <form action="<?= base_url('MesCommandes/annulerCommande')?>" method="post" id="suppr-commande-form">
                             <input type="hidden" name="commandeId" value="<?=$commande['commande']->id?>">
                             <?php if ($commande['commande']->etat == 'livré') : ?>
-                                <button class="suppr-product" type="submit">Supprimer la commande</button>
+                                <button class="suppr-product" type="submit" id="suppr-commande">Supprimer la commande</button>
                             <?php else : ?>    
-                                <button class="suppr-product" type="submit">Annuler la commande</button>
+                                <button class="suppr-product" type="submit" id="suppr-commande">Annuler la commande</button>
                             <?php endif; ?>
                         </form>
 

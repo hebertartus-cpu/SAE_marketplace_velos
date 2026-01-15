@@ -66,7 +66,7 @@
                         </a>
                     <?php endif; ?>
 
-                    <a href="<?= base_url('UsersAdmin/ban/' . $user->id) ?>">
+                    <a href="<?= base_url('UsersAdmin/ban/' . $user->id) ?>" id="suppr-user">
                         <button class="btn-danger">Bannir l'utilisateur</button>
                     </a>
 

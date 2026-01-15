@@ -56,7 +56,7 @@
                     <h2><?=$produit['vendeur']->prenom?> <?=$produit['vendeur']->nom?></h2>
                     <?php endif;?>
                     <a href="<?=base_url('ModifProduit/index/' . $produit['produit']->id)?>" class="lienbtn"><button class="apply-changes">Modifier Produit</button></a>
-                    <a href="<?=base_url('MonMagasin/deleteProduit/' . $produit['produit']->id)?>"class="lienbtn"><button class="suppr-product">Supprimer produit</button></a>
+                    <a href="<?=base_url('MonMagasin/deleteProduit/' . $produit['produit']->id)?>"class="lienbtn" id="suppr-product"><button class="suppr-product">Supprimer produit</button></a>
                 </div>
                 </div>
                 <?php endforeach; ?>
