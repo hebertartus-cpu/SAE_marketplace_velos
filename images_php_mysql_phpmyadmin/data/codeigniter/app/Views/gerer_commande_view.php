@@ -24,7 +24,6 @@
             <?php foreach ($commandes as $commande) : ?>
                 <div class="prod-box user-card">
 
-                    <!-- INFOS COMMANDE -->
                     <div class="user-info">
                         <h2>Commande</h2>
                         <p><strong>#<?=$commande['commande']->id?></strong></p>
@@ -45,7 +44,6 @@
                         <p><strong><?=$commande['commande']->etat?></strong></p>
                     </div>
 
-                    <!-- PRODUIT -->
                     <div class="user-role">
                         <h2>Article acheté</h2>
                         <p><?=$commande['produit']->nom?></p>
@@ -56,7 +54,6 @@
 
                     </div>
 
-                    <!-- ACTIONS -->
                     <div class="user-actions">
 
                         <?php if ($mode == 'vendeur' && $commande['commande']->etat != 'livré') : ?>

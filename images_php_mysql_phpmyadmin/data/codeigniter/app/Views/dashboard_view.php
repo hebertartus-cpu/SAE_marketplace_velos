@@ -52,7 +52,6 @@
                 </div>
                 <div class="deuxieme_ligne">
                     <p>Article vendu par <span><?=$produit['vendeur']->prenom?> <?=$produit['vendeur']->nom?></span></p>
-                    <!--éventuellement faire du nom du vendeur un bouton vers sa boutique -->
                 </div>
             </div>
 

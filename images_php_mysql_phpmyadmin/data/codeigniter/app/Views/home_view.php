@@ -19,7 +19,7 @@
         <h1>Bienvenue sur VéloScope</h1>
         <h2 >Le Marché Complet du Vélo</h2>
         <p class="test">Découvrez notre sélection de produits de qualité pour tous vos types d'envies.</p>
-        <p>Véloscope est un Marketplace responsable laissant place à différents vendeurs pour qu'ils puissent exposer leurs produits.</p>
+        <p>Véloscope est une marketplace responsable offrant un espace à différents vendeurs pour présenter leurs produits.</p>
     </div>
     <div class="carousel">
         <div class="carousel-slide">

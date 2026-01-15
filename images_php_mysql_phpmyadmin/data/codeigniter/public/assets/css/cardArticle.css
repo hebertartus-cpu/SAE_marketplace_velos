@@ -145,6 +145,8 @@ h1.prix {
 }
 
 .tri-box {
+    top: 120px;
+    position: sticky;
     width: 25%;
     height: 800px;
     border: 3px solid var(--dark-low-primary);
@@ -223,7 +225,6 @@ h1.prix {
         order: 2;
     }
 }
-/* Pour les très petits écrans (1 carte centrée) */
 @media (max-width: 600px) {
     .main-content {
         flex-direction: column;

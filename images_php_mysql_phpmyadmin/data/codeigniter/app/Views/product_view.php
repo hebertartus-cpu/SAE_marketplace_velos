@@ -20,7 +20,7 @@
         <div id="subdiv-1">
             <div id="presentation">
                 <h1><?=$product->nom?></h1>
-                <div class="mainImg"><img class="mainImg" src="<?php echo base_url("assets/imageProduit/$product->id.jpg")?>"></div><!-- la faut mettre le carousel -->
+                <div class="mainImg"><img class="mainImg" src="<?php echo base_url("assets/imageProduit/$product->id.jpg")?>"></div>
             </div>
             <form id="infos" action="<?php echo base_url("Product/acheter")?>" method="post">
                 <h2><?=$product->prix?>€</h2>
