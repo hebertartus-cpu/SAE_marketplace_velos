@@ -917,7 +917,6 @@ confirm_mdp: NewPass124
 - **Modèle logique 3NF** : tables `user`, `product`, `commandes` sans redondance majeure (séparation utilisateurs/produits/commandes, clés étrangères simples). Pas de champs multivalués ni dépendances transitives observées.
 - **Intégrité référentielle** : les modèles `app/Models/DbProductModel.php` et `app/Models/DbCommandeModel.php` s’appuient sur des clés primaires/étrangères; CodeIgniter produit des requêtes préparées limitant les scans inutiles.
 - **Requêtes ciblées** : usage de `where()->first()` ou `find()` dans `app/Controllers/Product.php` et `app/Controllers/Dashboard.php` pour limiter le volume retourné.
-- **Index recommandés** : `user.mail` (unicité), `product.categorie`, `commandes.client`, `commandes.produit` pour optimiser recherches/joins; ajouter un index composite `(categorie, prix)` si le tri/filtre devient dominant.
 
 ### 4.2 Points susceptibles de consommer temps/mémoire
 - **Tri manuel O(n²)** dans `app/Controllers/Home.php` : acceptable pour petits catalogues mais peut prendre du temps pour de plus grands volumes.
