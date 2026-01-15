@@ -22,7 +22,7 @@ $mail = $session->get('mail') ?? '';
 <body>
     <form action="<?php echo base_url('Inscription/inscription'); ?>" method="post">
         <div class="connexion-card2">
-            <a href="/>">
+            <a href="/">
                 <img class="logo" src="<?php echo base_url('assets/img/logo.jpg');?>">
             </a>
             <p class="title2">Inscription</p>
