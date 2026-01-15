@@ -48,8 +48,10 @@ L'utilisateur est redirigé vers la page d'accueil
 
 **Assertions et validations:**
 
+Dans le contrôleur `Inscription.php`.
+
 ```php
-// Validation du format email (ligne ~37)
+// Validation du format email (ligne ~33)
 $rules = [
     'mail' => 'required|valid_email'
 ];
@@ -58,12 +60,12 @@ if (!$this->validate($rules)) {
     return $this->index('mailInvalide');
 }
 
-// Vérification de l'unicité de l'email (ligne ~31)
+// Vérification de l'unicité de l'email (ligne ~42)
 if (!empty($dbUserModel->where('mail', $mail)->findAll())) {
     return $this->index('mail');
 }
 
-// Vérification de la correspondance des mots de passe (ligne ~25)
+// Vérification de la correspondance des mots de passe (ligne ~38)
 if ($mdp != $confirmMdp) {
     return $this->index('mdp');
 }
@@ -97,20 +99,22 @@ Le système reconnaît l'utilisateur pour les achats et modifications prochaines
 
 **Assertions et validations:**
 
+Dans le contrôleur `Connexion.php`.
+
 ```php
-// Vérification de l'existence de l'utilisateur (ligne ~21)
+// Vérification de l'existence de l'utilisateur (ligne ~29)
 $user = $dbUserModel->where('mail', $mail)->first();
 
 if ($user == null) {
     return $this->index(true);  // Email non trouvé
 }
 
-// Vérification du mot de passe (ligne ~24)
+// Vérification du mot de passe (ligne ~35)
 if ($user->mdp != $password) {
     return $this->index(true);  // Mot de passe incorrect
 }
 
-// Initialisation de la session (lignes ~27-32)
+// Initialisation de la session (lignes ~41)
 $session->set('id', $user->id);
 $session->set('nom', $user->nom);
 $session->set('prenom', $user->prenom);
@@ -148,26 +152,28 @@ L'utilisateur reçoit une confirmation de succès ou d'erreur.
 
 **Assertions et validations:**
 
+Dans le contrôleur `ModifInfos.php`.
+
 ```php
-// Validation des champs obligatoires (ligne ~62)
+// Validation des champs obligatoires (ligne ~35)
 if ($nv_mail == "" || $nom == "" || $prenom == "") {
-    return redirect()->to(base_url('public/Dashboard/index/incomplet'));
+    return redirect()->to(base_url('ModifInfos/index/incomplet'));
 }
 
-// Vérification de l'ancien mot de passe si modification (ligne ~71)
+// Vérification de l'ancien mot de passe si modification (ligne ~48)
 if ($ancien_mdp != $user->mdp) {
-    return redirect()->to(base_url('public/Dashboard/index/mdp'));
+    return redirect()->to(base_url('ModifInfos/index/mdp'));
 }
 
-// Vérification de la correspondance des nouveaux mots de passe (ligne ~72)
+// Vérification de la correspondance des nouveaux mots de passe (ligne ~51)
 if ($nv_mdp != $confirm_mdp) {
-    return redirect()->to(base_url('public/Dashboard/index/confirm'));
+    return redirect()->to(base_url('ModifInfos/index/confirm'));
 }
 
-// Mise à jour en base de données (ligne ~85)
+// Mise à jour en base de données (ligne ~58)
 $dbUser->update($user->id, $user);
 
-// Mise à jour de la session (lignes ~87-90)
+// Mise à jour de la session (lignes ~62)
 session()->set('nom', $user->nom);
 session()->set('prenom', $user->prenom);
 session()->set('mail', $user->mail);
@@ -191,8 +197,10 @@ L'utilisateur n'a plus accès aux pages protégées.
 
 **Assertion:**
 
+Dans le contrôleur `Connexion.php`.
+
 ```php
-// Destruction de la session (ligne ~54)
+// Destruction de la session (ligne ~60)
 $session->destroy();
 ```
 
@@ -217,8 +225,10 @@ Le système récupère automatiquement les caractéristiques spécifiques à cha
 
 **Code pertinent:**
 
+Dans le contrôleur `Home.php`.
+
 ```php
-// Récupération de tous les produits (ligne ~12)
+// Récupération de tous les produits (ligne ~18)
 if ($products === null) {
     $data['products'] = $productModel->findAll();
 }
@@ -255,6 +265,8 @@ La session conserve les critères de recherche pour la navigation.
 
 **Assertions et validations:**
 
+Dans le contrôleur `Home.php`.
+
 ```php
 // Recherche par mot-clé (ligne ~38)
 if ($keyword != NULL) {
@@ -262,7 +274,7 @@ if ($keyword != NULL) {
     $products = $productModel->searchbar($keyword);
 }
 
-// Filtrage par catégorie (lignes ~42-56)
+// Filtrage par catégorie (lignes ~47)
 if ($selectedCategorie != NULL and $selectedCategorie != "tout" and $selectedCategorie != "") {
     session()->set('selectedCategorie', $selectedCategorie);
     foreach ($products as $product) {
@@ -273,7 +285,7 @@ if ($selectedCategorie != NULL and $selectedCategorie != "tout" and $selectedCat
     $products = $temp_products;
 }
 
-// Tri des résultats (lignes ~58-67)
+// Tri des résultats (lignes ~66)
 if ($tri != NULL) {
     // Implémentation du tri avec algorithme de sélection
     for($i = 0; $i < count($products); $i++) {
@@ -311,11 +323,13 @@ Les produits similaires ou sont affichés.
 
 **Assertion:**
 
+Dans le contrôleur `Product.php`.
+
 ```php
-// Sauvegarde de l'ID produit en session (ligne ~21)
+// Sauvegarde de l'ID produit en session (ligne ~27)
 session()->set("currentProductId", $id);
 
-// Récupération sécurisée du produit (ligne ~19)
+// Récupération sécurisée du produit (ligne ~25)
 $data['product'] = $productModel->find($id);
 ```
 
@@ -342,25 +356,28 @@ La commande temporaire est stockée en session.
 
 **Assertions et validations:**
 
+Dans le contrôleur `Product.php`.
+
 ```php
-// Vérification de l'authentification (ligne ~55)
+// Vérification de l'authentification (ligne ~69)
 if (session()->get("id") == null) {
-    return redirect()->to(base_url('public/Connexion'));
+    return redirect()->to(base_url('Connexion'));
 }
 
-// Calcul des frais de livraison avec Strategy Pattern (lignes ~49-50)
+// Calcul des frais de livraison avec Strategy Pattern (lignes ~84)
 $context = new ShippingContext(new LivraisonStandard());
 $frais = $context->calculerFrais($product, (int) $commande->quantite);
 
-// Sauvegarde de la commande en session (ligne ~39)
+// Sauvegarde de la commande en session (ligne ~49)
 session()->set('current_commande', $commande);
 
-// Calcul du total (ligne ~44)
+// Calcul du total (ligne ~56)
 $data['total'] = ($product->prix * (int) $commande->quantite) + $frais;
 ```
 
 **Modes de livraison disponibles:**
 ```php
+// ligne ~63
 $data['livraisonModes'] = [
     'standard' => 4.99,      // Standard
     'express' => 12.99,      // Express
@@ -370,6 +387,7 @@ $data['livraisonModes'] = [
 
 **Options disponibles:**
 ```php
+// ligne ~57
 $data['options'] = [
     'gardeboue' => 10,                // Garde-boue du vélo
     'assurance' => 50,              // Assurance transport
@@ -398,11 +416,13 @@ La session de commande est effacée.
 
 **Assertions et validations:**
 
+Dans le contrôleur `Product.php`.
+
 ```php
-// Récupération de la commande temporaire (ligne ~71)
+// Récupération de la commande temporaire (ligne ~78)
 $commande = session()->get("current_commande");
 
-// Changement de la stratégie de livraison selon le mode choisi (lignes ~75-79)
+// Changement de la stratégie de livraison selon le mode choisi (lignes ~83)
 $mode = $this->request->getPost('mode_livraison') ?? 'standard';
 $context = new ShippingContext(new LivraisonStandard());
 if ($mode === 'express') {
@@ -512,23 +532,27 @@ Le produit apparaît immédiatement dans le catalogue.
 
 **Assertions et validations:**
 
+Dans le contrôleur `AjoutProd`.
+
 ```php
-// Vérification du vendeur (ligne supposée dans ajoutProduit)
+// Vérification du vendeur (ligne ~20)
 $id = session()->get('id');
 
-// Création de l'entité produit
-$product = new ProductEntity();
-$product->nom = $this->request->getPost('nom');
-$product->prix = $this->request->getPost('prix');
-$product->categorie = $this->request->getPost('categorie');
-$product->desc = $this->request->getPost('desc');
-$product->vendeur = $id;
+// Création de l'entité produit (ligne ~55)
+$nvProduit = new \App\Entities\ProductEntity();
 
-// Ajout automatique des caractéristiques selon la catégorie
-$productModel->ajouterCaracteristiques($product);
+$nvProduit->nom = $nom;
+$nvProduit->prix = $prix;
+$nvProduit->stock = $stock;
+$nvProduit->categorie = $categorie;
+$nvProduit->desc = $desc;
+$nvProduit->vendeur = $id;
 
-// Sauvegarde en base de données
-$productModel->save($product);
+// Ajout automatique des caractéristiques selon la catégorie (ligne ~64)
+$dbProductModel->ajouterCaracteristiques($nvProduit);
+
+// Sauvegarde en base de données (ligne ~66)
+$productId = $dbProductModel->insert($nvProduit);
 ```
 
 ---
@@ -563,10 +587,12 @@ confirmMdp: SecurePass123
 
 **Assertion dans le code:**
 
+Dans le contrôleur `Inscription.php`.
+
 ```php
-$nvUser->role = "client";  // Rôle par défaut
-$dbUserModel->insert($nvUser);  // Insertion en BD
-session()->set('id', $user->id);  // Session créée
+$nvUser->role = "client";  // Rôle par défaut (ligne ~58)
+$dbUserModel->insert($nvUser);  // Insertion en BD (ligne ~62)
+session()->set('id', $user->id);  // Session créée (ligne ~64)
 ```
 
 ---
@@ -586,6 +612,8 @@ mail: jean.dupont@invalid  (format invalide)
 - Aucun enregistrement en base
 
 **Assertion:**
+
+Dans le contrôleur `Inscription.php`.
 
 ```php
 $rules = [
@@ -615,6 +643,8 @@ mail: jean.dupont@email.com  (existe déjà)
 
 **Assertion:**
 
+Dans le contrôleur `Inscription.php`.
+
 ```php
 if (!empty($dbUserModel->where('mail', $mail)->findAll())) {
     return $this->index('mail');
@@ -636,6 +666,8 @@ confirmMdp: SecurePass124  (différent)
 **Résultat attendu:** ERREUR 'mdp'
 
 **Assertion:**
+
+Dans le contrôleur `Inscription.php`.
 
 ```php
 if ($mdp != $confirmMdp) {
@@ -664,6 +696,8 @@ password: SecurePass123
 
 **Assertions:**
 
+Dans le contrôleur `Connexion.php`.
+
 ```php
 session()->set('id', $user->id);
 session()->set('mail', $mail);
@@ -688,6 +722,8 @@ password: AnyPassword
 
 **Assertion:**
 
+Dans le contrôleur `Connexion.php`.
+
 ```php
 $user = $dbUserModel->where('mail', $mail)->first();
 if ($user == null) {
@@ -711,6 +747,8 @@ password: WrongPassword
 - Connexion échouée
 
 **Assertion:**
+
+Dans le contrôleur `Connexion.php`.
 
 ```php
 if ($user->mdp != $password) {
@@ -754,6 +792,7 @@ TOTAL: 2482.99€
 
 **Assertions:**
 
+Dans le contrôleur `Product.php`.
 
 ```php
 // Sauvegarde de la commande
@@ -775,6 +814,8 @@ session()->get("current_commande")  // Commande en session
 **Résultat attendu:** ERREUR - Redirection vers Connexion
 
 **Assertion:**
+
+Dans le contrôleur `Product.php`.
 
 ```php
 if (session()->get("id") == null) {
@@ -798,6 +839,8 @@ keyword: "VTT"
 - Session conserve le mot-clé
 
 **Assertion:**
+
+Dans le contrôleur `Home.php`.
 
 ```php
 $products = $productModel->searchbar($keyword);
@@ -862,6 +905,8 @@ nv_mdp: (vide - pas de changement)
 
 **Assertions:**
 
+Dans le contrôleur `ModifInfos.php`.
+
 ```php
 if ($nv_mail == "" || $nom == "" || $prenom == "") {
     return error;  // Validation
@@ -888,6 +933,8 @@ nv_mdp: NewPass123
 **Résultat attendu:** ERREUR 'mdp'
 
 **Assertion:**
+
+Dans le contrôleur `ModifInfos.php`.
 
 ```php
 if ($ancien_mdp != $user->mdp) {
