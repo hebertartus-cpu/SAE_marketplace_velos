@@ -29,10 +29,22 @@
     transition: transform 1.5s ease;
 }
 
-.img-prod{
-    margin: 10px auto;
-    width: 90px;
-    height: 90px;
+.img-prod {
+    width: 50%;
+    height: 6rem;
+    display: flex;
+    justify-content: center;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.img-prod img {
+    object-fit: contain;
+    width: 100%;
+    width: 12rem;
+    max-height: 6rem;
+    display: block;
+    padding: 0.1rem;
 }
 
 

@@ -38,7 +38,7 @@
                 <div class="prod-box2">
                     <div class="box1">
                     <h2><?= $produit['produit']->nom?></h2>
-                    <img src="<?= base_url('assets/img/images.png') ?>" class="img-prod">
+                    <div class="img-prod"><img src="<?= base_url('assets/imageProduit/' . $produit['produit']->id . '.jpg') ?>" class="img-prod"></div>
                     <p><?= $produit['produit']->desc?></p>
                 </div>
                 <div class="box3">
