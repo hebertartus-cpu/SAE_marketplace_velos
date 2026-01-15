@@ -1,6 +1,26 @@
+# Informations générales
+## Groupe
+Groupe : 4
+
+Equipe : 5
+
+Membres :
+ - Hébert Artus
+ - Gloannec Paul
+ - Blanchet Alex
+ - Fenart Baptiste
+
+**Nom Site : Véloscope** 
+
+**Slogan : Le Marché Complet du Vélo**
+
 # Déploiement
 
 - Cloner le dépot.
+    ```bash
+    git clone https://gitlab.univ-nantes.fr/pub/but/but2/sae/groupe4/eq_4_05_blanchet-alex_fenart-baptiste_gloannec-paul_hebert-artus.git
+    ```
+
 - Dans un terminal, se placer à la racine du projet.
 - Exécuter les commandes suivantes.
     ```bash
