@@ -16,6 +16,9 @@ Avant de décrire chaque accès et chaque fonctionnalité, nous allons expliquer
 ## 1. Login
 
 ### A. Inscription
+
+![](img/inscription.png)
+
 Lorsqu’un utilisateur arrive pour la première fois sur le site, il n’est pas connecté.
 Il existe un bouton Inscription présent sur la navbar, visible uniquement si l’utilisateur n’est pas connecté.
 
@@ -35,6 +38,8 @@ La page d’inscription est accessible partout via la navbar et via un lien pré
 
 ### B. Connexion
 
+![](img/connexion.png)
+
 Une fois le compte créé, l’utilisateur est directement connecté.
 Cependant, s’il a besoin de se reconnecter, il existe un bouton Connexion dans la navbar, à côté de Inscription.
 
@@ -52,6 +57,9 @@ La page de connexion est accessible partout via la navbar et via un lien présen
 
 ### C. Mot de passe oublié
 
+![](img/mdpoubli.png)
+
+
 Si l’utilisateur oublie son mot de passe, il peut le réinitialiser via la page Mot de passe oublié.
 
 
@@ -59,6 +67,9 @@ Si l’utilisateur oublie son mot de passe, il peut le réinitialiser via la pag
 
 ## 2. Fonctionnalités globales du site
 ### A. Page Home
+
+![](img/home.png)
+
 
 La page d’accueil contient de nombreuses informations présentant le site.
 Elle affiche les différents produits disponibles et propose, sur la gauche, une interface permettant de trier les articles de différentes manières :
@@ -70,6 +81,9 @@ Elle affiche les différents produits disponibles et propose, sur la gauche, une
 - Par prix
 
 ### B. Page Produit
+
+![](img/prod1.png)
+
 
 Chaque produit possède une page dédiée contenant :
 
@@ -83,6 +97,10 @@ Chaque produit possède une page dédiée contenant :
 
 - Le vendeur associé
 
+![](img/prod2.png)
+
+
+
 Le reste de la page affiche les autres produits disponibles sur le site.
 
 En cliquant sur Acheter, l’utilisateur est redirigé :
@@ -93,6 +111,8 @@ En cliquant sur Acheter, l’utilisateur est redirigé :
 
 
 ### C. Page d’achat produit
+
+![](img/achat.png)
 
 Sur cette page, après que l’utilisateur se soit connecté et ait choisi un article, un résumé de l’achat s’affiche avec :
 
@@ -106,16 +126,26 @@ Sur cette page, après que l’utilisateur se soit connecté et ait choisi un ar
 
 ### D. Page Vendeur
 
+![](img/vendeurid.png)
+
 Courte page montrant toutes les informations du vendeur liées à l’article choisi.
 
 ### E. Page Mentions légales
+
+![](img/credits.png)
 
 Longue page présentant complètement le site Véloscope.
 
 ## 3. Fonctionnalités liées aux rôles
 ### A. Fonctionnalités du Client
 
+![](img/dashcli.png)
+
 Un client a accès à :
+
+![](img/modifsinfos.png)
+
+
 
 - Une page permettant de modifier ses informations personnelles :
 
@@ -127,11 +157,15 @@ Un client a accès à :
 
     - Mot de passe
 
+![](img/comm1.png)
+
 - Une page résumant toutes les commandes qu’il a passées :
 
     - Si aucune commande n’a été passée, un texte informatif s’affiche
 
     - Sinon, l’utilisateur peut consulter ses commandes, les annuler s’il change d’avis ou les supprimer après livraison
+
+![](img/comm2.png)
 
 - Un bouton Devenir vendeur qui transforme le rôle du client en vendeur
 
@@ -142,17 +176,25 @@ Un client a accès à :
 
 ### B. Fonctionnalités du Vendeur
 
+![](img/dashvend.png)
+
 Un vendeur a accès à :
 
 - Une page permettant de modifier ses informations personnelles
 
 - Une page résumant toutes les commandes qu’il a passées (commandes personnelles)
 
+![](img/livraison.png)
+
+
 - Une page Ventes montrant toutes les commandes passées par les clients ayant choisi un de ses articles. Le vendeur peut :
 
     - Valider une commande : passage de l’état En cours à Livrée
 
     - Refuser une commande : suppression de la commande de la liste des ventes et de la liste des commandes du client
+
+![](img/magasin.png)
+
 
 - Une page Magasin affichant tous les produits que le vendeur a mis en ligne :
 
@@ -162,7 +204,11 @@ Un vendeur a accès à :
 
     - Supprimer un produit, ce qui retire le produit du catalogue du site
 
+![](img/modifprod.png)
+
 - Une page pour modifier un produit
+
+![](img/ajoutprod.png)
 
 - Une page pour ajouter un produit
 
@@ -172,6 +218,8 @@ Un vendeur a accès à :
 
 
 ### C. Fonctionnalités du Modérateur
+
+![](img/dashmod.png)
 
 Un modérateur a accès à :
 
@@ -189,9 +237,13 @@ Un modérateur a accès à :
 
     - Supprimer un produit, ce qui retire le produit du catalogue du site
 
+
+![](img/modo.png)
+
+
 - Une page affichant tous les utilisateurs du site avec leurs informations personnelles (hors mots de passe) et leur rôle. Le modérateur peut :
 
-- Trier et rechercher des utilisateurs
+    - Trier et rechercher des utilisateurs
 
     - Changer un vendeur en client (ce qui supprime automatiquement sa boutique)
 
