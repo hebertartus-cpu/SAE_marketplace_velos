@@ -11,10 +11,14 @@
     padding: 10px;
     font-size: 16px;
     color: white;
-    background-color: var(--dark-mid-bg);
+    background-color: var(--dark-low-primary);
     border: 2px solid var(--dark-border);
+    transition: background-color 1s ease;
 }
-
+.profil:hover{
+    cursor: pointer;
+    background-color: var(--primary);
+}
 .profil-container {
     position: relative;
     display: inline-block;
