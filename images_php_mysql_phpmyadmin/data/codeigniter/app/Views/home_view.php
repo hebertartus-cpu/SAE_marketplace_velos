@@ -35,10 +35,10 @@
                 <form action="<?= base_url('Home/recherche'); ?>" method="post">
                     <fieldset class="fieldset">
                         <legend>Trier par : </legend>
-                        <div class="radio"><input type="radio" name="tri" value="croissant">Prix croissant</div>
-                        <div class="radio"><input type="radio" name="tri" value="decroissant">Prix décroissant</div>
-                        <div class="radio"><input type="radio" name="tri" value="az">Nom A-Z</div>
-                        <div class="radio"><input type="radio" name="tri" value="za">Nom Z-A</div>
+                        <div class="radio"><input type="radio" name="tri" value="croissant" class="radio-btn">Prix croissant</div>
+                        <div class="radio"><input type="radio" name="tri" value="decroissant" class="radio-btn">Prix décroissant</div>
+                        <div class="radio"><input type="radio" name="tri" value="az" class="radio-btn">Nom A-Z</div>
+                        <div class="radio"><input type="radio" name="tri" value="za" class="radio-btn">Nom Z-A</div>
                     </fieldset>
                     <h3 class="h3">Filtrer par catégorie :</h3>
                     <div class="select-container">
