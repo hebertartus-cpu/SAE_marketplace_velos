@@ -9,9 +9,10 @@ if (btnVendeur) {
             title: 'Devenir Vendeur ?',
             text: 'Voulez-vous vraiment devenir vendeur ?',
             icon: 'warning',
+            theme: 'dark',
             showCancelButton: true,
-            confirmButtonColor: '#f00',
-            cancelButtonColor: '#08f',
+            confirmButtonColor: '#08f',
+            cancelButtonColor: '#f00',
             confirmButtonText: 'Oui',
             cancelButtonText: 'Annuler'
         }).then((result) => {

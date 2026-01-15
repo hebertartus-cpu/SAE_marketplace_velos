@@ -4,7 +4,7 @@ podman compose down \
 && ./scripts/push.sh \
 && until podman exec -i php php -r "\$m=new mysqli('mysql8','root','root','tp',3306); if(\$m->connect_error){exit(1);} else {exit(0);}" 2>/dev/null
 do
-  sleep 1
+  sleep 45
 done
 
 sleep 1

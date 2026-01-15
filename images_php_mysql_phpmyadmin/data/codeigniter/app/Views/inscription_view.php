@@ -28,7 +28,7 @@ $mail = $session->get('mail') ?? '';
             <p class="title2">Inscription</p>
                 <div class="title-name">
                     <p class="str-type3">Nom</p>
-                    <p class="str-type3">Prénom</p>
+                    <p class="str-type3 str4">Prénom</p>
                 </div>
                 <div class="infos-name">
                     <input type="text" class="info-btn2" placeholder="Nom" name="nom" value="<?= $nom ?>">
