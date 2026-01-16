@@ -220,6 +220,7 @@ h1.prix {
         width: 100%;
         margin-bottom: 1rem;
         order: 1;
+        position: inherit;
     }
     .diplay-card {
         order: 2;
@@ -233,6 +234,7 @@ h1.prix {
         width: 100%;
         margin-bottom: 1rem;
         order: 1;
+        position: inherit;
     }
     .diplay-card {
         order: 2;
